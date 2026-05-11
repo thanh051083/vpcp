@@ -1,0 +1,37 @@
+@using VPCP.Core.Interfaces
+@using VPCP.Core.Constants
+@using System.Globalization
+@inject ISystemSettingService SettingService
+@{
+    var settings = await SettingService.GetAllAsync();
+    var logoUrl = settings.GetValueOrDefault(SettingKeys.LogoUrl);
+    var faviconUrl = settings.GetValueOrDefault(SettingKeys.FaviconUrl);
+    var siteName = settings.GetValueOrDefault(SettingKeys.SiteName) ?? "VPCP Portal";
+}
+<!doctype html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>@ViewData["Title"] - @siteName</title>
+    @if (!string.IsNullOrEmpty(faviconUrl))
+    {
+        <link rel="icon" href="@faviconUrl" type="image/x-icon">
+    }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/core@latest/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        .form-label.required::after { content: " *"; color: red; }
+        .field-validation-error { color: var(--tblr-danger); font-size: 0.85rem; }
+        .input-group-password .btn-toggle-password { cursor: pointer; }
+    </style>
+</head>
+<body class="d-flex flex-column bg-white">
+    <div class="page page-center">
+        @RenderBody()
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@@tabler/core@latest/dist/js/tabler.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

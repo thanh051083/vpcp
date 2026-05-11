@@ -1,0 +1,121 @@
+@model List<MacBeTongViewModel>
+@using VPCP.Web.Models
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["MacBeTong_PageTitle"].Value;
+    var canEdit = (bool)(ViewBag.CanEdit ?? true);
+    var gates = ViewBag.Gates as List<MacBeTongFormViewModel.GateInfo> ?? new List<MacBeTongFormViewModel.GateInfo>();
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_DanhMuc"]</div>
+                <h2 class="page-title">@L["MacBeTong_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                @if (canEdit)
+                {
+                    <a href="@Url.Action("Create")" class="btn btn-primary">
+                        <i class="ti ti-plus me-2"></i> @L["MacBeTong_AddNew"]
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning alert-dismissible mt-3" role="alert">
+        <i class="ti ti-alert-triangle me-2"></i>@TempData["Warning"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+
+
+@if (!canEdit)
+{
+    <div class="alert alert-info mt-3" role="alert">
+        <div class="d-flex">
+            <div><i class="ti ti-lock me-2"></i></div>
+            <div>@L["Shared_SyncModeRestriction"]</div>
+        </div>
+    </div>
+}
+
+<div class="card mt-3">
+    <partial name="_TableFilter" model='"tbl-macbetong"' />
+    <div class="table-responsive">
+        <table id="tbl-macbetong" class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["MacBeTong_TenMac"]</th>
+                    <th>@L["MacBeTong_CuongDo"]</th>
+                    <th>@L["MacBeTong_CotLieuMax"]</th>
+                    <th>@L["MacBeTong_DoSut"] <span class="tolerance-mm" aria-label="plus or minus millimeters"><span class="pm">±</span><span class="unit">mm</span></span></th>
+                    <th>@L["MacBeTong_DonGia"]</th>
+                    <th>@L["Shared_TramTron"]</th>
+                    @foreach (var gate in gates)
+                    {
+                        <th class="text-center">
+                            @(gate.TENCUAVL ?? $"Cửa {gate.MACUAVL}")
+                            @if (!string.IsNullOrEmpty(gate.DONVITINH))
+                            {
+                                <br /><small class="text-muted">(@gate.DONVITINH)</small>
+                            }
+                        </th>
+                    }
+                    <th class="text-end">@L["MacBeTong_TongKhoiLuong"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="@(8 + gates.Count)" class="text-center text-muted py-4">@L["MacBeTong_NoData"]</td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@(item.TENMACBETONG ?? "—")</strong></td>
+                        <td>@(item.CUONGDO?.ToString() ?? "—")</td>
+                        <td>@(item.COTLIEUMAX?.ToString() ?? "—")</td>
+                        <td>@(item.DOSUT ?? "—")</td>
+                        <td>@(item.DONGIA?.ToString("N0") ?? "—")</td>
+                        <td>@(item.TenTram ?? "—")</td>
+                        @foreach (var gate in gates)
+                        {
+                            var qty = item.Quantities.GetValueOrDefault(gate.MACUAVL);
+                            <td class="text-center">@(qty?.ToString("N2") ?? "—")</td>
+                        }
+                        <td class="text-end">@(item.TongKhoiLuong.HasValue && item.TongKhoiLuong.Value > 0 ? item.TongKhoiLuong.Value.ToString("N0") + " kg" : "—")</td>
+                        <td>
+                            @if (canEdit)
+                            {
+                                <div class="btn-list flex-nowrap">
+                                    <a href="@Url.Action("Edit", new { id = item.MAMACBETONG })" class="btn btn-sm btn-outline-primary">
+                                        <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                    </a>
+                                    <form method="post" asp-action="Delete" asp-route-id="@item.MAMACBETONG" class="d-inline"
+                                          onsubmit="return confirm('@L["MacBeTong_DeleteConfirm"].Value')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

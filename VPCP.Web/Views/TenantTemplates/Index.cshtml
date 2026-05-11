@@ -1,0 +1,279 @@
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@using VPCP.Core.Entities
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["Templates_PageTitle"].Value;
+    var canUpload = (bool)(ViewBag.CanUpload ?? false);
+    var canDelete = (bool)(ViewBag.CanDelete ?? false);
+    var canConfigure = (bool)(ViewBag.CanConfigure ?? false);
+    var templates = ViewBag.Templates as List<TenantTemplate> ?? new List<TenantTemplate>();
+    var mappings = ViewBag.Mappings as List<TenantButtonMapping> ?? new List<TenantButtonMapping>();
+    var placeholders = ViewBag.Placeholders as List<DocxPlaceholder> ?? new List<DocxPlaceholder>();
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_CauHinhHoSo"]</div>
+                <h2 class="page-title">@L["Templates_PageTitle"]</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="container-xl mt-3">
+        <div class="alert alert-success alert-dismissible" role="alert">
+            <i class="ti ti-circle-check me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="container-xl mt-3">
+        <div class="alert alert-danger alert-dismissible" role="alert">
+            <i class="ti ti-alert-circle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+}
+
+<div class="container-xl">
+
+    @* Section 1: Template list *@
+    <div class="card mt-3">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="ti ti-file-word me-2"></i>@L["Templates_PageTitle"]
+            </h3>
+            @if (canUpload)
+            {
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                        <i class="ti ti-upload me-2"></i>@L["Templates_Upload"]
+                    </button>
+                </div>
+            }
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+                <thead>
+                    <tr>
+                        <th>@L["Templates_ColumnDisplayName"]</th>
+                        <th>@L["Templates_ColumnFileName"]</th>
+                        <th>@L["Templates_ColumnUploadedAt"]</th>
+                        @if (canDelete)
+                        {
+                            <th class="w-1">@L["Templates_ColumnActions"]</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!templates.Any())
+                    {
+                        <tr>
+                            <td colspan="@(canDelete ? 4 : 3)" class="text-center text-muted py-4">
+                                @L["Templates_NoData"]
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in templates)
+                    {
+                        <tr>
+                            <td><strong>@item.DisplayName</strong></td>
+                            <td class="text-muted">@item.FileName</td>
+                            <td>@item.UploadedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            @if (canDelete)
+                            {
+                                <td>
+                                    <form method="post" asp-action="Delete" class="d-inline"
+                                          onsubmit="return confirm('@L["Templates_DeleteConfirm"].Value')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @* Section 2: Button mapping *@
+    @if (canUpload || canConfigure)
+    {
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-click me-2"></i>@L["Templates_ButtonMappingTitle"]
+                </h3>
+            </div>
+            <form method="post" asp-action="SaveButtonMapping">
+                @Html.AntiForgeryToken()
+                <div class="card-body">
+                    @for (int i = 1; i <= 4; i++)
+                    {
+                        var buttonIndex = i;
+                        var currentMapping = mappings.FirstOrDefault(m => m.ButtonIndex == buttonIndex);
+                        <div class="row align-items-center mb-3">
+                            <div class="col-auto">
+                                <span class="fw-semibold">@string.Format(L["Templates_ButtonN"].Value, i)</span>
+                            </div>
+                            <div class="col-md-6">
+                                <select name="button@(i)" class="form-select" @(canConfigure ? "" : "disabled")>
+                                    <option value="">@L["Templates_NoMapping"]</option>
+                                    @foreach (var tpl in templates)
+                                    {
+                                        if (currentMapping?.TenantTemplateId == tpl.Id)
+                                        {
+                                            <option value="@tpl.Id" selected>@tpl.DisplayName</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@tpl.Id">@tpl.DisplayName</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (canConfigure)
+                {
+                    <div class="card-footer text-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ti ti-device-floppy me-2"></i>@L["Templates_SaveMapping"]
+                        </button>
+                    </div>
+                }
+            </form>
+        </div>
+    }
+
+    @* Section 3: Placeholder reference *@
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="ti ti-code me-2"></i>@L["Templates_PlaceholderRef"]
+            </h3>
+            <div class="card-actions">
+                <span class="badge bg-blue-lt">@string.Format(L["Templates_PlaceholderCount"].Value, placeholders.Count)</span>
+            </div>
+        </div>
+        <div class="card-body pb-0">
+            <p class="text-muted small mb-3">@L["Templates_PlaceholderNote"]</p>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-sm">
+                <thead>
+                    <tr>
+                        <th>@L["Templates_FieldName"]</th>
+                        <th>@L["Templates_FieldDescription"]</th>
+                        <th>@L["Templates_FieldDataSource"]</th>
+                        <th>@L["Templates_FieldFormatHint"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!placeholders.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">@L["Templates_PlaceholderEmpty"]</td>
+                        </tr>
+                    }
+                    @foreach (var item in placeholders)
+                    {
+                        <tr>
+                            <td><code>{{@item.FieldName}}</code></td>
+                            <td>@item.Description</td>
+                            <td class="text-muted small">@item.DataSource</td>
+                            <td class="text-muted small">@(item.FormatHint ?? "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+@* Upload Modal — placed after main container *@
+<div class="modal modal-blur fade" id="uploadModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">@L["Templates_UploadTitle"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-action="Upload" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["Templates_DisplayName"]</label>
+                        <input type="text" name="displayName" class="form-control"
+                               placeholder="@L["Templates_DisplayNamePlaceholder"]"
+                               maxlength="100" required>
+                        <small class="form-hint">@L["Templates_DisplayNameHint"]</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label required">@L["Templates_FileLabel"]</label>
+                        <input type="file" name="templateFile" class="form-control"
+                               accept=".docx" required>
+                        <small class="form-hint">@L["Templates_FileHint"]</small>
+                    </div>
+                    <div id="uploadError" class="alert alert-warning d-none" role="alert">
+                        <i class="ti ti-alert-triangle me-2"></i>
+                        <span id="uploadErrorMsg"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-link link-secondary" data-bs-dismiss="modal">
+                        @L["Shared_Cancel"]
+                    </button>
+                    <button type="submit" class="btn btn-primary ms-auto">
+                        <i class="ti ti-upload me-2"></i>@L["Templates_UploadConfirm"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var modal = document.getElementById('uploadModal');
+            if (!modal) return;
+            var form = modal.querySelector('form');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                var fileInput = this.querySelector('[name="templateFile"]');
+                var errorDiv = document.getElementById('uploadError');
+                var errorMsg = document.getElementById('uploadErrorMsg');
+                if (!fileInput || !fileInput.files || fileInput.files.length === 0) return;
+
+                var file = fileInput.files[0];
+                var ext = file.name.toLowerCase().split('.').pop();
+                if (ext !== 'docx') {
+                    e.preventDefault();
+                    errorMsg.textContent = '@L["Templates_UploadErrorExtension"].Value';
+                    errorDiv.classList.remove('d-none');
+                    return;
+                }
+                if (file.size > 5 * 1024 * 1024) {
+                    e.preventDefault();
+                    errorMsg.textContent = '@L["Templates_UploadErrorSize"].Value';
+                    errorDiv.classList.remove('d-none');
+                }
+            });
+        })();
+    </script>
+}

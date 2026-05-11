@@ -1,0 +1,77 @@
+@model List<TenantViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["Tenants_PageTitle"];
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Tenants_Pretitle"]</div>
+                <h2 class="page-title">@L["Tenants_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                <a href="@Url.Action("Create")" class="btn btn-primary">
+                    <i class="ti ti-plus me-2"></i> @L["Tenants_AddNew"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["KhachHang_TenKhachHang"]</th>
+                    <th>@L["Tenants_Ma"]</th>
+                    <th>@L["Tenants_LienHe"]</th>
+                    <th>@L["Tenants_NguoiDung"]</th>
+                    <th>@L["Shared_TrangThai"]</th>
+                    <th>@L["Tenants_NgayTao"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tenant in Model)
+                {
+                    <tr>
+                        <td><strong>@tenant.Name</strong></td>
+                        <td><code>@tenant.Code</code></td>
+                        <td class="text-muted">@(tenant.ContactEmail ?? "—")</td>
+                        <td><span class="badge bg-blue-lt">@tenant.UserCount</span></td>
+                        <td>
+                            @if (tenant.IsActive)
+                            {
+                                <span class="badge bg-success-lt">@L["Shared_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-lt">@L["Shared_Inactive"]</span>
+                            }
+                        </td>
+                        <td class="text-muted">@tenant.CreatedAt.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <div class="btn-list flex-nowrap">
+                                <a href="@Url.Action("Edit", new { id = tenant.Id })" class="btn btn-sm btn-outline-primary">
+                                    <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                </a>
+                                <form method="post" asp-action="Delete" asp-route-id="@tenant.Id" class="d-inline"
+                                      onsubmit="return confirm('@L["Tenants_DeactivateConfirm"]')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="ti ti-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

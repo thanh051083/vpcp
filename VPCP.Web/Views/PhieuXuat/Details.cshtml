@@ -1,0 +1,387 @@
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@model VPCP.Web.Models.PhieuXuatDetailsViewModel
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = $"{L["PhieuXuat_PageTitle"].Value} #{Model.SOPHIEU}";
+    var selectedDate = ViewBag.SelectedDate as string;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["PhieuXuat_DetailsTitle"]</div>
+                <h2 class="page-title">
+                    @L["Shared_Phieu"] #@(Model.SOPHIEU?.ToString() ?? "—")
+                    <small class="text-muted ms-2">— @(Model.TENMACBETONG ?? "—")</small>
+                </h2>
+            </div>
+            <div class="col-auto ms-auto">
+                @* ViewBag.ButtonMappings: List<(int ButtonIndex, string DisplayName)> from Details action *@
+                @* Buttons rendered only for mapped, non-deleted templates. Zero buttons = no export section. *@
+                @{
+                    var docxMappings = ViewBag.ButtonMappings as IEnumerable<(int, string)> ?? Array.Empty<(int, string)>();
+                    bool isFirstBtn = true;
+                }
+                @foreach (var btn in docxMappings)
+                {
+                    <a href="@Url.Action("ExportDocx", "PhieuXuat", new { id = Model.STTLSTRON, buttonIndex = btn.Item1 })"
+                       class="btn @(isFirstBtn ? "btn-primary" : "btn-outline-primary") me-2"
+                       target="_blank">
+                        <i class="ti ti-file-word me-1"></i> @btn.Item2
+                    </a>
+                    isFirstBtn = false;
+                }
+                <a href="@Url.Action("Index", "PhieuXuat", new { date = selectedDate })" class="btn btn-outline-secondary">
+                    <i class="ti ti-arrow-left me-1"></i> @L["Shared_Back"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-xl mt-3">
+    <!-- Row 1: Khách hàng + Đơn hàng -->
+    <div class="row row-deck row-cards">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-user me-2"></i>@L["PhieuXuat_CustomerInfo"]</h3>
+                </div>
+                <div class="card-body">
+                    <div class="datagrid">
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_Customer"]</div>
+                            <div class="datagrid-content">@(Model.TENKHACHHANG ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_Project"]</div>
+                            <div class="datagrid-content">@(Model.TENDUAN ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_ConstructionSite"]</div>
+                            <div class="datagrid-content">@(Model.DIADIEMXD ?? "—")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-shopping-cart me-2"></i>@L["PhieuXuat_OrderInfo"]</h3>
+                </div>
+                <div class="card-body">
+                    <div class="datagrid">
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_WorkItem"]</div>
+                            <div class="datagrid-content">@(Model.TENHANGMUC ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_OrderedM3"]</div>
+                            <div class="datagrid-content">@(Model.METKHOIDATHANG?.ToString("N1") ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_CumulativeM3"]</div>
+                            <div class="datagrid-content">@(Model.METKHOITICHLUY?.ToString("N1") ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_TotalTickets"]</div>
+                            <div class="datagrid-content">@(Model.TONGSOPHIEU?.ToString() ?? "—")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: Phiếu xuất + Xe -->
+    <div class="row row-deck row-cards mt-3">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-file-text me-2"></i>@L["PhieuXuat_TicketInfo"]</h3>
+                </div>
+                <div class="card-body">
+                    <div class="datagrid">
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_BatchingStation"]</div>
+                            <div class="datagrid-content">@(Model.TENTRAM ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_TicketCode"]</div>
+                            <div class="datagrid-content">@(Model.MALSTRON)</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_TicketNo"]</div>
+                            <div class="datagrid-content">@(Model.SOPHIEU?.ToString() ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_MixDate"]</div>
+                            <div class="datagrid-content">@(Model.NGAYTRON.HasValue ? Model.NGAYTRON.Value.ToString("dd/MM/yyyy") : "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_GradeName"]</div>
+                            <div class="datagrid-content">@(Model.TENMACBETONG ?? "—")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-truck me-2"></i>@L["PhieuXuat_VehicleInfo"]</h3>
+                </div>
+                <div class="card-body">
+                    <div class="datagrid">
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_PlateNumber"]</div>
+                            <div class="datagrid-content">@(Model.BIENSO ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_Driver"]</div>
+                            <div class="datagrid-content">@(Model.TENLAIXE ?? "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_StartTime"]</div>
+                            <div class="datagrid-content">@(Model.GIOBATDAU.HasValue ? Model.GIOBATDAU.Value.ToString("HH:mm") : "—")</div>
+                        </div>
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">@L["PhieuXuat_EndTime"]</div>
+                            <div class="datagrid-content">@(Model.GIOXONG.HasValue ? Model.GIOXONG.Value.ToString("HH:mm") : "—")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: Mác bê tông + Tổng khối lượng -->
+    <div class="row row-deck row-cards mt-3">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-flask me-2"></i>@L["PhieuXuat_ConcreteGrade"]</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center">@L["PhieuXuat_GradeName"]</th>
+                                <th class="text-center">@L["PhieuXuat_Strength"]</th>
+                                <th class="text-center">@L["PhieuXuat_MaxAggregate"]</th>
+                                <th class="text-center">@L["PhieuXuat_Slump"]</th>
+                                <th class="text-center">@L["PhieuXuat_Admixture"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">@(Model.TENMACBETONG ?? "—")</td>
+                                <td class="text-center">@(Model.CUONGDO?.ToString() ?? "—")</td>
+                                <td class="text-center">@(Model.COTLIEUMAX?.ToString() ?? "—")</td>
+                                <td class="text-center">@(Model.DOSUT ?? "—")</td>
+                                <td class="text-center">@(Model.TenPhuGia ?? "—")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tổng khối lượng card -->
+        @if (Model.MaterialGroups.Any())
+        {
+            var maxGateCount = Model.MaterialGroups.Max(mg => mg.Gates.Count);
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="ti ti-scale me-2"></i>@L["PhieuXuat_TotalVolume"]</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>@L["PhieuXuat_Material"]</th>
+                                    @for (var i = 1; i <= maxGateCount; i++)
+                                    {
+                                        <th class="text-end">@i</th>
+                                    }
+                                    <th>@L["PhieuXuat_Unit"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var group in Model.MaterialGroups)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@group.DisplayName</td>
+                                        @foreach (var gate in group.Gates)
+                                        {
+                                            <td class="text-end">@(gate.SOLUONGTHUCTE?.ToString("N1") ?? "—")</td>
+                                        }
+                                        @for (var i = group.Gates.Count; i < maxGateCount; i++)
+                                        {
+                                            <td></td>
+                                        }
+                                        <td>@group.DonViTinh</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Row 2b: Bù vật liệu -->
+    @if (Model.BuVatLieuList.Any())
+    {
+        <div class="row mt-3">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="ti ti-adjustments me-2"></i>@L["PhieuXuat_MaterialAdjustment"]</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>@L["PhieuXuat_Material"]</th>
+                                    @foreach (var bv in Model.BuVatLieuList)
+                                    {
+                                        <th class="text-end">@bv.TENCUAVL</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">@L["PhieuXuat_Moisture"]</td>
+                                    @foreach (var bv in Model.BuVatLieuList)
+                                    {
+                                        <td class="text-end">@(bv.DOAM?.ToString("N1") ?? "0")</td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">@L["PhieuXuat_GravelAdjust"]</td>
+                                    @foreach (var bv in Model.BuVatLieuList)
+                                    {
+                                        <td class="text-end">@(bv.BUSOI?.ToString("N1") ?? "0")</td>
+                                    }
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">@L["PhieuXuat_StoneDeduct"]</td>
+                                    @foreach (var bv in Model.BuVatLieuList)
+                                    {
+                                        <td class="text-end">@(bv.DOSOI?.ToString("N1") ?? "0")</td>
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Row 3: Batch Details with dynamic gate columns -->
+    @if (Model.Batches.Any() && Model.GateTotals.Any())
+    {
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="ti ti-list-details me-2"></i>@L["PhieuXuat_BatchDetails"]</h3>
+                        <div class="card-actions">
+                            <span class="badge bg-blue-lt">@Model.Batches.Count @L["PhieuXuat_BatchCount"]</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table table-striped">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" class="align-middle">@L["PhieuXuat_BatchNo"]</th>
+                                    <th rowspan="2" class="text-end align-middle">m³</th>
+                                    @foreach (var gate in Model.GateTotals)
+                                    {
+                                        <th colspan="2" class="text-center border-start">@gate.TENCUAVL</th>
+                                    }
+                                </tr>
+                                <tr>
+                                    @foreach (var gate in Model.GateTotals)
+                                    {
+                                        <th class="text-end border-start">TĐ</th>
+                                        <th class="text-end">T.</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-light fw-bold">
+                                    <td>@(Model.InPhieuCP ? L["PhieuXuat_MixRecipe"].Value : L["PhieuXuat_DesignQuantity"].Value)</td>
+                                    <td class="text-end">1m3</td>
+                                    @for (var gi = 0; gi < Model.GateTotals.Count; gi++)
+                                    {
+                                        @if (Model.GateDesignQuantities.TryGetValue(gi, out var dm))
+                                        {
+                                            <td class="text-end border-start">@(dm?.ToString("N1") ?? "—")</td>
+                                        }
+                                        else
+                                        {
+                                            <td class="text-end border-start">—</td>
+                                        }
+                                        <td class="text-end"></td>
+                                    }
+                                </tr>
+                                @foreach (var batch in Model.Batches)
+                                {
+                                    <tr>
+                                        <td>@(batch.SOTTMETRON?.ToString() ?? "—")</td>
+                                        <td class="text-end">@(batch.M3METRON?.ToString("N1") ?? "—")</td>
+                                        @for (var gi = 0; gi < Model.GateTotals.Count; gi++)
+                                        {
+                                            @if (batch.GateQuantities.TryGetValue(gi, out var qty))
+                                            {
+                                                <td class="text-end border-start">@(qty.SOLUONG?.ToString("N1") ?? "—")</td>
+                                                <td class="text-end">@(qty.SOLUONGT?.ToString("N1") ?? "—")</td>
+                                            }
+                                            else
+                                            {
+                                                <td class="text-end border-start">—</td>
+                                                <td class="text-end">—</td>
+                                            }
+                                        }
+                                    </tr>
+                                }
+                                <tr class="table-light fw-bold">
+                                    <td>@L["Shared_Total"]</td>
+                                    <td class="text-end">@(Model.Batches.Sum(b => b.M3METRON ?? 0).ToString("N1"))</td>
+                                    @for (var gi = 0; gi < Model.GateTotals.Count; gi++)
+                                    {
+                                        var idx = gi;
+                                        var totalTD = Model.Batches.Sum(b => b.GateQuantities.TryGetValue(idx, out var q) ? q.SOLUONG ?? 0 : 0);
+                                        var totalT = Model.Batches.Sum(b => b.GateQuantities.TryGetValue(idx, out var q) ? q.SOLUONGT ?? 0 : 0);
+                                        <td class="text-end border-start">@totalTD.ToString("N1")</td>
+                                        <td class="text-end">@totalT.ToString("N1")</td>
+                                    }
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (!Model.Batches.Any())
+    {
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center text-muted py-4">
+                        @L["PhieuXuat_NoBatchDetails"]
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

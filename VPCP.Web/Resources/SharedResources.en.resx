@@ -1,0 +1,2097 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string"/>
+              <xsd:attribute name="name" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ══ Account / Login strings ══ -->
+  <data name="Account_NotFoundOrInactive" xml:space="preserve">
+    <value>Email or password is incorrect, or the account has been deactivated.</value>
+  </data>
+  <data name="Account_LockedOut" xml:space="preserve">
+    <value>Account is locked. Please try again later.</value>
+  </data>
+  <data name="Account_InvalidCredentials" xml:space="preserve">
+    <value>Email or password is incorrect.</value>
+  </data>
+  <data name="Account_LoginTitle" xml:space="preserve">
+    <value>Sign in to your account</value>
+  </data>
+  <data name="Account_EmailLabel" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="Account_PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Account_PasswordPlaceholder" xml:space="preserve">
+    <value>Your password</value>
+  </data>
+  <data name="Account_ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="Account_RememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Account_LoginButton" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+
+  <!-- ══ Profile strings ══ -->
+  <data name="Profile_UpdatedOK" xml:space="preserve">
+    <value>Profile updated successfully.</value>
+  </data>
+  <data name="Profile_PasswordChangedOK" xml:space="preserve">
+    <value>Password changed successfully.</value>
+  </data>
+  <data name="Profile_LanguageSavedBanner" xml:space="preserve">
+    <value>Language saved. Changes apply after you log in again.</value>
+  </data>
+  <data name="Profile_LogoutNow" xml:space="preserve">
+    <value>Log out now</value>
+  </data>
+  <data name="Profile_SaveLanguage" xml:space="preserve">
+    <value>Save Language</value>
+  </data>
+  <data name="Profile_CardTitle" xml:space="preserve">
+    <value>Edit Profile</value>
+  </data>
+  <data name="Profile_SecurityCardTitle" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Profile_ChangePasswordLink" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+
+  <!-- ══ Navigation strings ══ -->
+  <data name="Nav_TrangChu" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Nav_DanhMuc" xml:space="preserve">
+    <value>Data Management</value>
+  </data>
+  <data name="Nav_KhachHang" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Nav_DuAn" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Nav_Xe" xml:space="preserve">
+    <value>Vehicles</value>
+  </data>
+  <data name="Nav_PhuGia" xml:space="preserve">
+    <value>Admixtures</value>
+  </data>
+  <data name="Nav_CapPhoi" xml:space="preserve">
+    <value>Mix Recipes</value>
+  </data>
+  <data name="Nav_DatHang" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Nav_PhieuXuat" xml:space="preserve">
+    <value>Delivery Tickets</value>
+  </data>
+  <data name="Nav_ThongKe" xml:space="preserve">
+    <value>Production Stats</value>
+  </data>
+  <data name="Nav_CaiDat" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Nav_TramTron" xml:space="preserve">
+    <value>Batching Stations</value>
+  </data>
+  <data name="Nav_CuaVatLieu" xml:space="preserve">
+    <value>Material Bins</value>
+  </data>
+  <data name="Nav_KieuDongBo" xml:space="preserve">
+    <value>Sync Mode</value>
+  </data>
+  <data name="Nav_HoatDong" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Nav_HeThong" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Nav_NguoiDung" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Nav_Nhom" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Nav_VaiTro" xml:space="preserve">
+    <value>Roles &amp; Permissions</value>
+  </data>
+  <data name="Nav_KhachHangVPCP" xml:space="preserve">
+    <value>VPCP Customers</value>
+  </data>
+  <data name="Nav_NhatKyHoatDong" xml:space="preserve">
+    <value>Activity Log</value>
+  </data>
+  <data name="Nav_NhatKyLoi" xml:space="preserve">
+    <value>Error Log</value>
+  </data>
+  <data name="Nav_ThietLapChung" xml:space="preserve">
+    <value>General Settings</value>
+  </data>
+  <data name="Nav_QuanLyTemplate" xml:space="preserve">
+    <value>Template Manager</value>
+  </data>
+  <data name="Nav_QuanLyMenu" xml:space="preserve">
+    <value>Menu Manager</value>
+  </data>
+  <data name="Nav_HoSo" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="Nav_DoiMatKhau" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="Nav_DangXuat" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+
+  <!-- ══ Station / User / Footer shared strings ══ -->
+  <data name="Station_AllStations" xml:space="preserve">
+    <value>-- All Stations --</value>
+  </data>
+  <data name="Station_ClearSelection" xml:space="preserve">
+    <value>Clear station</value>
+  </data>
+  <data name="User_SuperAdminLabel" xml:space="preserve">
+    <value>System Administration</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© 2024 VPCP. All rights reserved.</value>
+  </data>
+
+  <!-- ══ Shared UI chrome strings ══ -->
+  <data name="Shared_FromDate" xml:space="preserve">
+    <value>From date</value>
+  </data>
+  <data name="Shared_ToDate" xml:space="preserve">
+    <value>To date</value>
+  </data>
+  <data name="Shared_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Shared_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Shared_Filtering" xml:space="preserve">
+    <value>Filtering</value>
+  </data>
+  <data name="Shared_ClearFilter" xml:space="preserve">
+    <value>Clear filter</value>
+  </data>
+  <data name="Shared_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Shared_NoData" xml:space="preserve">
+    <value>No data found for the selected period.</value>
+  </data>
+  <data name="Shared_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Shared_ExportExcel" xml:space="preserve">
+    <value>Export Excel</value>
+  </data>
+  <data name="Shared_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Shared_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Shared_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Shared_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Shared_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Shared_Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Shared_Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Shared_STT" xml:space="preserve">
+    <value>No.</value>
+  </data>
+  <data name="Shared_Order" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Shared_SelectOption" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Shared_DanhMuc" xml:space="preserve">
+    <value>Directory</value>
+  </data>
+  <data name="Shared_CaiDat" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Shared_QuanLy" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="Shared_TramTron" xml:space="preserve">
+    <value>Batching Station</value>
+  </data>
+  <data name="Shared_DiaChi" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Shared_KhachHang" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Shared_DuAn" xml:space="preserve">
+    <value>Project</value>
+  </data>
+
+  <!-- ══ KhachHang module strings ══ -->
+  <data name="KhachHang_PageTitle" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="KhachHang_AddNew" xml:space="preserve">
+    <value>Add customer</value>
+  </data>
+  <data name="KhachHang_CreateTitle" xml:space="preserve">
+    <value>Add customer</value>
+  </data>
+  <data name="KhachHang_EditTitle" xml:space="preserve">
+    <value>Edit customer</value>
+  </data>
+  <data name="KhachHang_TenKhachHang" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="KhachHang_MaKH" xml:space="preserve">
+    <value>Customer Code</value>
+  </data>
+  <data name="KhachHang_DiaChiPlaceholder" xml:space="preserve">
+    <value>Customer address</value>
+  </data>
+  <data name="KhachHang_NoData" xml:space="preserve">
+    <value>No customers found.</value>
+  </data>
+  <data name="KhachHang_DeleteConfirm" xml:space="preserve">
+    <value>Delete this customer?</value>
+  </data>
+
+  <!-- ══ DuAn module strings ══ -->
+  <data name="DuAn_PageTitle" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="DuAn_AddNew" xml:space="preserve">
+    <value>Add project</value>
+  </data>
+  <data name="DuAn_CreateTitle" xml:space="preserve">
+    <value>Add project</value>
+  </data>
+  <data name="DuAn_EditTitle" xml:space="preserve">
+    <value>Edit project</value>
+  </data>
+  <data name="DuAn_TenDuAn" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="DuAn_TenDuAnPlaceholder" xml:space="preserve">
+    <value>Project / construction name</value>
+  </data>
+  <data name="DuAn_DiaDiemXD" xml:space="preserve">
+    <value>Construction Site</value>
+  </data>
+  <data name="DuAn_HangMuc" xml:space="preserve">
+    <value>Work Item</value>
+  </data>
+  <data name="DuAn_MaDA" xml:space="preserve">
+    <value>Project Code</value>
+  </data>
+  <data name="DuAn_NoData" xml:space="preserve">
+    <value>No projects found.</value>
+  </data>
+  <data name="DuAn_DeleteConfirm" xml:space="preserve">
+    <value>Delete this project?</value>
+  </data>
+
+  <!-- ══ Xe module strings ══ -->
+  <data name="Xe_PageTitle" xml:space="preserve">
+    <value>Vehicles</value>
+  </data>
+  <data name="Xe_AddNew" xml:space="preserve">
+    <value>Add vehicle</value>
+  </data>
+  <data name="Xe_CreateTitle" xml:space="preserve">
+    <value>Add vehicle</value>
+  </data>
+  <data name="Xe_EditTitle" xml:space="preserve">
+    <value>Edit vehicle</value>
+  </data>
+  <data name="Xe_BienSo" xml:space="preserve">
+    <value>License Plate</value>
+  </data>
+  <data name="Xe_TenLaiXe" xml:space="preserve">
+    <value>Driver Name</value>
+  </data>
+  <data name="Xe_MaBX" xml:space="preserve">
+    <value>Driver Code</value>
+  </data>
+  <data name="Xe_NoData" xml:space="preserve">
+    <value>No vehicles found.</value>
+  </data>
+  <data name="Xe_DeleteConfirm" xml:space="preserve">
+    <value>Delete this vehicle?</value>
+  </data>
+
+  <!-- ══ PhuGia module strings ══ -->
+  <data name="PhuGia_PageTitle" xml:space="preserve">
+    <value>Admixtures</value>
+  </data>
+  <data name="PhuGia_AddNew" xml:space="preserve">
+    <value>Add admixture</value>
+  </data>
+  <data name="PhuGia_CreateTitle" xml:space="preserve">
+    <value>Add admixture</value>
+  </data>
+  <data name="PhuGia_EditTitle" xml:space="preserve">
+    <value>Edit admixture</value>
+  </data>
+  <data name="PhuGia_TenPhuGia" xml:space="preserve">
+    <value>Admixture Name</value>
+  </data>
+  <data name="PhuGia_MaPhuGia" xml:space="preserve">
+    <value>Admixture Code</value>
+  </data>
+  <data name="PhuGia_NoData" xml:space="preserve">
+    <value>No admixtures found.</value>
+  </data>
+  <data name="PhuGia_DeleteConfirm" xml:space="preserve">
+    <value>Delete this admixture?</value>
+  </data>
+
+  <!-- ══ CuaVatLieu module strings ══ -->
+  <data name="CuaVatLieu_PageTitle" xml:space="preserve">
+    <value>Material Bins</value>
+  </data>
+  <data name="CuaVatLieu_AddNew" xml:space="preserve">
+    <value>Add bin</value>
+  </data>
+  <data name="CuaVatLieu_CreateTitle" xml:space="preserve">
+    <value>Add material bin</value>
+  </data>
+  <data name="CuaVatLieu_EditTitle" xml:space="preserve">
+    <value>Edit material bin</value>
+  </data>
+  <data name="CuaVatLieu_TenCua" xml:space="preserve">
+    <value>Bin Name</value>
+  </data>
+  <data name="CuaVatLieu_LoaiVL" xml:space="preserve">
+    <value>Material Type</value>
+  </data>
+  <data name="CuaVatLieu_HesoQuyDoi" xml:space="preserve">
+    <value>Conversion Factor</value>
+  </data>
+  <data name="CuaVatLieu_DonViTinh" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="CuaVatLieu_InitDefault" xml:space="preserve">
+    <value>Init 9 default bins</value>
+  </data>
+  <data name="CuaVatLieu_InitConfirm" xml:space="preserve">
+    <value>Initialize 9 default material bins for this station?</value>
+  </data>
+  <data name="CuaVatLieu_SelectStationPrompt" xml:space="preserve">
+    <value>Please select a batching station</value>
+  </data>
+  <data name="CuaVatLieu_SelectStationHint" xml:space="preserve">
+    <value>Select a batching station from the left sidebar to view and manage material bins.</value>
+  </data>
+  <data name="CuaVatLieu_NoData" xml:space="preserve">
+    <value>No material bins yet. Click "Init 9 default bins" or "Add bin" to get started.</value>
+  </data>
+  <data name="CuaVatLieu_DeleteConfirm" xml:space="preserve">
+    <value>Delete this material bin?</value>
+  </data>
+
+  <!-- ══ MacBeTong module strings ══ -->
+  <data name="MacBeTong_PageTitle" xml:space="preserve">
+    <value>Mix Recipes</value>
+  </data>
+  <data name="MacBeTong_AddNew" xml:space="preserve">
+    <value>Add mix recipe</value>
+  </data>
+  <data name="MacBeTong_CreateTitle" xml:space="preserve">
+    <value>Add mix recipe</value>
+  </data>
+  <data name="MacBeTong_EditTitle" xml:space="preserve">
+    <value>Edit mix recipe</value>
+  </data>
+  <data name="MacBeTong_TenMac" xml:space="preserve">
+    <value>Recipe Name</value>
+  </data>
+  <data name="MacBeTong_CuongDo" xml:space="preserve">
+    <value>Strength</value>
+  </data>
+  <data name="MacBeTong_CotLieuMax" xml:space="preserve">
+    <value>Max Aggregate</value>
+  </data>
+  <data name="MacBeTong_DoSut" xml:space="preserve">
+    <value>Slump</value>
+  </data>
+  <data name="MacBeTong_DonGia" xml:space="preserve">
+    <value>Unit Price</value>
+  </data>
+  <data name="MacBeTong_TongKhoiLuong" xml:space="preserve">
+    <value>Total Weight (kg)</value>
+  </data>
+  <data name="MacBeTong_MaterialQuantities" xml:space="preserve">
+    <value>Material Quantities</value>
+  </data>
+  <data name="MacBeTong_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="MacBeTong_NoGatesWarning" xml:space="preserve">
+    <value>No material bins configured for this station. Cannot enter quantities.</value>
+  </data>
+  <data name="MacBeTong_NoData" xml:space="preserve">
+    <value>No mix recipes found.</value>
+  </data>
+  <data name="MacBeTong_DeleteConfirm" xml:space="preserve">
+    <value>Delete this mix recipe?</value>
+  </data>
+
+  <!-- ══ DatHang module strings ══ -->
+  <data name="DatHang_PageTitle" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="DatHang_AddNew" xml:space="preserve">
+    <value>Add order</value>
+  </data>
+  <data name="DatHang_CreateTitle" xml:space="preserve">
+    <value>Add order</value>
+  </data>
+  <data name="DatHang_EditTitle" xml:space="preserve">
+    <value>Edit order</value>
+  </data>
+  <data name="DatHang_MaDH" xml:space="preserve">
+    <value>Order Code</value>
+  </data>
+  <data name="DatHang_CapPhoi" xml:space="preserve">
+    <value>Mix Recipe</value>
+  </data>
+  <data name="DatHang_M3DatHang" xml:space="preserve">
+    <value>Ordered Volume (m³)</value>
+  </data>
+  <data name="DatHang_NgayDat" xml:space="preserve">
+    <value>Order Date</value>
+  </data>
+  <data name="DatHang_SoPhieu" xml:space="preserve">
+    <value>Ticket Count</value>
+  </data>
+  <data name="DatHang_TichLuy" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="DatHang_TienDo" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="DatHang_TienDoNoData" xml:space="preserve">
+    <value>Progress: no data</value>
+  </data>
+  <data name="DatHang_SelectKhachHang" xml:space="preserve">
+    <value>Select customer</value>
+  </data>
+  <data name="DatHang_SelectDuAn" xml:space="preserve">
+    <value>Select project</value>
+  </data>
+  <data name="DatHang_SelectCapPhoi" xml:space="preserve">
+    <value>Select mix recipe</value>
+  </data>
+  <data name="DatHang_NoData" xml:space="preserve">
+    <value>No orders found.</value>
+  </data>
+  <data name="DatHang_DeleteConfirm" xml:space="preserve">
+    <value>Delete this order?</value>
+  </data>
+
+  <!-- ══ TramTron module strings ══ -->
+  <data name="TramTron_PageTitle" xml:space="preserve">
+    <value>Batching Stations</value>
+  </data>
+  <data name="TramTron_AddNew" xml:space="preserve">
+    <value>Add station</value>
+  </data>
+  <data name="TramTron_CreateTitle" xml:space="preserve">
+    <value>Add batching station</value>
+  </data>
+  <data name="TramTron_EditTitle" xml:space="preserve">
+    <value>Edit batching station</value>
+  </data>
+  <data name="TramTron_TenTram" xml:space="preserve">
+    <value>Station Name</value>
+  </data>
+  <data name="TramTron_DiaDiem" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="TramTron_SDT" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="TramTron_CongSuat" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="TramTron_SoTram" xml:space="preserve">
+    <value>Station Number</value>
+  </data>
+  <data name="TramTron_TonTai" xml:space="preserve">
+    <value>Exists</value>
+  </data>
+  <data name="TramTron_TrangThaiHD" xml:space="preserve">
+    <value>Operating Status</value>
+  </data>
+  <data name="TramTron_InPhieuCP" xml:space="preserve">
+    <value>Print mix recipe ticket</value>
+  </data>
+  <data name="TramTron_DangHoatDong" xml:space="preserve">
+    <value>Currently active</value>
+  </data>
+  <data name="TramTron_Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="TramTron_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="TramTron_ConnectedTitle" xml:space="preserve">
+    <value>Station is operating (STATUS:</value>
+  </data>
+  <data name="TramTron_Disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="TramTron_DisconnectedTitle" xml:space="preserve">
+    <value>Station not responding (STATUS:</value>
+  </data>
+  <data name="TramTron_NoData" xml:space="preserve">
+    <value>No batching stations found.</value>
+  </data>
+  <data name="TramTron_DeleteConfirm" xml:space="preserve">
+    <value>Delete this batching station?</value>
+  </data>
+
+  <!-- ══ Dashboard strings ══ -->
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Dashboard_Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="Dashboard_ThisWeek" xml:space="preserve">
+    <value>This week</value>
+  </data>
+  <data name="Dashboard_LastWeek" xml:space="preserve">
+    <value>Last week</value>
+  </data>
+  <data name="Dashboard_ThisMonth" xml:space="preserve">
+    <value>This month</value>
+  </data>
+  <data name="Dashboard_LastMonth" xml:space="preserve">
+    <value>Last month</value>
+  </data>
+  <data name="Dashboard_Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Dashboard_SelectStationPrompt" xml:space="preserve">
+    <value>Please select a station to view production data.</value>
+  </data>
+  <data name="Dashboard_SelectStation" xml:space="preserve">
+    <value>Select station</value>
+  </data>
+  <data name="Dashboard_TotalM3" xml:space="preserve">
+    <value>Total m³</value>
+  </data>
+  <data name="Dashboard_Batches" xml:space="preserve">
+    <value>Batches</value>
+  </data>
+  <data name="Dashboard_Tickets" xml:space="preserve">
+    <value>Tickets</value>
+  </data>
+  <data name="Dashboard_StationConnections" xml:space="preserve">
+    <value>Station connections</value>
+  </data>
+  <data name="Dashboard_AllConnected" xml:space="preserve">
+    <value>All stations connected</value>
+  </data>
+  <data name="Dashboard_Disconnected" xml:space="preserve">
+    <value>station(s) disconnected</value>
+  </data>
+  <data name="Dashboard_ProductionByStation" xml:space="preserve">
+    <value>Production by station</value>
+  </data>
+  <data name="Dashboard_StationOverview" xml:space="preserve">
+    <value>Batching station overview</value>
+  </data>
+  <data name="Dashboard_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Dashboard_CapacityLocation" xml:space="preserve">
+    <value>Capacity — Location</value>
+  </data>
+  <data name="Dashboard_TotalVolume" xml:space="preserve">
+    <value>Total volume</value>
+  </data>
+  <data name="Dashboard_LastCustomer" xml:space="preserve">
+    <value>Last customer</value>
+  </data>
+  <data name="Dashboard_LastVehicle" xml:space="preserve">
+    <value>Last vehicle</value>
+  </data>
+  <data name="Dashboard_LastVolume" xml:space="preserve">
+    <value>Last batch volume</value>
+  </data>
+  <data name="Dashboard_LastGrade" xml:space="preserve">
+    <value>Last grade</value>
+  </data>
+  <data name="Dashboard_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Dashboard_StationInactive" xml:space="preserve">
+    <value>Station is decommissioned</value>
+  </data>
+  <data name="Dashboard_Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="Dashboard_StationConnected" xml:space="preserve">
+    <value>Station is connected / active</value>
+  </data>
+  <data name="Dashboard_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="Dashboard_StationDisconnected" xml:space="preserve">
+    <value>Station is disconnected / inactive</value>
+  </data>
+  <data name="Dashboard_LostConnection" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Dashboard_Viewing" xml:space="preserve">
+    <value>viewing</value>
+  </data>
+  <data name="Dashboard_NoStationData" xml:space="preserve">
+    <value>No batching station data available.</value>
+  </data>
+  <data name="Dashboard_StatusHint" xml:space="preserve">
+    <value>Status is updated on page load. Click</value>
+  </data>
+  <data name="Dashboard_StatusHint2" xml:space="preserve">
+    <value>to check again.</value>
+  </data>
+  <data name="Dashboard_ActiveStation" xml:space="preserve">
+    <value>Station is operating (STATUS changing)</value>
+  </data>
+  <data name="Dashboard_InactiveStation" xml:space="preserve">
+    <value>Station not responding</value>
+  </data>
+  <data name="Dashboard_RecentBatches" xml:space="preserve">
+    <value>Recent batches</value>
+  </data>
+  <data name="Dashboard_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Dashboard_PlateNumber" xml:space="preserve">
+    <value>Plate</value>
+  </data>
+  <data name="Dashboard_Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Dashboard_Grade" xml:space="preserve">
+    <value>Mix Recipe</value>
+  </data>
+  <data name="Dashboard_NoBatchData" xml:space="preserve">
+    <value>No batch data</value>
+  </data>
+  <data name="Dashboard_View" xml:space="preserve">
+    <value>View</value>
+  </data>
+
+  <!-- ══ PhieuXuat strings ══ -->
+  <data name="PhieuXuat_PageTitle" xml:space="preserve">
+    <value>Delivery Tickets</value>
+  </data>
+  <data name="PhieuXuat_SelectStationPrompt" xml:space="preserve">
+    <value>Please select a station to view delivery tickets.</value>
+  </data>
+  <data name="PhieuXuat_PlateNumber" xml:space="preserve">
+    <value>Plate No.</value>
+  </data>
+  <data name="PhieuXuat_Driver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="PhieuXuat_DriverPlaceholder" xml:space="preserve">
+    <value>Driver name...</value>
+  </data>
+  <data name="PhieuXuat_Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="PhieuXuat_CustomerPlaceholder" xml:space="preserve">
+    <value>Customer name...</value>
+  </data>
+  <data name="PhieuXuat_TicketList" xml:space="preserve">
+    <value>Ticket list</value>
+  </data>
+  <data name="PhieuXuat_TicketNo" xml:space="preserve">
+    <value>Ticket No.</value>
+  </data>
+  <data name="PhieuXuat_ConcreteGrade" xml:space="preserve">
+    <value>Concrete Grade</value>
+  </data>
+  <data name="PhieuXuat_TotalM3" xml:space="preserve">
+    <value>Total m³</value>
+  </data>
+  <data name="PhieuXuat_StartTime" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="PhieuXuat_EndTime" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="PhieuXuat_NoResultsFilter" xml:space="preserve">
+    <value>No delivery tickets match the current filter.</value>
+  </data>
+  <data name="PhieuXuat_NoResultsPeriod" xml:space="preserve">
+    <value>No delivery tickets for the selected period.</value>
+  </data>
+  <data name="PhieuXuat_DetailsTitle" xml:space="preserve">
+    <value>Delivery ticket details</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfSummary" xml:space="preserve">
+    <value>Export PDF Summary</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfDetail" xml:space="preserve">
+    <value>Export PDF Detail</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfDetailTD" xml:space="preserve">
+    <value>Export PDF Detail (TD)</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfDetailCP" xml:space="preserve">
+    <value>Export PDF Detail (CP)</value>
+  </data>
+  <data name="PhieuXuat_CustomerInfo" xml:space="preserve">
+    <value>Customer information</value>
+  </data>
+  <data name="PhieuXuat_Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="PhieuXuat_ConstructionSite" xml:space="preserve">
+    <value>Construction site</value>
+  </data>
+  <data name="PhieuXuat_OrderInfo" xml:space="preserve">
+    <value>Order information</value>
+  </data>
+  <data name="PhieuXuat_WorkItem" xml:space="preserve">
+    <value>Work item</value>
+  </data>
+  <data name="PhieuXuat_OrderedM3" xml:space="preserve">
+    <value>Ordered m³</value>
+  </data>
+  <data name="PhieuXuat_CumulativeM3" xml:space="preserve">
+    <value>Cumulative m³</value>
+  </data>
+  <data name="PhieuXuat_TotalTickets" xml:space="preserve">
+    <value>Total tickets</value>
+  </data>
+  <data name="PhieuXuat_TicketInfo" xml:space="preserve">
+    <value>Delivery ticket information</value>
+  </data>
+  <data name="PhieuXuat_BatchingStation" xml:space="preserve">
+    <value>Batching station</value>
+  </data>
+  <data name="PhieuXuat_TicketCode" xml:space="preserve">
+    <value>Ticket code</value>
+  </data>
+  <data name="PhieuXuat_MixDate" xml:space="preserve">
+    <value>Mix date</value>
+  </data>
+  <data name="PhieuXuat_GradeName" xml:space="preserve">
+    <value>Grade name</value>
+  </data>
+  <data name="PhieuXuat_VehicleInfo" xml:space="preserve">
+    <value>Vehicle information</value>
+  </data>
+  <data name="PhieuXuat_Strength" xml:space="preserve">
+    <value>Strength (kg/cm²)</value>
+  </data>
+  <data name="PhieuXuat_MaxAggregate" xml:space="preserve">
+    <value>Max aggregate (mm)</value>
+  </data>
+  <data name="PhieuXuat_Slump" xml:space="preserve">
+    <value>Slump (mm)</value>
+  </data>
+  <data name="PhieuXuat_Admixture" xml:space="preserve">
+    <value>Admixture</value>
+  </data>
+  <data name="PhieuXuat_TotalVolume" xml:space="preserve">
+    <value>Total volume</value>
+  </data>
+  <data name="PhieuXuat_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="PhieuXuat_Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="PhieuXuat_MaterialAdjustment" xml:space="preserve">
+    <value>Material adjustment</value>
+  </data>
+  <data name="PhieuXuat_Moisture" xml:space="preserve">
+    <value>Moisture (%)</value>
+  </data>
+  <data name="PhieuXuat_GravelAdjust" xml:space="preserve">
+    <value>Gravel adjust (%)</value>
+  </data>
+  <data name="PhieuXuat_StoneDeduct" xml:space="preserve">
+    <value>Stone deduct (%)</value>
+  </data>
+  <data name="PhieuXuat_BatchDetails" xml:space="preserve">
+    <value>Batch details</value>
+  </data>
+  <data name="PhieuXuat_BatchCount" xml:space="preserve">
+    <value>batch(es)</value>
+  </data>
+  <data name="PhieuXuat_BatchNo" xml:space="preserve">
+    <value>Batch No.</value>
+  </data>
+  <data name="PhieuXuat_MixRecipe" xml:space="preserve">
+    <value>Mix recipe</value>
+  </data>
+  <data name="PhieuXuat_DesignQuantity" xml:space="preserve">
+    <value>Design quantity</value>
+  </data>
+  <data name="PhieuXuat_NoBatchDetails" xml:space="preserve">
+    <value>No batch details available for this ticket.</value>
+  </data>
+
+  <!-- ══ ThongKe strings ══ -->
+  <data name="ThongKe_PageTitle" xml:space="preserve">
+    <value>Production Statistics</value>
+  </data>
+  <data name="ThongKe_ViewMode" xml:space="preserve">
+    <value>View mode</value>
+  </data>
+  <data name="ThongKe_Detailed" xml:space="preserve">
+    <value>Detailed</value>
+  </data>
+  <data name="ThongKe_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="ThongKe_WorkItem" xml:space="preserve">
+    <value>Work item</value>
+  </data>
+  <data name="ThongKe_Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="ThongKe_ConcreteGrade" xml:space="preserve">
+    <value>Concrete grade</value>
+  </data>
+  <data name="ThongKe_MixTruck" xml:space="preserve">
+    <value>Mix truck</value>
+  </data>
+  <data name="ThongKe_SelectStationPrompt" xml:space="preserve">
+    <value>Please select a station to view production statistics.</value>
+  </data>
+  <data name="ThongKe_SummaryStats" xml:space="preserve">
+    <value>Summary statistics</value>
+  </data>
+  <data name="ThongKe_DetailedStats" xml:space="preserve">
+    <value>Detailed statistics</value>
+  </data>
+  <data name="ThongKe_Rows" xml:space="preserve">
+    <value>row(s)</value>
+  </data>
+  <data name="ThongKe_Batches" xml:space="preserve">
+    <value>batch(es)</value>
+  </data>
+  <data name="ThongKe_StartTime" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="ThongKe_EndTime" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="ThongKe_Project" xml:space="preserve">
+    <value>Project name</value>
+  </data>
+  <data name="ThongKe_Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="ThongKe_Plate" xml:space="preserve">
+    <value>Plate No.</value>
+  </data>
+  <data name="ThongKe_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="ThongKe_Admixture" xml:space="preserve">
+    <value>Admixture</value>
+  </data>
+  <data name="ThongKe_TotalStats" xml:space="preserve">
+    <value>Totals</value>
+  </data>
+  <data name="ThongKe_TotalWeight" xml:space="preserve">
+    <value>Total weight</value>
+  </data>
+  <data name="ThongKe_TotalVolume" xml:space="preserve">
+    <value>Total volume</value>
+  </data>
+
+  <!-- ══ Users module strings ══ -->
+  <data name="Users_PageTitle" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Users_AddNew" xml:space="preserve">
+    <value>Add user</value>
+  </data>
+  <data name="Users_CreateTitle" xml:space="preserve">
+    <value>Create user</value>
+  </data>
+  <data name="Users_EditTitle" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="Users_HoVaTen" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Users_VaiTro" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Users_Nhom" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Users_KhachHangTenant" xml:space="preserve">
+    <value>Customer (Tenant)</value>
+  </data>
+  <data name="Users_TenantHint" xml:space="preserve">
+    <value>Leave blank = VPCP system user</value>
+  </data>
+  <data name="Users_SoDienThoai" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="Users_DangHoatDong" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Users_MatKhau" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Users_MatKhauHint" xml:space="preserve">
+    <value>(leave blank to keep unchanged)</value>
+  </data>
+  <data name="Users_MatKhauMin" xml:space="preserve">
+    <value>Minimum 8 characters</value>
+  </data>
+  <data name="Users_XacNhanMatKhau" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Users_XacNhanMatKhauHint" xml:space="preserve">
+    <value>Re-enter password</value>
+  </data>
+  <data name="Users_NoRoles" xml:space="preserve">
+    <value>No roles available</value>
+  </data>
+  <data name="Users_NoGroups" xml:space="preserve">
+    <value>No groups available</value>
+  </data>
+  <data name="Users_NoData" xml:space="preserve">
+    <value>No users found</value>
+  </data>
+  <data name="Users_DeactivateConfirm" xml:space="preserve">
+    <value>Are you sure you want to deactivate this user?</value>
+  </data>
+
+  <!-- ══ Roles module strings ══ -->
+  <data name="Roles_PageTitle" xml:space="preserve">
+    <value>Roles &amp; Permissions</value>
+  </data>
+  <data name="Roles_AddNew" xml:space="preserve">
+    <value>Add role</value>
+  </data>
+  <data name="Roles_TenVaiTro" xml:space="preserve">
+    <value>Role Name</value>
+  </data>
+  <data name="Roles_MoTa" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Roles_Loai" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Roles_PhamVi" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="Roles_HeTHong" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Roles_TuyChinh" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Roles_SoQuyen" xml:space="preserve">
+    <value>Permission Count</value>
+  </data>
+  <data name="Roles_DeleteConfirm" xml:space="preserve">
+    <value>Delete this role?</value>
+  </data>
+
+  <!-- ══ Groups module strings ══ -->
+  <data name="Groups_PageTitle" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Groups_AddNew" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="Groups_TenNhom" xml:space="preserve">
+    <value>Group Name</value>
+  </data>
+  <data name="Groups_MoTa" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Groups_ThanhVien" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Groups_ThanhVienUnit" xml:space="preserve">
+    <value>member(s)</value>
+  </data>
+  <data name="Groups_NoData" xml:space="preserve">
+    <value>No groups found</value>
+  </data>
+  <data name="Groups_DeleteConfirm" xml:space="preserve">
+    <value>Delete this group?</value>
+  </data>
+
+  <!-- ══ Tenants module strings ══ -->
+  <data name="Tenants_PageTitle" xml:space="preserve">
+    <value>VPCP Customers</value>
+  </data>
+  <data name="Tenants_Pretitle" xml:space="preserve">
+    <value>System Administration</value>
+  </data>
+  <data name="Tenants_AddNew" xml:space="preserve">
+    <value>Add customer</value>
+  </data>
+  <data name="Tenants_Ma" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Tenants_LienHe" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Tenants_NguoiDung" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Tenants_NgayTao" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Tenants_DeactivateConfirm" xml:space="preserve">
+    <value>Deactivate this customer?</value>
+  </data>
+
+  <!-- ══ Settings module strings ══ -->
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>General Settings</value>
+  </data>
+  <data name="Settings_ThuongHieu" xml:space="preserve">
+    <value>Branding</value>
+  </data>
+  <data name="Settings_TenHeThong" xml:space="preserve">
+    <value>System name</value>
+  </data>
+  <data name="Settings_LogoHint" xml:space="preserve">
+    <value>PNG, JPG, SVG. Displayed in the sidebar and login page.</value>
+  </data>
+  <data name="Settings_FaviconHint" xml:space="preserve">
+    <value>ICO, PNG. Displayed in the browser tab.</value>
+  </data>
+  <data name="Settings_CauHinhSmtp" xml:space="preserve">
+    <value>Email configuration (SMTP)</value>
+  </data>
+  <data name="Settings_SuDungSsl" xml:space="preserve">
+    <value>Use SSL</value>
+  </data>
+  <data name="Settings_TenDangNhap" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Settings_MatKhau" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Settings_MatKhauHint" xml:space="preserve">
+    <value>Leave blank to keep unchanged</value>
+  </data>
+  <data name="Settings_EmailGui" xml:space="preserve">
+    <value>From email</value>
+  </data>
+  <data name="Settings_TenNguoiGui" xml:space="preserve">
+    <value>From name</value>
+  </data>
+  <data name="Settings_TestSmtp" xml:space="preserve">
+    <value>Send test email</value>
+  </data>
+  <data name="Settings_AuditRetention" xml:space="preserve">
+    <value>Auto-delete logs after (days)</value>
+  </data>
+  <data name="Settings_AuditRetentionHint" xml:space="preserve">
+    <value>Enter 0 to disable auto-delete. Default: 10 days. System checks every hour.</value>
+  </data>
+  <data name="Settings_LuuCaiDat" xml:space="preserve">
+    <value>Save Settings</value>
+  </data>
+
+  <!-- ══ ErrorLogs module strings ══ -->
+  <data name="ErrorLogs_PageTitle" xml:space="preserve">
+    <value>Error Log</value>
+  </data>
+  <data name="ErrorLogs_Pretitle" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="ErrorLogs_Nghiemtrong" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="ErrorLogs_CanhBao" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ErrorLogs_HomNay" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="ErrorLogs_Tong" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ErrorLogs_XoaTatCa" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="ErrorLogs_ClearConfirm" xml:space="preserve">
+    <value>Clear all error logs?</value>
+  </data>
+  <data name="ErrorLogs_MucDo" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="ErrorLogs_NoiDung" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="ErrorLogs_DuongDan" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="ErrorLogs_NoData" xml:space="preserve">
+    <value>No errors — Great!</value>
+  </data>
+
+  <!-- ══ Audit module strings ══ -->
+  <data name="Audit_PageTitle" xml:space="preserve">
+    <value>Activity Log</value>
+  </data>
+  <data name="Audit_Pretitle" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Audit_HanhDong" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Audit_DoiTuong" xml:space="preserve">
+    <value>Entity</value>
+  </data>
+  <data name="Audit_NguoiDung" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Audit_DiaChiIP" xml:space="preserve">
+    <value>IP Address</value>
+  </data>
+  <data name="Audit_NguoiDungPlaceholder" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Audit_NoData" xml:space="preserve">
+    <value>No log entries found</value>
+  </data>
+
+  <!-- ══ Profile module strings ══ -->
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="Profile_Pretitle" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Profile_EditProfile" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="Profile_Security" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Profile_ChangePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Profile_LanguageTitle" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Profile_CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Profile_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Profile_NewPasswordHint" xml:space="preserve">
+    <value>Minimum 8 characters including uppercase, lowercase, digit and special character</value>
+  </data>
+  <data name="Profile_ConfirmNewPassword" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+
+  <!-- ══ Shared filter/pagination strings ══ -->
+  <data name="Shared_TatCa" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Shared_Loc" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Shared_TimKiem" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Shared_TuNgay" xml:space="preserve">
+    <value>From date</value>
+  </data>
+  <data name="Shared_DenNgay" xml:space="preserve">
+    <value>To date</value>
+  </data>
+  <data name="Shared_ThoiGian" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Shared_TrangThai" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Shared_Trang" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Shared_BanGhi" xml:space="preserve">
+    <value>record(s)</value>
+  </data>
+  <data name="Shared_Truoc" xml:space="preserve">
+    <value>prev</value>
+  </data>
+  <data name="Shared_Sau" xml:space="preserve">
+    <value>next</value>
+  </data>
+  <data name="Shared_XoaBoLoc" xml:space="preserve">
+    <value>Clear filter</value>
+  </data>
+
+  <!-- ══ Shared restriction message ══ -->
+  <data name="Shared_SyncModeRestriction" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- ══ DataAnnotations / Validation strings ══ -->
+  <data name="Vui lòng nhập email" xml:space="preserve">
+    <value>Please enter email</value>
+  </data>
+  <data name="Email không hợp lệ" xml:space="preserve">
+    <value>Invalid email address</value>
+  </data>
+  <data name="Vui lòng nhập mật khẩu" xml:space="preserve">
+    <value>Please enter password</value>
+  </data>
+  <data name="Vui lòng nhập họ và tên" xml:space="preserve">
+    <value>Please enter full name</value>
+  </data>
+  <data name="Vui lòng nhập mật khẩu hiện tại" xml:space="preserve">
+    <value>Please enter current password</value>
+  </data>
+  <data name="Vui lòng nhập mật khẩu mới" xml:space="preserve">
+    <value>Please enter new password</value>
+  </data>
+  <data name="Mật khẩu tối thiểu 8 ký tự" xml:space="preserve">
+    <value>Password must be at least 8 characters</value>
+  </data>
+  <data name="Vui lòng xác nhận mật khẩu" xml:space="preserve">
+    <value>Please confirm password</value>
+  </data>
+  <data name="Mật khẩu xác nhận không khớp" xml:space="preserve">
+    <value>Passwords do not match</value>
+  </data>
+  <data name="Vui lòng nhập họ tên" xml:space="preserve">
+    <value>Please enter full name</value>
+  </data>
+  <data name="Vui lòng nhập tên vai trò" xml:space="preserve">
+    <value>Please enter role name</value>
+  </data>
+  <data name="Vui lòng nhập tên nhóm" xml:space="preserve">
+    <value>Please enter group name</value>
+  </data>
+  <data name="Vui lòng nhập tên khách hàng" xml:space="preserve">
+    <value>Please enter customer name</value>
+  </data>
+  <data name="Vui lòng nhập mã" xml:space="preserve">
+    <value>Please enter code</value>
+  </data>
+  <data name="Mã phải là chữ hoa và số" xml:space="preserve">
+    <value>Code must contain only uppercase letters and digits</value>
+  </data>
+  <data name="Vui lòng nhập tên dự án" xml:space="preserve">
+    <value>Please enter project name</value>
+  </data>
+  <data name="Vui lòng nhập biển số" xml:space="preserve">
+    <value>Please enter vehicle plate number</value>
+  </data>
+  <data name="Vui lòng nhập tên phụ gia" xml:space="preserve">
+    <value>Please enter admixture name</value>
+  </data>
+  <data name="Vui lòng nhập tên mác bê tông" xml:space="preserve">
+    <value>Please enter concrete grade name</value>
+  </data>
+  <data name="Vui lòng nhập cường độ" xml:space="preserve">
+    <value>Please enter compressive strength</value>
+  </data>
+  <data name="Vui lòng nhập cốt liệu max" xml:space="preserve">
+    <value>Please enter maximum aggregate size</value>
+  </data>
+  <data name="Vui lòng nhập độ sụt" xml:space="preserve">
+    <value>Please enter slump value</value>
+  </data>
+  <data name="Vui lòng nhập đơn giá" xml:space="preserve">
+    <value>Please enter unit price</value>
+  </data>
+  <data name="Vui lòng nhập tên trạm trộn" xml:space="preserve">
+    <value>Please enter batching station name</value>
+  </data>
+  <data name="Vui lòng chọn loại vật liệu" xml:space="preserve">
+    <value>Please select material type</value>
+  </data>
+  <data name="Vui lòng nhập tên cửa" xml:space="preserve">
+    <value>Please enter bin name</value>
+  </data>
+  <data name="Vui lòng nhập hệ số quy đổi" xml:space="preserve">
+    <value>Please enter conversion factor</value>
+  </data>
+  <data name="Vui lòng nhập đơn vị tính" xml:space="preserve">
+    <value>Please enter unit of measure</value>
+  </data>
+  <data name="Vui lòng nhập tên trạm" xml:space="preserve">
+    <value>Please enter station name</value>
+  </data>
+
+  <!-- ══ Controller TempData keys ══ -->
+
+  <!-- CuaVatLieu -->
+  <data name="CuaVatLieu_Created" xml:space="preserve">
+    <value>Material bin '{0}' created successfully.</value>
+  </data>
+  <data name="CuaVatLieu_Updated" xml:space="preserve">
+    <value>Material bin '{0}' updated successfully.</value>
+  </data>
+  <data name="CuaVatLieu_Deleted" xml:space="preserve">
+    <value>Material bin deleted successfully.</value>
+  </data>
+  <data name="CuaVatLieu_AlreadyHasBins" xml:space="preserve">
+    <value>This station already has material bins initialized.</value>
+  </data>
+  <data name="CuaVatLieu_InUseCannotDelete" xml:space="preserve">
+    <value>Cannot delete a material bin that is currently in use.</value>
+  </data>
+  <data name="CuaVatLieu_InitOK" xml:space="preserve">
+    <value>Material bins initialized successfully.</value>
+  </data>
+  <data name="CuaVatLieu_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+
+  <!-- DatHang -->
+  <data name="DatHang_Created" xml:space="preserve">
+    <value>Order created successfully.</value>
+  </data>
+  <data name="DatHang_Updated" xml:space="preserve">
+    <value>Order updated successfully.</value>
+  </data>
+  <data name="DatHang_Deleted" xml:space="preserve">
+    <value>Order deleted successfully.</value>
+  </data>
+  <data name="DatHang_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+  <data name="DatHang_SyncMode" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- DuAn -->
+  <data name="DuAn_Created" xml:space="preserve">
+    <value>Project '{0}' created successfully.</value>
+  </data>
+  <data name="DuAn_Updated" xml:space="preserve">
+    <value>Project '{0}' updated successfully.</value>
+  </data>
+  <data name="DuAn_Deleted" xml:space="preserve">
+    <value>Project deleted successfully.</value>
+  </data>
+  <data name="DuAn_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+  <data name="DuAn_SyncMode" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- ErrorLogs -->
+  <data name="ErrorLogs_Cleaned" xml:space="preserve">
+    <value>Old error logs cleared successfully.</value>
+  </data>
+
+  <!-- Groups -->
+  <data name="Groups_Created" xml:space="preserve">
+    <value>Group '{0}' created successfully.</value>
+  </data>
+  <data name="Groups_Updated" xml:space="preserve">
+    <value>Group '{0}' updated successfully.</value>
+  </data>
+  <data name="Groups_Deleted" xml:space="preserve">
+    <value>Group deleted successfully.</value>
+  </data>
+
+  <!-- KhachHang -->
+  <data name="KhachHang_Created" xml:space="preserve">
+    <value>Customer '{0}' created successfully.</value>
+  </data>
+  <data name="KhachHang_Updated" xml:space="preserve">
+    <value>Customer '{0}' updated successfully.</value>
+  </data>
+  <data name="KhachHang_Deleted" xml:space="preserve">
+    <value>Customer deleted successfully.</value>
+  </data>
+  <data name="KhachHang_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+  <data name="KhachHang_SyncMode" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- KieuDongBo -->
+  <data name="KieuDongBo_Updated" xml:space="preserve">
+    <value>Sync mode updated successfully.</value>
+  </data>
+
+  <!-- MacBeTong -->
+  <data name="MacBeTong_Created" xml:space="preserve">
+    <value>Concrete grade '{0}' created successfully.</value>
+  </data>
+  <data name="MacBeTong_Updated" xml:space="preserve">
+    <value>Concrete grade '{0}' updated successfully.</value>
+  </data>
+  <data name="MacBeTong_Deleted" xml:space="preserve">
+    <value>Concrete grade deleted successfully.</value>
+  </data>
+  <data name="MacBeTong_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+  <data name="MacBeTong_SyncMode" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- PhuGia -->
+  <data name="PhuGia_Created" xml:space="preserve">
+    <value>Admixture '{0}' created successfully.</value>
+  </data>
+  <data name="PhuGia_Updated" xml:space="preserve">
+    <value>Admixture '{0}' updated successfully.</value>
+  </data>
+  <data name="PhuGia_Deleted" xml:space="preserve">
+    <value>Admixture deleted successfully.</value>
+  </data>
+  <data name="PhuGia_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+  <data name="PhuGia_SyncMode" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- Roles -->
+  <data name="Roles_Created" xml:space="preserve">
+    <value>Role '{0}' created successfully.</value>
+  </data>
+  <data name="Roles_Updated" xml:space="preserve">
+    <value>Role '{0}' updated successfully.</value>
+  </data>
+  <data name="Roles_Deleted" xml:space="preserve">
+    <value>Role deleted successfully.</value>
+  </data>
+  <data name="Roles_CannotDeleteSystem" xml:space="preserve">
+    <value>Cannot delete a system role.</value>
+  </data>
+
+  <!-- Settings -->
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Settings saved successfully.</value>
+  </data>
+  <data name="Settings_SmtpNotConfigured" xml:space="preserve">
+    <value>SMTP not configured. Please enter mail server settings.</value>
+  </data>
+  <data name="Settings_SmtpTestOK" xml:space="preserve">
+    <value>Test email sent successfully.</value>
+  </data>
+  <data name="Settings_SmtpTestFailed" xml:space="preserve">
+    <value>Test email failed. Please check your SMTP configuration.</value>
+  </data>
+
+  <!-- Station -->
+  <data name="Station_Selected" xml:space="preserve">
+    <value>Station '{0}' selected.</value>
+  </data>
+  <data name="Station_NotFound" xml:space="preserve">
+    <value>Station not found.</value>
+  </data>
+  <data name="Station_NoAccess" xml:space="preserve">
+    <value>You do not have access to this station.</value>
+  </data>
+  <data name="Station_Cleared" xml:space="preserve">
+    <value>Station selection cleared.</value>
+  </data>
+
+  <!-- Tenants -->
+  <data name="Tenants_Created" xml:space="preserve">
+    <value>VPCP customer '{0}' created successfully.</value>
+  </data>
+  <data name="Tenants_Updated" xml:space="preserve">
+    <value>VPCP customer '{0}' updated successfully.</value>
+  </data>
+  <data name="Tenants_Deactivated" xml:space="preserve">
+    <value>VPCP customer deactivated successfully.</value>
+  </data>
+
+  <!-- TramTron -->
+  <data name="TramTron_Created" xml:space="preserve">
+    <value>Batching station '{0}' created successfully.</value>
+  </data>
+  <data name="TramTron_Updated" xml:space="preserve">
+    <value>Batching station '{0}' updated successfully.</value>
+  </data>
+  <data name="TramTron_Deleted" xml:space="preserve">
+    <value>Batching station deleted successfully.</value>
+  </data>
+  <data name="TramTron_HasChildren" xml:space="preserve">
+    <value>Cannot delete a batching station that has associated data.</value>
+  </data>
+
+  <!-- Users -->
+  <data name="Users_Created" xml:space="preserve">
+    <value>User '{0}' created successfully.</value>
+  </data>
+  <data name="Users_Updated" xml:space="preserve">
+    <value>User '{0}' updated successfully.</value>
+  </data>
+  <data name="Users_Deactivated" xml:space="preserve">
+    <value>User deactivated successfully.</value>
+  </data>
+  <data name="Users_CannotDeactivateSelf" xml:space="preserve">
+    <value>Cannot deactivate your own account.</value>
+  </data>
+  <data name="Users_CannotDeactivateSharedRole" xml:space="preserve">
+    <value>Cannot deactivate a user with a shared role.</value>
+  </data>
+
+  <!-- Xe -->
+  <data name="Xe_Created" xml:space="preserve">
+    <value>Vehicle '{0}' created successfully.</value>
+  </data>
+  <data name="Xe_Updated" xml:space="preserve">
+    <value>Vehicle '{0}' updated successfully.</value>
+  </data>
+  <data name="Xe_Deleted" xml:space="preserve">
+    <value>Vehicle deleted successfully.</value>
+  </data>
+  <data name="Xe_SelectStation" xml:space="preserve">
+    <value>Please select a batching station first.</value>
+  </data>
+  <data name="Xe_SyncMode" xml:space="preserve">
+    <value>This category is in station sync mode — adding, editing, or deleting from the server is not allowed.</value>
+  </data>
+
+  <!-- ══ Shared page pretitle for template/settings pages ══ -->
+  <data name="Shared_CauHinhHoSo" xml:space="preserve">
+    <value>Document Settings</value>
+  </data>
+
+  <!-- ══ Templates module strings (Phase 6) ══ -->
+  <data name="Templates_PageTitle" xml:space="preserve">
+    <value>Export Template Management</value>
+  </data>
+  <data name="Templates_Upload" xml:space="preserve">
+    <value>Upload Template</value>
+  </data>
+  <data name="Templates_UploadTitle" xml:space="preserve">
+    <value>Upload New Template</value>
+  </data>
+  <data name="Templates_UploadConfirm" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Templates_DisplayName" xml:space="preserve">
+    <value>Template Name</value>
+  </data>
+  <data name="Templates_DisplayNamePlaceholder" xml:space="preserve">
+    <value>E.g.: Summary form, TP form...</value>
+  </data>
+  <data name="Templates_DisplayNameHint" xml:space="preserve">
+    <value>This name appears on the export button</value>
+  </data>
+  <data name="Templates_FileLabel" xml:space="preserve">
+    <value>Template File (.docx)</value>
+  </data>
+  <data name="Templates_FileHint" xml:space="preserve">
+    <value>.docx only, max 5MB</value>
+  </data>
+  <data name="Templates_NoData" xml:space="preserve">
+    <value>No templates yet. Click 'Upload Template' to get started.</value>
+  </data>
+  <data name="Templates_DeleteConfirm" xml:space="preserve">
+    <value>Delete this template? Any export buttons using it will be disabled.</value>
+  </data>
+  <data name="Templates_ButtonMappingTitle" xml:space="preserve">
+    <value>Export Button Configuration</value>
+  </data>
+  <data name="Templates_ButtonN" xml:space="preserve">
+    <value>Button {0}</value>
+  </data>
+  <data name="Templates_NoMapping" xml:space="preserve">
+    <value>–– Not used ––</value>
+  </data>
+  <data name="Templates_SaveMapping" xml:space="preserve">
+    <value>Save mapping</value>
+  </data>
+  <data name="Templates_PlaceholderRef" xml:space="preserve">
+    <value>Supported Field Reference</value>
+  </data>
+  <data name="Templates_PlaceholderCount" xml:space="preserve">
+    <value>{0} fields</value>
+  </data>
+  <data name="Templates_PlaceholderNote" xml:space="preserve">
+    <value>Use the field names below (syntax {{field_name}}) when designing your .docx template.</value>
+  </data>
+  <data name="Templates_PlaceholderEmpty" xml:space="preserve">
+    <value>No fields registered yet.</value>
+  </data>
+  <data name="Templates_UploadSuccess" xml:space="preserve">
+    <value>Template "{0}" uploaded successfully.</value>
+  </data>
+  <data name="Templates_UploadErrorExtension" xml:space="preserve">
+    <value>Only .docx files are accepted (.docm and other formats are not allowed).</value>
+  </data>
+  <data name="Templates_UploadErrorSize" xml:space="preserve">
+    <value>File exceeds the 5MB size limit.</value>
+  </data>
+  <data name="Templates_UploadErrorGeneric" xml:space="preserve">
+    <value>Upload failed. Please try again.</value>
+  </data>
+  <data name="Templates_DeleteSuccess" xml:space="preserve">
+    <value>Template deleted.</value>
+  </data>
+  <data name="Templates_DeleteError" xml:space="preserve">
+    <value>Could not delete template. Please try again.</value>
+  </data>
+  <data name="Templates_MappingSaved" xml:space="preserve">
+    <value>Export button configuration saved.</value>
+  </data>
+  <data name="Templates_ColumnDisplayName" xml:space="preserve">
+    <value>Template Name</value>
+  </data>
+  <data name="Templates_ColumnFileName" xml:space="preserve">
+    <value>File Name</value>
+  </data>
+  <data name="Templates_ColumnUploadedAt" xml:space="preserve">
+    <value>Uploaded</value>
+  </data>
+  <data name="Templates_ColumnActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Templates_FieldName" xml:space="preserve">
+    <value>Field Name</value>
+  </data>
+  <data name="Templates_FieldDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Templates_FieldDataSource" xml:space="preserve">
+    <value>Data Source</value>
+  </data>
+  <data name="Templates_FieldFormatHint" xml:space="preserve">
+    <value>Format</value>
+  </data>
+
+  <!-- ══ Home / Activity page strings ══ -->
+  <data name="Home_AdminPretitle" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Home_PageTitle" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Home_Customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Home_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Home_ActiveUsers" xml:space="preserve">
+    <value>active</value>
+  </data>
+  <data name="Home_Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Home_Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Home_RecentActivities" xml:space="preserve">
+    <value>Recent activities</value>
+  </data>
+  <data name="Home_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Home_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Home_Entity" xml:space="preserve">
+    <value>Entity</value>
+  </data>
+  <data name="Home_IpAddress" xml:space="preserve">
+    <value>IP Address</value>
+  </data>
+  <data name="Home_Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Home_NoActivities" xml:space="preserve">
+    <value>No activities yet</value>
+  </data>
+
+  <!-- ══ Account / AccessDenied strings ══ -->
+  <data name="Account_AccessDeniedTitle" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Account_AccessDeniedSubtitle" xml:space="preserve">
+    <value>You do not have permission to access this resource. Please contact your administrator.</value>
+  </data>
+  <data name="Account_BackToHome" xml:space="preserve">
+    <value>Back to home</value>
+  </data>
+
+  <!-- ══ Error page strings ══ -->
+  <data name="Error_Cat_Database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="Error_Cat_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Error_Cat_Auth" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="Error_Cat_NotFound" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="Error_Cat_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Error_Cat_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Error_Cat_System" xml:space="preserve">
+    <value>System error</value>
+  </data>
+  <data name="Error_TrySuggestions" xml:space="preserve">
+    <value>You can try</value>
+  </data>
+  <data name="Error_GoBack" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="Error_BackToHome" xml:space="preserve">
+    <value>Back to home</value>
+  </data>
+  <data name="Error_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Error_Login" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Error_TechDetails" xml:space="preserve">
+    <value>Technical details</value>
+  </data>
+  <data name="Error_Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Error_RequestCode" xml:space="preserve">
+    <value>Request ID</value>
+  </data>
+
+  <!-- ══ Shared table filter strings ══ -->
+  <data name="Shared_QuickSearch" xml:space="preserve">
+    <value>Quick search...</value>
+  </data>
+  <data name="Shared_ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+
+  <!-- ══ Roles Create/Edit strings ══ -->
+  <data name="Roles_CreateTitle" xml:space="preserve">
+    <value>Create role</value>
+  </data>
+  <data name="Roles_EditTitle" xml:space="preserve">
+    <value>Edit role</value>
+  </data>
+  <data name="Roles_Pretitle" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Roles_Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+
+  <!-- ══ Tenants Create/Edit strings ══ -->
+  <data name="Tenants_CreateTitle" xml:space="preserve">
+    <value>Add customer</value>
+  </data>
+  <data name="Tenants_EditTitle" xml:space="preserve">
+    <value>Edit customer</value>
+  </data>
+  <data name="Tenants_CustomerName" xml:space="preserve">
+    <value>Customer name</value>
+  </data>
+  <data name="Tenants_CustomerNamePlaceholder" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="Tenants_CodeHint" xml:space="preserve">
+    <value>Uppercase only, unique identifier</value>
+  </data>
+  <data name="Tenants_ContactEmail" xml:space="preserve">
+    <value>Contact email</value>
+  </data>
+
+  <!-- ══ Groups Create/Edit strings ══ -->
+  <data name="Groups_CreateTitle" xml:space="preserve">
+    <value>Create group</value>
+  </data>
+  <data name="Groups_EditTitle" xml:space="preserve">
+    <value>Edit group</value>
+  </data>
+  <data name="Groups_Pretitle" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Groups_TenantLabel" xml:space="preserve">
+    <value>Customer (Tenant)</value>
+  </data>
+  <data name="Groups_TenantHint" xml:space="preserve">
+    <value>Leave blank = VPCP system group</value>
+  </data>
+  <data name="Groups_AssignRoles" xml:space="preserve">
+    <value>Assign roles</value>
+  </data>
+  <data name="Groups_NoRoles" xml:space="preserve">
+    <value>No roles available</value>
+  </data>
+
+  <!-- ══ Users Create/Edit strings ══ -->
+  <data name="Users_FullNamePlaceholder" xml:space="preserve">
+    <value>Enter full name</value>
+  </data>
+
+  <!-- ══ Error page fallback strings ══ -->
+  <data name="Error_DefaultTitle" xml:space="preserve">
+    <value>An error occurred</value>
+  </data>
+  <data name="Error_DefaultDescription" xml:space="preserve">
+    <value>An unexpected error occurred. Please try again later.</value>
+  </data>
+
+  <!-- ══ VPCP system tenant option ══ -->
+  <data name="Groups_CieSystemOption" xml:space="preserve">
+    <value>-- VPCP (System) --</value>
+  </data>
+
+  <!-- ══ Dashboard period labels ══ -->
+  <data name="Dashboard_Period_Today" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="Dashboard_Period_Yesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="Dashboard_Period_ThisWeek" xml:space="preserve">
+    <value>this week</value>
+  </data>
+  <data name="Dashboard_Period_LastWeek" xml:space="preserve">
+    <value>last week</value>
+  </data>
+  <data name="Dashboard_Period_ThisMonth" xml:space="preserve">
+    <value>this month</value>
+  </data>
+  <data name="Dashboard_Period_LastMonth" xml:space="preserve">
+    <value>last month</value>
+  </data>
+
+  <!-- ══ Shared_Phieu ══ -->
+  <data name="Shared_Phieu" xml:space="preserve">
+    <value>ticket(s)</value>
+  </data>
+
+  <!-- ══ MenuAdmin ══ -->
+  <data name="MenuAdmin_PageTitle" xml:space="preserve">
+    <value>Menu Configuration</value>
+  </data>
+  <data name="MenuAdmin_Pretitle" xml:space="preserve">
+    <value>System Administration</value>
+  </data>
+  <data name="MenuAdmin_CardTitle" xml:space="preserve">
+    <value>Current Menu Tree</value>
+  </data>
+  <data name="MenuAdmin_ClearCache" xml:space="preserve">
+    <value>Clear Cache</value>
+  </data>
+  <data name="MenuAdmin_CacheClearedSuccess" xml:space="preserve">
+    <value>Menu cache cleared. Page will reload from DB.</value>
+  </data>
+  <data name="MenuAdmin_ColIcon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="MenuAdmin_ColName" xml:space="preserve">
+    <value>Menu Name</value>
+  </data>
+  <data name="MenuAdmin_ColRoute" xml:space="preserve">
+    <value>Route</value>
+  </data>
+  <data name="MenuAdmin_ColPermissionKey" xml:space="preserve">
+    <value>Permission Key</value>
+  </data>
+  <data name="MenuAdmin_ColParent" xml:space="preserve">
+    <value>Parent group</value>
+  </data>
+  <data name="MenuAdmin_ParentNone" xml:space="preserve">
+    <value>Root</value>
+  </data>
+  <data name="MenuAdmin_ColOrder" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="MenuAdmin_ColVisibility" xml:space="preserve">
+    <value>Visibility</value>
+  </data>
+  <data name="MenuAdmin_Visible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="MenuAdmin_Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="MenuAdmin_ItemCount" xml:space="preserve">
+    <value>items</value>
+  </data>
+  <data name="MenuAdmin_SaveConfig" xml:space="preserve">
+    <value>Save Configuration</value>
+  </data>
+  <data name="MenuAdmin_ResetConfig" xml:space="preserve">
+    <value>Reset to Default</value>
+  </data>
+  <data name="MenuAdmin_ColDragHandle" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="MenuAdmin_ConfirmResetTitle" xml:space="preserve">
+    <value>Reset to Default?</value>
+  </data>
+  <data name="MenuAdmin_ConfirmResetBody" xml:space="preserve">
+    <value>All menu configuration will be deleted. The sidebar will display in the default order. This action cannot be undone.</value>
+  </data>
+  <data name="MenuAdmin_ConfirmResetBtn" xml:space="preserve">
+    <value>Reset Menu</value>
+  </data>
+  <data name="MenuAdmin_CancelBtn" xml:space="preserve">
+    <value>Keep Config</value>
+  </data>
+  <data name="MenuAdmin_SaveSuccess" xml:space="preserve">
+    <value>Menu configuration saved.</value>
+  </data>
+  <data name="MenuAdmin_SaveError" xml:space="preserve">
+    <value>Failed to save configuration. Please try again.</value>
+  </data>
+  <data name="MenuAdmin_ResetSuccess" xml:space="preserve">
+    <value>Reset to default configuration.</value>
+  </data>
+  <data name="MenuAdmin_ResetError" xml:space="preserve">
+    <value>Reset failed. Please try again.</value>
+  </data>
+  <data name="MenuAdmin_Saving" xml:space="preserve">
+    <value>Saving...</value>
+  </data>
+  <data name="MenuAdmin_Processing" xml:space="preserve">
+    <value>Processing...</value>
+  </data>
+  <data name="MenuAdmin_ConnError" xml:space="preserve">
+    <value>Connection error. Please try again.</value>
+  </data>
+  <data name="MenuAdmin_DeleteItem" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="MenuAdmin_ConfirmDeleteBtn" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="MenuAdmin_AddGroup" xml:space="preserve">
+    <value>Add Group</value>
+  </data>
+  <data name="MenuAdmin_AddGroupTitle" xml:space="preserve">
+    <value>Create New Menu Group</value>
+  </data>
+  <data name="MenuAdmin_DisplayNameLabel" xml:space="preserve">
+    <value>Display Name</value>
+  </data>
+  <data name="MenuAdmin_IconLabel" xml:space="preserve">
+    <value>Icon (e.g. ti-folder)</value>
+  </data>
+  <data name="MenuAdmin_CreateBtn" xml:space="preserve">
+    <value>Create Group</value>
+  </data>
+  <data name="MenuAdmin_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Confirm Delete</value>
+  </data>
+  <data name="MenuAdmin_ConfirmDeleteBody" xml:space="preserve">
+    <value>Are you sure you want to delete this item? Child items will be moved to root level.</value>
+  </data>
+  <data name="MenuAdmin_DeleteSuccess" xml:space="preserve">
+    <value>Menu item deleted.</value>
+  </data>
+  <data name="MenuAdmin_DeleteError" xml:space="preserve">
+    <value>Failed to delete menu item. Please try again.</value>
+  </data>
+  <data name="MenuAdmin_CreateSuccess" xml:space="preserve">
+    <value>New menu group created.</value>
+  </data>
+  <data name="MenuAdmin_CreateError" xml:space="preserve">
+    <value>Failed to create menu group. Please try again.</value>
+  </data>
+
+</root>

@@ -1,0 +1,120 @@
+@model VPCP.Core.Entities.ErrorLog
+@{
+    ViewData["Title"] = "Chi tiết lỗi";
+    var badgeClass = Model.Level switch
+    {
+        "Critical" => "bg-red",
+        "Error" => "bg-orange",
+        "Warning" => "bg-yellow",
+        _ => "bg-blue-lt"
+    };
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">Nhật ký lỗi</div>
+                <h2 class="page-title">Chi tiết lỗi #@Model.Id</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                    <i class="ti ti-arrow-left me-2"></i> Quay lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Thông tin chung</h3>
+            </div>
+            <div class="card-body">
+                <div class="datagrid">
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Mức độ</div>
+                        <div class="datagrid-content"><span class="badge @badgeClass">@Model.Level</span></div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">HTTP Status</div>
+                        <div class="datagrid-content"><code>@(Model.StatusCode?.ToString() ?? "—")</code></div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Thời gian</div>
+                        <div class="datagrid-content">@Model.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Người dùng</div>
+                        <div class="datagrid-content">@(Model.UserName ?? "Ẩn danh")</div>
+                    </div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Địa chỉ IP</div>
+                        <div class="datagrid-content">@(Model.IpAddress ?? "—")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Request</h3>
+            </div>
+            <div class="card-body">
+                <div class="datagrid">
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">Method + Path</div>
+                        <div class="datagrid-content"><code>@Model.RequestMethod @Model.RequestPath</code></div>
+                    </div>
+                    @if (Model.QueryString != null)
+                    {
+                        <div class="datagrid-item">
+                            <div class="datagrid-title">Query String</div>
+                            <div class="datagrid-content"><code>@Model.QueryString</code></div>
+                        </div>
+                    }
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">User Agent</div>
+                        <div class="datagrid-content small text-muted">@(Model.UserAgent ?? "—")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h3 class="card-title">Lỗi</h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Thông báo</label>
+                    <div class="alert alert-danger mb-0">@Model.Message</div>
+                </div>
+                @if (Model.ExceptionType != null)
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Exception Type</label>
+                        <code>@Model.ExceptionType</code>
+                    </div>
+                }
+                @if (Model.Source != null)
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Source</label>
+                        <code>@Model.Source</code>
+                    </div>
+                }
+                @if (Model.StackTrace != null)
+                {
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Stack Trace</label>
+                        <pre class="bg-dark text-light p-3 rounded" style="max-height:400px; overflow:auto; font-size:0.8rem;">@Model.StackTrace</pre>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

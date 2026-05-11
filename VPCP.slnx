@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="VPCP.Core/VPCP.Core.csproj" />
+  <Project Path="VPCP.Infrastructure/VPCP.Infrastructure.csproj" />
+  <Project Path="VPCP.Tests/VPCP.Tests.csproj" />
+  <Project Path="VPCP.Web/VPCP.Web.csproj" />
+</Solution>

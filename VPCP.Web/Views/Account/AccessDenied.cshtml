@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = L["Account_AccessDeniedTitle"];
+    Layout = "_LoginLayout";
+}
+
+<div class="container container-tight py-4">
+    <div class="empty">
+        <div class="empty-icon">
+            <i class="ti ti-lock-off" style="font-size: 4rem; color: var(--tblr-danger);"></i>
+        </div>
+        <p class="empty-title">@L["Account_AccessDeniedTitle"]</p>
+        <p class="empty-subtitle text-muted">
+            @L["Account_AccessDeniedSubtitle"]
+        </p>
+        <div class="empty-action">
+            <a href="/" class="btn btn-primary">
+                <i class="ti ti-arrow-left me-2"></i> @L["Account_BackToHome"]
+            </a>
+        </div>
+    </div>
+</div>

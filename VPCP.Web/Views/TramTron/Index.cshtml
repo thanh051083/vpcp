@@ -1,0 +1,128 @@
+@model List<TramTronViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["TramTron_PageTitle"].Value;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_CaiDat"]</div>
+                <h2 class="page-title">@L["TramTron_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                <a href="@Url.Action("Create")" class="btn btn-primary">
+                    <i class="ti ti-plus me-2"></i> @L["TramTron_AddNew"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Success"] is string successMsg)
+{
+    <div class="alert alert-success alert-dismissible mt-3" role="alert">
+        <div class="d-flex">
+            <div><i class="ti ti-check me-2"></i></div>
+            <div>@successMsg</div>
+        </div>
+        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+    </div>
+}
+@if (TempData["Error"] is string errorMsg)
+{
+    <div class="alert alert-danger alert-dismissible mt-3" role="alert">
+        <div class="d-flex">
+            <div><i class="ti ti-alert-circle me-2"></i></div>
+            <div>@errorMsg</div>
+        </div>
+        <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+    </div>
+}
+
+<div class="card mt-3">
+    <partial name="_TableFilter" model='"tbl-tramtron"' />
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped" id="tbl-tramtron">
+            <thead>
+                <tr>
+                    <th>@L["TramTron_TenTram"]</th>
+                    <th>@L["TramTron_DiaDiem"]</th>
+                    <th>@L["TramTron_SDT"]</th>
+                    <th>@L["TramTron_CongSuat"]</th>
+                    <th>@L["TramTron_SoTram"]</th>
+                    <th>@L["TramTron_TonTai"]</th>
+                    <th class="text-center">@L["TramTron_TrangThaiHD"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">@L["TramTron_NoData"]</td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr class="@(!item.TONTAI ? "text-muted" : "")">
+                        <td><strong>@item.TENTRAM</strong></td>
+                        <td class="text-muted">@(item.DIADIEM ?? "—")</td>
+                        <td>@(item.SDT ?? "—")</td>
+                        <td>@(item.CONGSUAT ?? "—")</td>
+                        <td>@(item.SOTRAM?.ToString() ?? "—")</td>
+                        <td>
+                            @if (item.TONTAI)
+                            {
+                                <span class="badge bg-success-lt">@L["Shared_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-lt">@L["Shared_Inactive"]</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (!item.TONTAI)
+                            {
+                                <span class="badge bg-secondary-lt" title="@L["TramTron_Stopped"].Value">
+                                    <i class="ti ti-ban me-1"></i> @L["TramTron_Stopped"]
+                                </span>
+                            }
+                            else if (item.IsOperating)
+                            {
+                                <span class="badge bg-success-lt" title="@L["TramTron_ConnectedTitle"].Value @item.STATUS">
+                                    <span class="status-dot status-dot-animated bg-success me-1"></span>
+                                    @L["TramTron_Connected"]
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-lt" title="@L["TramTron_DisconnectedTitle"].Value @item.STATUS">
+                                    <span class="status-dot bg-danger me-1"></span>
+                                    @L["TramTron_Disconnected"]
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-list flex-nowrap">
+                                <a href="@Url.Action("Edit", new { id = item.MATRAM })" class="btn btn-sm btn-outline-primary">
+                                    <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                </a>
+                                <form method="post" asp-action="Delete" asp-route-id="@item.MATRAM" class="d-inline"
+                                      onsubmit="return confirm('@L["TramTron_DeleteConfirm"].Value')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="ti ti-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

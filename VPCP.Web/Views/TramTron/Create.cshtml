@@ -1,0 +1,89 @@
+@model TramTronViewModel
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    var isEdit = Model.MATRAM != 0;
+    ViewData["Title"] = isEdit ? L["TramTron_EditTitle"].Value : L["TramTron_CreateTitle"].Value;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Shared_CaiDat"] — @L["TramTron_PageTitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="MATRAM" />
+            <input type="hidden" asp-for="MACHUTRAM" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["TramTron_TenTram"]</label>
+                        <input asp-for="TENTRAM" class="form-control" placeholder="@L["TramTron_TenTram"].Value">
+                        <span asp-validation-for="TENTRAM" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">@L["TramTron_DiaDiem"]</label>
+                        <input asp-for="DIADIEM" class="form-control" placeholder="@L["TramTron_DiaDiem"].Value">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["TramTron_SDT"]</label>
+                        <input asp-for="SDT" class="form-control" placeholder="@L["TramTron_SDT"].Value" maxlength="50">
+                        <span asp-validation-for="SDT" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["TramTron_CongSuat"]</label>
+                        <input asp-for="CONGSUAT" class="form-control" placeholder="@L["TramTron_CongSuat"].Value">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["TramTron_SoTram"]</label>
+                        <input asp-for="SOTRAM" type="number" class="form-control" placeholder="@L["TramTron_SoTram"].Value">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-check">
+                            <input asp-for="INPHIEUCP" type="checkbox" class="form-check-input">
+                            <span class="form-check-label">@L["TramTron_InPhieuCP"]</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-check">
+                            <input asp-for="TONTAI" type="checkbox" class="form-check-input">
+                            <span class="form-check-label">@L["TramTron_DangHoatDong"]</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"].Value : L["TramTron_AddNew"].Value)
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

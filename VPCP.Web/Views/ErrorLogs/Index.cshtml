@@ -1,0 +1,210 @@
+@model List<VPCP.Core.Entities.ErrorLog>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["ErrorLogs_PageTitle"];
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["ErrorLogs_Pretitle"]</div>
+                <h2 class="page-title">@L["ErrorLogs_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto d-flex gap-2">
+                <span class="badge bg-red py-2 px-3 text-white">@L["ErrorLogs_Nghiemtrong"]: @ViewBag.CriticalCount</span>
+                <span class="badge bg-orange py-2 px-3 text-white">@L["ErrorLogs_CanhBao"]: @ViewBag.WarningCount</span>
+                <span class="badge bg-red-lt py-2 px-3">@L["ErrorLogs_HomNay"]: @ViewBag.TodayErrors</span>
+                <span class="badge bg-blue-lt py-2 px-3">@L["ErrorLogs_Tong"]: @ViewBag.TotalErrors</span>
+                <form method="post" asp-action="Clear" class="d-inline"
+                      onsubmit="return confirm('@L["ErrorLogs_ClearConfirm"]')">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        <i class="ti ti-trash me-1"></i> @L["ErrorLogs_XoaTatCa"]
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bộ lọc -->
+<div class="card mt-3">
+    <div class="card-body py-2">
+        @{
+            var tfEL = (string?)ViewBag.TimeFilter ?? "this_month";
+            var fromEL = (DateTime?)ViewBag.FilterFrom ?? DateTime.Today;
+            var toEL = (DateTime?)ViewBag.FilterTo ?? DateTime.Today;
+        }
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-auto">
+                <label class="form-label mb-1">@L["Shared_ThoiGian"]</label>
+                <select name="timeFilter" class="form-select form-select-sm" onchange="handleTimeFilter(this.value)">
+                    <option value="today" selected="@(tfEL == "today" ? "selected" : null)">@L["Dashboard_Today"]</option>
+                    <option value="yesterday" selected="@(tfEL == "yesterday" ? "selected" : null)">@L["Dashboard_Yesterday"]</option>
+                    <option value="this_week" selected="@(tfEL == "this_week" ? "selected" : null)">@L["Dashboard_ThisWeek"]</option>
+                    <option value="last_week" selected="@(tfEL == "last_week" ? "selected" : null)">@L["Dashboard_LastWeek"]</option>
+                    <option value="this_month" selected="@(tfEL == "this_month" ? "selected" : null)">@L["Dashboard_ThisMonth"]</option>
+                    <option value="last_month" selected="@(tfEL == "last_month" ? "selected" : null)">@L["Dashboard_LastMonth"]</option>
+                    <option value="custom" selected="@(tfEL == "custom" ? "selected" : null)">@L["Dashboard_Custom"]</option>
+                </select>
+            </div>
+            <div id="dateRangeFields" class="col-auto" style="display:@(tfEL == "custom" ? "" : "none")">
+                <div class="d-flex gap-1 align-items-end">
+                    <div>
+                        <label class="form-label mb-1">@L["Shared_FromDate"]</label>
+                        <input name="from" type="date" class="form-control form-control-sm"
+                               value="@fromEL.ToString("yyyy-MM-dd")" style="width:140px" />
+                    </div>
+                    <span class="text-muted mb-2">—</span>
+                    <div>
+                        <label class="form-label mb-1">@L["Shared_ToDate"]</label>
+                        <input name="to" type="date" class="form-control form-control-sm"
+                               value="@toEL.ToString("yyyy-MM-dd")" style="width:140px" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label mb-1">@L["ErrorLogs_MucDo"]</label>
+                <select name="level" class="form-select form-select-sm">
+                    <option value="">-- @L["Shared_TatCa"] --</option>
+                    @foreach (var lv in new[] { "Warning", "Error", "Critical" })
+                    {
+                        if ((string?)ViewBag.FilterLevel == lv)
+                        {
+                            <option value="@lv" selected>@lv</option>
+                        }
+                        else
+                        {
+                            <option value="@lv">@lv</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-1">
+                <label class="form-label mb-1">Status</label>
+                <input name="statusCode" type="number" value="@ViewBag.FilterStatusCode"
+                       class="form-control form-control-sm" placeholder="404">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label mb-1">@L["Shared_TimKiem"]</label>
+                <input name="search" value="@ViewBag.FilterSearch"
+                       class="form-control form-control-sm" placeholder="Message, path, exception...">
+            </div>
+            <div class="col-md-2 d-flex gap-1">
+                <button type="submit" class="btn btn-sm btn-primary flex-fill">
+                    <i class="ti ti-search me-1"></i> @L["Shared_Loc"]
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary"><i class="ti ti-x"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["Shared_ThoiGian"]</th>
+                    <th>@L["ErrorLogs_MucDo"]</th>
+                    <th>Status</th>
+                    <th>@L["ErrorLogs_NoiDung"]</th>
+                    <th>@L["ErrorLogs_DuongDan"]</th>
+                    <th>@L["Audit_NguoiDung"]</th>
+                    <th class="w-1"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model)
+                {
+                    var badgeClass = log.Level switch
+                    {
+                        "Critical" => "bg-red",
+                        "Error" => "bg-orange",
+                        "Warning" => "bg-yellow",
+                        _ => "bg-blue-lt"
+                    };
+                    <tr>
+                        <td class="text-muted text-nowrap">@log.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td><span class="badge @badgeClass">@log.Level</span></td>
+                        <td>
+                            @if (log.StatusCode.HasValue)
+                            {
+                                <code>@log.StatusCode</code>
+                            }
+                        </td>
+                        <td>
+                            <div class="text-truncate" style="max-width: 350px;" title="@log.Message">
+                                @log.Message
+                            </div>
+                            @if (log.ExceptionType != null)
+                            {
+                                <small class="text-muted">@log.ExceptionType</small>
+                            }
+                        </td>
+                        <td class="text-muted">
+                            <code class="text-truncate d-inline-block" style="max-width:180px;">
+                                @log.RequestMethod @log.RequestPath
+                            </code>
+                        </td>
+                        <td class="text-muted">@(log.UserName ?? "—")</td>
+                        <td>
+                            <a href="@Url.Action("Detail", new { id = log.Id })" class="btn btn-sm btn-outline-secondary">
+                                <i class="ti ti-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="ti ti-mood-happy" style="font-size: 2rem;"></i>
+                            <p class="mt-2">@L["ErrorLogs_NoData"]</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if ((int)ViewBag.TotalPages > 1)
+    {
+        <div class="card-footer d-flex align-items-center">
+            <p class="m-0 text-muted">@L["Shared_Trang"] @ViewBag.CurrentPage / @ViewBag.TotalPages (@ViewBag.TotalCount @L["Shared_BanGhi"])</p>
+            <ul class="pagination m-0 ms-auto">
+                @{
+                    var qs = $"level={ViewBag.FilterLevel}&statusCode={ViewBag.FilterStatusCode}&search={ViewBag.FilterSearch}&timeFilter={ViewBag.TimeFilter}&from={((DateTime?)ViewBag.FilterFrom)?.ToString("yyyy-MM-dd")}&to={((DateTime?)ViewBag.FilterTo)?.ToString("yyyy-MM-dd")}";
+                }
+                @if ((int)ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="?page=@((int)ViewBag.CurrentPage - 1)&@qs">
+                            <i class="ti ti-chevron-left"></i> @L["Shared_Truoc"]
+                        </a>
+                    </li>
+                }
+                @if ((int)ViewBag.CurrentPage < (int)ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="?page=@((int)ViewBag.CurrentPage + 1)&@qs">
+                            @L["Shared_Sau"] <i class="ti ti-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function handleTimeFilter(val) {
+            var d = document.getElementById('dateRangeFields');
+            if (d) d.style.display = val === 'custom' ? '' : 'none';
+        }
+    </script>
+}

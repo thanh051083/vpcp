@@ -1,0 +1,25 @@
+@*
+    Standalone error layout — deliberately avoids any DI injection or DB calls.
+    When the database is down, _LoginLayout would fail because it injects ISystemSettingService.
+    This layout is self-contained: only static CDN assets, no service dependencies.
+*@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>@ViewData["Title"] - VPCP Portal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/core@latest/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+</head>
+<body class="d-flex flex-column" style="min-height: 100vh; background: var(--tblr-bg-surface);">
+    <div class="page page-center flex-grow-1">
+        @RenderBody()
+    </div>
+    <footer class="footer footer-transparent py-3">
+        <div class="container-xl text-center text-muted small">
+            &copy; @DateTime.Now.Year VPCP Portal
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+@*
+    Reusable client-side instant table filter.
+    Usage: place inside a <div class="card"> BEFORE the <div class="table-responsive">,
+           and add id="tableId" to the <table>, then:
+           <partial name="_TableFilter" model='"tableId"' />
+
+    The filter searches all <td> text content in the <tbody>, hiding rows that don't match.
+    Supports Vietnamese (case-insensitive via toLowerCase). The last column (Thao tác) is excluded.
+*@
+@model string
+
+<div class="card-body border-bottom py-2">
+    <div class="row g-2 align-items-center">
+        <div class="col-auto">
+            <i class="ti ti-search text-muted"></i>
+        </div>
+        <div class="col">
+            <input type="text" class="form-control form-control-sm border-0 shadow-none"
+                   id="filter-@Model" placeholder="@L["Shared_QuickSearch"]"
+                   autocomplete="off" />
+        </div>
+        <div class="col-auto d-none" id="filter-count-@Model">
+            <span class="text-muted small" id="filter-count-text-@Model"></span>
+        </div>
+        <div class="col-auto d-none" id="filter-clear-@Model">
+            <button type="button" class="btn btn-sm btn-ghost-secondary" title="@L["Shared_ClearSearch"]"
+                    onclick="document.getElementById('filter-@Model').value=''; document.getElementById('filter-@Model').dispatchEvent(new Event('input'));">
+                <i class="ti ti-x"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var tableId = '@Model';
+    // Defer until DOM is ready (partial may render before the table)
+    function init() {
+        var input = document.getElementById('filter-' + tableId);
+        var table = document.getElementById(tableId);
+        if (!input || !table) return;
+
+        var tbody = table.querySelector('tbody');
+        var countWrap = document.getElementById('filter-count-' + tableId);
+        var countText = document.getElementById('filter-count-text-' + tableId);
+        var clearBtn = document.getElementById('filter-clear-' + tableId);
+
+        // Mark filterable rows (skip empty-state row with colspan)
+        var allRows = tbody.querySelectorAll('tr');
+        allRows.forEach(function (row) {
+            if (!row.querySelector('td[colspan]')) {
+                row.setAttribute('data-filterable', '');
+            }
+        });
+
+        input.addEventListener('input', function () {
+            var term = this.value.toLowerCase().trim();
+            var rows = tbody.querySelectorAll('tr[data-filterable]');
+            var visible = 0;
+            var total = rows.length;
+
+            rows.forEach(function (row) {
+                if (!term) { row.style.display = ''; visible++; return; }
+                var cells = row.querySelectorAll('td');
+                var text = '';
+                for (var i = 0; i < cells.length - 1; i++) {
+                    text += ' ' + (cells[i].textContent || '');
+                }
+                var match = text.toLowerCase().indexOf(term) !== -1;
+                row.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+
+            if (term) {
+                countWrap.classList.remove('d-none');
+                clearBtn.classList.remove('d-none');
+                countText.textContent = visible + '/' + total;
+            } else {
+                countWrap.classList.add('d-none');
+                clearBtn.classList.add('d-none');
+            }
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>

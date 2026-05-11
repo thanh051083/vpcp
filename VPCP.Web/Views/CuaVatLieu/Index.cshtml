@@ -1,0 +1,125 @@
+@model List<CuaVatLieuViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["CuaVatLieu_PageTitle"].Value;
+    var selectedStationId = ViewBag.SelectedStationId as int?;
+    var stationRequired = ViewBag.StationRequired as bool? ?? false;
+    var hasGates = ViewBag.HasGates as bool? ?? false;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_CaiDat"]</div>
+                <h2 class="page-title">@L["CuaVatLieu_PageTitle"]</h2>
+            </div>
+            @if (!stationRequired)
+            {
+                <div class="col-auto ms-auto d-flex gap-2">
+                    @if (!hasGates)
+                    {
+                        <form method="post" asp-action="Init" asp-route-stationId="@selectedStationId"
+                              onsubmit="return confirm('@L["CuaVatLieu_InitConfirm"].Value')">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-warning">
+                                <i class="ti ti-database-plus me-2"></i> @L["CuaVatLieu_InitDefault"]
+                            </button>
+                        </form>
+                    }
+                    <a href="@Url.Action("Create", new { stationId = selectedStationId })" class="btn btn-primary">
+                        <i class="ti ti-plus me-2"></i> @L["CuaVatLieu_AddNew"]
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible mt-3" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible mt-3" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning alert-dismissible mt-3" role="alert">
+        @TempData["Warning"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (stationRequired)
+{
+    <div class="card mt-3">
+        <div class="card-body text-center py-5">
+            <div class="mb-3">
+                <i class="ti ti-building-factory-2 icon-lg text-muted"></i>
+            </div>
+            <h3 class="text-muted">@L["CuaVatLieu_SelectStationPrompt"]</h3>
+            <p class="text-muted">@L["CuaVatLieu_SelectStationHint"]</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card mt-3">
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+                <thead>
+                    <tr>
+                        <th>@L["Shared_STT"]</th>
+                        <th>@L["CuaVatLieu_TenCua"]</th>
+                        <th>@L["CuaVatLieu_LoaiVL"]</th>
+                        <th>@L["CuaVatLieu_HesoQuyDoi"]</th>
+                        <th>@L["CuaVatLieu_DonViTinh"]</th>
+                        <th class="w-1">@L["Shared_Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">@L["CuaVatLieu_NoData"]</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.STTCUAVL</td>
+                            <td><strong>@item.TENCUAVL</strong></td>
+                            <td>@(item.TenLoaiVL ?? "—")</td>
+                            <td>@(item.HESOCHUYEN?.ToString("N1") ?? "—")</td>
+                            <td>@(item.DONVITINH ?? "—")</td>
+                            <td>
+                                <div class="btn-list flex-nowrap">
+                                    <a href="@Url.Action("Edit", new { id = item.MACUAVL })" class="btn btn-sm btn-outline-primary">
+                                        <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                    </a>
+                                    <form method="post" asp-action="Delete" asp-route-id="@item.MACUAVL" class="d-inline"
+                                          onsubmit="return confirm('@L["CuaVatLieu_DeleteConfirm"].Value')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

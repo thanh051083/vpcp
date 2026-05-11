@@ -1,0 +1,70 @@
+@using VPCP.Core.Interfaces
+@using VPCP.Core.Constants
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@model LoginViewModel
+@inject ISystemSettingService SettingService
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_LoginLayout";
+    var settings = await SettingService.GetAllAsync();
+    var logoUrl = settings.GetValueOrDefault(SettingKeys.LogoUrl);
+    var siteName = settings.GetValueOrDefault(SettingKeys.SiteName) ?? "VPCP Portal";
+}
+
+<div class="container container-tight py-4">
+    <div class="text-center mb-4">
+        @if (!string.IsNullOrEmpty(logoUrl))
+        {
+            <img src="@logoUrl" alt="@siteName" style="max-height: 128px;" class="mb-2">
+        }
+        else
+        {
+            <h1 class="fs-1 fw-bold text-primary">VPCP</h1>
+        }
+        <p class="text-muted">@siteName</p>
+    </div>
+    <div class="card card-md">
+        <div class="card-body">
+            <h2 class="h2 text-center mb-4">@L["Account_LoginTitle"]</h2>
+            <form method="post" asp-action="Login" asp-controller="Account" autocomplete="off">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label class="form-label required" asp-for="Email">@L["Account_EmailLabel"]</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="email@congty.com" autofocus>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label required">@L["Account_PasswordLabel"]</label>
+                    <div class="input-group input-group-flat input-group-password">
+                        <input asp-for="Password" type="password" class="form-control" placeholder="@L["Account_PasswordPlaceholder"]">
+                        <span class="input-group-text">
+                            <a href="#" class="link-secondary btn-toggle-password" title="@L["Account_ShowPassword"]">
+                                <i class="ti ti-eye"></i>
+                            </a>
+                        </span>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-check">
+                        <input asp-for="RememberMe" type="checkbox" class="form-check-input"/>
+                        <span class="form-check-label">@L["Account_RememberMe"]</span>
+                    </label>
+                </div>
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="ti ti-login me-2"></i> @L["Account_LoginButton"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger mt-3">
+            <i class="ti ti-alert-circle me-2"></i>@TempData["Error"]
+        </div>
+    }
+</div>

@@ -1,0 +1,345 @@
+@using VPCP.Core.Interfaces
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@model VPCP.Web.Models.ThongKeIndexViewModel
+@inject ITenantContext TenantContext
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["ThongKe_PageTitle"].Value;
+    var stationLabel = Model.HasStation ? Model.StationName : L["Station_AllStations"].Value;
+    var fixedColCount = 12; // STT, Ngày, BĐ, KT, KH, Dự án, Hạng mục, Địa điểm, Biển xe, Mác BT, M³, Phụ gia
+    var totalColSpan = fixedColCount + Model.GateColumns.Count * 2;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <h2 class="page-title">
+                    @L["ThongKe_PageTitle"]
+                    <small class="text-muted ms-2">— @stationLabel</small>
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-xl mt-3">
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="get">
+                <div class="row g-2 align-items-end">
+                    <div class="col-auto">
+                        <label class="form-label">@L["Shared_ThoiGian"]</label>
+                        <select name="timeFilter" class="form-select form-select-sm" onchange="handleTimeFilter(this.value)">
+                            <option value="today" selected="@(Model.TimeFilter == "today" ? "selected" : null)">@L["Dashboard_Today"]</option>
+                            <option value="yesterday" selected="@(Model.TimeFilter == "yesterday" ? "selected" : null)">@L["Dashboard_Yesterday"]</option>
+                            <option value="this_week" selected="@(Model.TimeFilter == "this_week" ? "selected" : null)">@L["Dashboard_ThisWeek"]</option>
+                            <option value="last_week" selected="@(Model.TimeFilter == "last_week" ? "selected" : null)">@L["Dashboard_LastWeek"]</option>
+                            <option value="this_month" selected="@(Model.TimeFilter == "this_month" ? "selected" : null)">@L["Dashboard_ThisMonth"]</option>
+                            <option value="last_month" selected="@(Model.TimeFilter == "last_month" ? "selected" : null)">@L["Dashboard_LastMonth"]</option>
+                            <option value="custom" selected="@(Model.TimeFilter == "custom" ? "selected" : null)">@L["Dashboard_Custom"]</option>
+                        </select>
+                    </div>
+                    <div id="dateRangeFields" class="col-auto" style="display:@(Model.TimeFilter == "custom" ? "" : "none")">
+                        <div class="d-flex gap-1 align-items-end">
+                            <div>
+                                <label class="form-label">@L["Shared_FromDate"]</label>
+                                <input type="date" name="fromDate" class="form-control form-control-sm"
+                                       value="@Model.FromDate.ToString("yyyy-MM-dd")" style="width:140px" />
+                            </div>
+                            <span class="text-muted mb-2">—</span>
+                            <div>
+                                <label class="form-label">@L["Shared_ToDate"]</label>
+                                <input type="date" name="toDate" class="form-control form-control-sm"
+                                       value="@Model.ToDate.ToString("yyyy-MM-dd")" style="width:140px" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label">@L["ThongKe_ViewMode"]</label>
+                        <select name="viewMode" class="form-select form-select-sm" onchange="toggleGroupOptions(this.value)">
+                            <option value="chi_tiet" selected="@(Model.ViewMode == "chi_tiet" ? "selected" : null)">@L["ThongKe_Detailed"]</option>
+                            <option value="tong_hop" selected="@(Model.ViewMode == "tong_hop" ? "selected" : null)">@L["ThongKe_Summary"]</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label">@L["ThongKe_WorkItem"]</label>
+                        <select name="filterHM" class="form-select form-select-sm">
+                            <option value="">@L["Shared_All"]</option>
+                            @foreach (var opt in Model.HangMucOptions)
+                            {
+                                <option value="@opt" selected="@(Model.FilterHangMuc == opt ? "selected" : null)">@opt</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label">@L["ThongKe_Customer"]</label>
+                        <select name="filterKH" class="form-select form-select-sm">
+                            <option value="">@L["Shared_All"]</option>
+                            @foreach (var opt in Model.KhachHangOptions)
+                            {
+                                <option value="@opt" selected="@(Model.FilterKhachHang == opt ? "selected" : null)">@opt</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label">@L["ThongKe_ConcreteGrade"]</label>
+                        <select name="filterMacBT" class="form-select form-select-sm">
+                            <option value="">@L["Shared_All"]</option>
+                            @foreach (var opt in Model.MacBeTongOptions)
+                            {
+                                <option value="@opt" selected="@(Model.FilterMacBeTong == opt ? "selected" : null)">@opt</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-label">@L["ThongKe_MixTruck"]</label>
+                        <select name="filterXe" class="form-select form-select-sm">
+                            <option value="">@L["Shared_All"]</option>
+                            @foreach (var opt in Model.XeOptions)
+                            {
+                                <option value="@opt" selected="@(Model.FilterBienSo == opt ? "selected" : null)">@opt</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="ti ti-search me-1"></i>@L["Dashboard_View"]
+                        </button>
+                    </div>
+                </div>
+                <!-- Group-by options (visible only in tổng hợp mode) -->
+                <div id="groupOptions" class="row g-2 mt-2" style="display: @(Model.ViewMode == "tong_hop" ? "flex" : "none")">
+                    <div class="col-auto">
+                        <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="groupKH" value="true" checked="@Model.GroupKH" />
+                            <span class="form-check-label">@L["ThongKe_Customer"]</span>
+                        </label>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="groupXe" value="true" checked="@Model.GroupXe" />
+                            <span class="form-check-label">@L["ThongKe_MixTruck"]</span>
+                        </label>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="groupMac" value="true" checked="@Model.GroupMac" />
+                            <span class="form-check-label">@L["ThongKe_ConcreteGrade"]</span>
+                        </label>
+                    </div>
+                    <div class="col-auto">
+                        <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="groupHM" value="true" checked="@Model.GroupHM" />
+                            <span class="form-check-label">@L["ThongKe_WorkItem"]</span>
+                        </label>
+                    </div>
+                </div>
+                @if (Model.Rows.Any())
+                {
+                    <div class="row mt-2">
+                        <div class="col-auto">
+                            <a asp-action="ExportExcel"
+                               asp-route-timeFilter="@Model.TimeFilter"
+                               asp-route-fromDate="@Model.FromDate.ToString("yyyy-MM-dd")"
+                               asp-route-toDate="@Model.ToDate.ToString("yyyy-MM-dd")"
+                               asp-route-filterKH="@Model.FilterKhachHang"
+                               asp-route-filterXe="@Model.FilterBienSo"
+                               asp-route-filterMacBT="@Model.FilterMacBeTong"
+                               asp-route-filterDuAn="@Model.FilterDuAn"
+                               asp-route-filterHM="@Model.FilterHangMuc"
+                               asp-route-viewMode="@Model.ViewMode"
+                               asp-route-groupKH="@Model.GroupKH"
+                               asp-route-groupXe="@Model.GroupXe"
+                               asp-route-groupMac="@Model.GroupMac"
+                               asp-route-groupHM="@Model.GroupHM"
+                               class="btn btn-success btn-sm">
+                                <i class="ti ti-file-spreadsheet me-1"></i>@L["Shared_ExportExcel"]
+                            </a>
+                        </div>
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (!Model.HasStation && !TenantContext.IsSuperAdmin && !TenantContext.IsTenantAdmin)
+{
+    <div class="container-xl">
+        <div class="alert alert-warning" role="alert">
+            <div class="d-flex">
+                <div><i class="ti ti-alert-triangle icon alert-icon"></i></div>
+                <div>@L["ThongKe_SelectStationPrompt"]</div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container-xl">
+        <!-- Thống kê chi tiết -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-chart-bar me-2"></i>@(Model.ViewMode == "tong_hop" ? L["ThongKe_SummaryStats"].Value : L["ThongKe_DetailedStats"].Value)
+                    <span class="badge bg-blue-lt ms-2">@Model.Rows.Count @(Model.ViewMode == "tong_hop" ? L["ThongKe_Rows"].Value : L["ThongKe_Batches"].Value)</span>
+                </h3>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>@L["Shared_Date"]</th>
+                            <th>@L["ThongKe_StartTime"]</th>
+                            <th>@L["ThongKe_EndTime"]</th>
+                            <th>@L["ThongKe_Customer"]</th>
+                            <th>@L["ThongKe_Project"]</th>
+                            <th>@L["ThongKe_WorkItem"]</th>
+                            <th>@L["ThongKe_Location"]</th>
+                            <th>@L["ThongKe_Plate"]</th>
+                            <th>@L["ThongKe_ConcreteGrade"]</th>
+                            <th class="text-end">@L["ThongKe_Volume"]</th>
+                            @foreach (var gate in Model.GateColumns)
+                            {
+                                <th class="text-end">@gate</th>
+                                <th class="text-end">T.@gate</th>
+                            }
+                            <th>@L["ThongKe_Admixture"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Rows.Any())
+                        {
+                            var rowNum = 0;
+                            @foreach (var row in Model.Rows)
+                            {
+                                rowNum++;
+                                <tr>
+                                    <td class="text-muted">@rowNum</td>
+                                    <td>@(row.NGAYTRON.HasValue ? row.NGAYTRON.Value.ToString("dd/MM/yyyy") : "—")</td>
+                                    <td>@(row.GIOBATDAU.HasValue ? row.GIOBATDAU.Value.ToString("hh:mm tt") : "—")</td>
+                                    <td>@(row.GIOXONG.HasValue ? row.GIOXONG.Value.ToString("hh:mm tt") : "—")</td>
+                                    <td>@(row.TENKHACHHANG ?? "—")</td>
+                                    <td>@(row.TENDUAN ?? "—")</td>
+                                    <td>@(row.TENHANGMUC ?? "—")</td>
+                                    <td>@(row.DIADIEMXD ?? "—")</td>
+                                    <td>@(row.BIENSO ?? "—")</td>
+                                    <td>@(row.TENMACBETONG ?? "—")</td>
+                                    <td class="text-end">@row.M3METRON.ToString("N1")</td>
+                                    @foreach (var gate in Model.GateColumns)
+                                    {
+                                        @if (row.GateQuantities.TryGetValue(gate, out var qty))
+                                        {
+                                            <td class="text-end">@qty.SOLUONG.ToString("N1")</td>
+                                            <td class="text-end">@qty.SOLUONGT.ToString("N1")</td>
+                                        }
+                                        else
+                                        {
+                                            <td class="text-end">—</td>
+                                            <td class="text-end">—</td>
+                                        }
+                                    }
+                                    <td>@(row.TenPhuGia ?? "—")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="@totalColSpan" class="text-center text-muted py-4">
+                                    @L["Shared_NoData"]
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Thống kê tổng -->
+        @if (Model.Rows.Any() && Model.MaterialSummary.Any())
+        {
+            <div class="row row-deck row-cards">
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="ti ti-sum me-2"></i>@L["ThongKe_TotalStats"]</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-vcenter card-table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Vật liệu</th>
+                                        @foreach (var ms in Model.MaterialSummary)
+                                        {
+                                            <th class="text-end">@ms.DisplayName</th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var maxGates = Model.MaterialSummary.Max(ms => ms.GateValues.Count);
+                                    }
+                                    @for (var gi = 0; gi < maxGates; gi++)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@(gi + 1)</td>
+                                            @foreach (var ms in Model.MaterialSummary)
+                                            {
+                                                <td class="text-end">
+                                                    @(gi < ms.GateValues.Count && ms.GateValues[gi] != 0
+                                                        ? ms.GateValues[gi].ToString("N1") : "")
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+                                    <tr class="fw-bold">
+                                        <td>@L["PhieuXuat_Unit"]</td>
+                                        @foreach (var ms in Model.MaterialSummary)
+                                        {
+                                            <td class="text-center">@ms.DonViTinh</td>
+                                        }
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="ti ti-calculator me-2"></i>@L["Shared_Total"]</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="h1 mb-0">@Model.TotalKg.ToString("N1") kg</div>
+                                    <div class="text-muted">@L["ThongKe_TotalWeight"]</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="h1 mb-0">@Model.TotalM3.ToString("N1") m³</div>
+                                    <div class="text-muted">@L["ThongKe_TotalVolume"]</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function toggleGroupOptions(mode) {
+            document.getElementById('groupOptions').style.display = mode === 'tong_hop' ? 'flex' : 'none';
+        }
+        function handleTimeFilter(val) {
+            var d = document.getElementById('dateRangeFields');
+            if (d) d.style.display = val === 'custom' ? '' : 'none';
+        }
+    </script>
+}

@@ -1,0 +1,56 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--tblr-primary);
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* UX-03: stacked ± / mm tolerance badge on Độ sụt column header + form label.
+   Display-only decoration; DB values stay raw numeric strings.
+   Source: .planning/research/STACK.md:231-248 (verbatim — do not modify). */
+.tolerance-mm {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 0.85;
+    font-size: 0.8em;
+    margin-left: 0.25em;
+}
+.tolerance-mm .pm { font-weight: 600; }
+.tolerance-mm .unit { letter-spacing: 0.02em; }
+
+/* VIS-02: Unified primary brand color → azure #45aaf2.
+   Overrides Tabler default primary (#206bc4).
+   Propagates to btn-primary, nav-link.active, focus rings, badges, alerts.
+   MUST be at :root scope — scoped overrides miss Tabler components in modals/alerts.
+   Source: CONTEXT.md D-03 */
+:root {
+    --tblr-primary: var(--tblr-azure);
+    --tblr-primary-rgb: var(--tblr-azure-rgb);
+    --tblr-primary-lt: var(--tblr-azure-lt);
+}
+
+/* VIS-01: Sidebar left background → azure.
+   White text is automatic via data-bs-theme="dark" on <aside> (_Layout.cshtml:67).
+   Override the CSS variable, not background-color directly (avoids specificity conflicts).
+   Source: CONTEXT.md D-02 */
+.navbar-vertical {
+    --tblr-navbar-bg: var(--tblr-azure);
+}

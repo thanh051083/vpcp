@@ -1,0 +1,164 @@
+@model List<UserViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["Users_PageTitle"];
+    var isSuperAdmin = (bool)(ViewBag.IsSuperAdmin ?? false);
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_QuanLy"]</div>
+                <h2 class="page-title">@L["Users_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                <a href="@Url.Action("Create")" class="btn btn-primary">
+                    <i class="ti ti-plus me-2"></i> @L["Users_AddNew"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isSuperAdmin)
+{
+    <div class="card mt-3">
+        <div class="card-body py-2">
+            <form method="get" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label mb-1">@L["Shared_KhachHang"]</label>
+                    <select name="tenantId" class="form-select form-select-sm">
+                        <option value="">-- @L["Shared_TatCa"] --</option>
+                        @{
+                            var ftid = (int?)ViewBag.FilterTenantId;
+                        }
+                        @if (ftid == 0)
+                        {
+                            <option value="0" selected>VPCP (Hệ thống)</option>
+                        }
+                        else
+                        {
+                            <option value="0">VPCP (Hệ thống)</option>
+                        }
+                        @if (ViewBag.Tenants != null)
+                        {
+                            foreach (var t in (dynamic)ViewBag.Tenants)
+                            {
+                                var tid = (int)t.Id;
+                                if (ftid.HasValue && ftid.Value == tid)
+                                {
+                                    <option value="@tid" selected>@t.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@tid">@t.Name</option>
+                                }
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-sm btn-primary"><i class="ti ti-search me-1"></i> @L["Shared_Loc"]</button>
+                    <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary"><i class="ti ti-x"></i></a>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+<div class="card mt-3">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["Users_HoVaTen"]</th>
+                    <th>Email</th>
+                    @if (isSuperAdmin)
+                    {
+                        <th>@L["Shared_KhachHang"]</th>
+                    }
+                    <th>@L["Users_VaiTro"]</th>
+                    <th>@L["Users_Nhom"]</th>
+                    <th>@L["Shared_TrangThai"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex py-1 align-items-center">
+                                <span class="avatar avatar-sm bg-primary-lt me-2">@user.FullName[0]</span>
+                                <div class="font-weight-medium">@user.FullName</div>
+                            </div>
+                        </td>
+                        <td class="text-muted">@user.Email</td>
+                        @if (isSuperAdmin)
+                        {
+                            <td>
+                                @if (user.TenantName != null)
+                                {
+                                    <span class="badge bg-cyan-lt">@user.TenantName</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-purple-lt">VPCP</span>
+                                }
+                            </td>
+                        }
+                        <td>
+                            @foreach (var r in user.RoleNames)
+                            {
+                                <span class="badge bg-blue-lt me-1">@r</span>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var g in user.GroupNames)
+                            {
+                                <span class="badge bg-orange-lt me-1">@g</span>
+                            }
+                        </td>
+                        <td>
+                            @if (user.IsActive)
+                            {
+                                <span class="badge bg-success-lt">@L["Shared_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-lt">@L["Shared_Inactive"]</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-list flex-nowrap">
+                                <a href="@Url.Action("Edit", new { id = user.Id })" class="btn btn-sm btn-outline-primary">
+                                    <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                </a>
+                                @if (user.CanDelete)
+                                {
+                                    <form method="post" asp-action="Delete" asp-route-id="@user.Id" class="d-inline"
+                                          onsubmit="return confirm('@L["Users_DeactivateConfirm"]')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash"></i></button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="@(isSuperAdmin ? 7 : 6)" class="text-center text-muted py-4">
+                            <i class="ti ti-users-minus" style="font-size: 2rem;"></i>
+                            <p class="mt-2">@L["Users_NoData"]</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

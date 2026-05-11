@@ -1,0 +1,114 @@
+name: Build & Deploy VPCP Portal
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PERSISTENT-PATHS-V1 — persistent paths MUST survive every deploy
+#
+# `robocopy /MIR` at step `Copy files` will DELETE anything in %DEPLOY_DIR%
+# that is not in %PUBLISH_DIR%. That behavior is correct for build output but
+# DESTRUCTIVE for runtime state. Every path below must stay excluded via /XD
+# (directories) or /XF (files). Editing the robocopy line without honoring
+# this list causes permanent production data loss.
+#
+#   wwwroot\uploads\                 — user-uploaded assets (logo, favicon,
+#                                       and future tenant DOCX templates).
+#                                       Directory convention:
+#                                         wwwroot\uploads\                    — system/global assets (logo, favicon)
+#                                         wwwroot\uploads\tenants\<tenantId>\ — tenant-scoped assets
+#                                                                               (Phase 6 DOCX templates + exports)
+#                                       NOTE: tenant files under tenants\<id>\
+#                                       MUST NOT be anonymously served by
+#                                       app.UseStaticFiles() — Phase 6 will
+#                                       add a controller action with
+#                                       [HasPermission] + tenant scope check
+#                                       before streaming the file.
+#   appsettings.Production.json      — environment overrides (excluded via /XF,
+#                                       backed up + restored by the configs
+#                                       steps as a belt-and-suspenders copy).
+#   logs\                            — Serilog file output (future use).
+#   App_Data\DataProtection-Keys\    — ASP.NET Core Data Protection key ring;
+#                                       persisted so antiforgery tokens survive
+#                                       IIS app pool restarts (avoids login 400).
+#   .backup\                         — holds the previous web.config +
+#                                       appsettings.Production.json restored
+#                                       by the `Restore configs` step.
+#
+# Remediation after accidental wipe: there is no automated restore.
+# SuperAdmin must re-upload the logo / favicon via /Settings; tenant DOCX
+# templates must be re-uploaded by the tenant admin. Deferred: pre-deploy
+# backup of wwwroot\uploads (see 01-CONTEXT.md Deferred Ideas).
+#
+# Stability marker: the literal token `PERSISTENT-PATHS-V1` also appears in
+# the inline `rem` comment directly above the robocopy command in the
+# `Copy files` step. CI grep assertions anchor on this token so a wording
+# drift on one layer is caught. Do NOT rename the marker without updating
+# both layers and the plan's acceptance criteria in lockstep.
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  DOTNET_VERSION: '9.0.x'
+  PUBLISH_DIR: publish
+  DEPLOY_DIR: G:\VPCP_Web\publish
+  IIS_SITE_NAME: vpcp.vhtech.vn
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, windows, production]
+    defaults:
+      run:
+        shell: cmd
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Test
+        run: dotnet test --no-restore --verbosity normal
+
+      - name: Publish
+        run: dotnet publish VPCP.Web\VPCP.Web.csproj -c Release -o %PUBLISH_DIR% --no-restore
+
+      - name: Stop IIS
+        run: |
+          %windir%\system32\inetsrv\appcmd.exe stop site /site.name:"%IIS_SITE_NAME%" 2>nul
+          %windir%\system32\inetsrv\appcmd.exe stop apppool /apppool.name:"%IIS_SITE_NAME%" 2>nul
+          ping 127.0.0.1 -n 4 >nul
+          echo IIS site stopped
+
+      - name: Backup configs
+        run: |
+          if not exist "%DEPLOY_DIR%\.backup" mkdir "%DEPLOY_DIR%\.backup"
+          if exist "%DEPLOY_DIR%\web.config" copy /Y "%DEPLOY_DIR%\web.config" "%DEPLOY_DIR%\.backup\web.config"
+          if exist "%DEPLOY_DIR%\appsettings.Production.json" copy /Y "%DEPLOY_DIR%\appsettings.Production.json" "%DEPLOY_DIR%\.backup\appsettings.Production.json"
+
+      - name: Copy files
+        run: |
+          rem PERSISTENT-PATHS-V1 — persistent paths MUST stay in /XD — see header comment for full list. Breaking this WIPES production uploads.
+          robocopy "%PUBLISH_DIR%" "%DEPLOY_DIR%" /MIR /XF appsettings.Production.json /XD logs .backup "%DEPLOY_DIR%\wwwroot\uploads" "%DEPLOY_DIR%\App_Data" /NFL /NDL /NP
+          if %ERRORLEVEL% LEQ 7 exit /b 0
+          exit /b 1
+
+      - name: Restore configs
+        run: |
+          if exist "%DEPLOY_DIR%\.backup\web.config" copy /Y "%DEPLOY_DIR%\.backup\web.config" "%DEPLOY_DIR%\web.config"
+          if exist "%DEPLOY_DIR%\.backup\appsettings.Production.json" copy /Y "%DEPLOY_DIR%\.backup\appsettings.Production.json" "%DEPLOY_DIR%\appsettings.Production.json"
+          if not exist "%DEPLOY_DIR%\logs" mkdir "%DEPLOY_DIR%\logs"
+
+      - name: Start IIS
+        run: |
+          %windir%\system32\inetsrv\appcmd.exe start apppool /apppool.name:"%IIS_SITE_NAME%" 2>nul
+          %windir%\system32\inetsrv\appcmd.exe start site /site.name:"%IIS_SITE_NAME%" 2>nul
+          echo IIS site started
+
+      - name: Health Check
+        continue-on-error: true
+        run: |
+          ping 127.0.0.1 -n 6 >nul
+          curl -sk -o nul -w "Health check: HTTP %%{http_code}" https://vpcp.vhtech.vn/Account/Login

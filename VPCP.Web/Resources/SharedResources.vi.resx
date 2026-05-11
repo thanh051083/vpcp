@@ -1,0 +1,2097 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string"/>
+              <xsd:attribute name="name" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ══ Account / Login strings ══ -->
+  <data name="Account_NotFoundOrInactive" xml:space="preserve">
+    <value>Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị vô hiệu hóa.</value>
+  </data>
+  <data name="Account_LockedOut" xml:space="preserve">
+    <value>Tài khoản đã bị khóa. Vui lòng thử lại sau.</value>
+  </data>
+  <data name="Account_InvalidCredentials" xml:space="preserve">
+    <value>Email hoặc mật khẩu không đúng.</value>
+  </data>
+  <data name="Account_LoginTitle" xml:space="preserve">
+    <value>Đăng nhập tài khoản</value>
+  </data>
+  <data name="Account_EmailLabel" xml:space="preserve">
+    <value>Địa chỉ email</value>
+  </data>
+  <data name="Account_PasswordLabel" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Account_PasswordPlaceholder" xml:space="preserve">
+    <value>Mật khẩu của bạn</value>
+  </data>
+  <data name="Account_ShowPassword" xml:space="preserve">
+    <value>Hiện mật khẩu</value>
+  </data>
+  <data name="Account_RememberMe" xml:space="preserve">
+    <value>Ghi nhớ đăng nhập</value>
+  </data>
+  <data name="Account_LoginButton" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+
+  <!-- ══ Profile strings ══ -->
+  <data name="Profile_UpdatedOK" xml:space="preserve">
+    <value>Đã cập nhật hồ sơ thành công.</value>
+  </data>
+  <data name="Profile_PasswordChangedOK" xml:space="preserve">
+    <value>Đã đổi mật khẩu thành công.</value>
+  </data>
+  <data name="Profile_LanguageSavedBanner" xml:space="preserve">
+    <value>Đã lưu ngôn ngữ. Áp dụng sau khi đăng nhập lại.</value>
+  </data>
+  <data name="Profile_LogoutNow" xml:space="preserve">
+    <value>Đăng xuất ngay</value>
+  </data>
+  <data name="Profile_SaveLanguage" xml:space="preserve">
+    <value>Lưu ngôn ngữ</value>
+  </data>
+  <data name="Profile_CardTitle" xml:space="preserve">
+    <value>Chỉnh sửa hồ sơ</value>
+  </data>
+  <data name="Profile_SecurityCardTitle" xml:space="preserve">
+    <value>Bảo mật</value>
+  </data>
+  <data name="Profile_ChangePasswordLink" xml:space="preserve">
+    <value>Đổi mật khẩu</value>
+  </data>
+
+  <!-- ══ Navigation strings ══ -->
+  <data name="Nav_TrangChu" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Nav_DanhMuc" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Nav_KhachHang" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="Nav_DuAn" xml:space="preserve">
+    <value>Dự án</value>
+  </data>
+  <data name="Nav_Xe" xml:space="preserve">
+    <value>Xe</value>
+  </data>
+  <data name="Nav_PhuGia" xml:space="preserve">
+    <value>Phụ gia</value>
+  </data>
+  <data name="Nav_CapPhoi" xml:space="preserve">
+    <value>Cấp phối</value>
+  </data>
+  <data name="Nav_DatHang" xml:space="preserve">
+    <value>Đặt hàng</value>
+  </data>
+  <data name="Nav_PhieuXuat" xml:space="preserve">
+    <value>Phiếu xuất</value>
+  </data>
+  <data name="Nav_ThongKe" xml:space="preserve">
+    <value>Thống kê SL</value>
+  </data>
+  <data name="Nav_CaiDat" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Nav_TramTron" xml:space="preserve">
+    <value>Trạm trộn</value>
+  </data>
+  <data name="Nav_CuaVatLieu" xml:space="preserve">
+    <value>Cửa vật liệu</value>
+  </data>
+  <data name="Nav_KieuDongBo" xml:space="preserve">
+    <value>Kiểu đồng bộ</value>
+  </data>
+  <data name="Nav_HoatDong" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Nav_HeThong" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="Nav_NguoiDung" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Nav_Nhom" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="Nav_VaiTro" xml:space="preserve">
+    <value>Vai trò &amp; Quyền</value>
+  </data>
+  <data name="Nav_KhachHangVPCP" xml:space="preserve">
+    <value>Khách hàng VPCP</value>
+  </data>
+  <data name="Nav_NhatKyHoatDong" xml:space="preserve">
+    <value>Nhật ký hoạt động</value>
+  </data>
+  <data name="Nav_NhatKyLoi" xml:space="preserve">
+    <value>Nhật ký lỗi</value>
+  </data>
+  <data name="Nav_ThietLapChung" xml:space="preserve">
+    <value>Thiết lập chung</value>
+  </data>
+  <data name="Nav_QuanLyTemplate" xml:space="preserve">
+    <value>Quản lý Template</value>
+  </data>
+  <data name="Nav_QuanLyMenu" xml:space="preserve">
+    <value>Quản lý Menu</value>
+  </data>
+  <data name="Nav_HoSo" xml:space="preserve">
+    <value>Hồ sơ cá nhân</value>
+  </data>
+  <data name="Nav_DoiMatKhau" xml:space="preserve">
+    <value>Đổi mật khẩu</value>
+  </data>
+  <data name="Nav_DangXuat" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+
+  <!-- ══ Station / User / Footer shared strings ══ -->
+  <data name="Station_AllStations" xml:space="preserve">
+    <value>-- Tất cả trạm --</value>
+  </data>
+  <data name="Station_ClearSelection" xml:space="preserve">
+    <value>Bỏ chọn trạm</value>
+  </data>
+  <data name="User_SuperAdminLabel" xml:space="preserve">
+    <value>Quản trị hệ thống</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© 2024 VPCP. Tất cả quyền được bảo lưu.</value>
+  </data>
+
+  <!-- ══ Shared UI chrome strings ══ -->
+  <data name="Shared_FromDate" xml:space="preserve">
+    <value>Từ ngày</value>
+  </data>
+  <data name="Shared_ToDate" xml:space="preserve">
+    <value>Đến ngày</value>
+  </data>
+  <data name="Shared_Date" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="Shared_All" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="Shared_Filtering" xml:space="preserve">
+    <value>Đang lọc</value>
+  </data>
+  <data name="Shared_ClearFilter" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Shared_Total" xml:space="preserve">
+    <value>Tổng cộng</value>
+  </data>
+  <data name="Shared_NoData" xml:space="preserve">
+    <value>Không có dữ liệu trong khoảng thời gian đã chọn.</value>
+  </data>
+  <data name="Shared_Search" xml:space="preserve">
+    <value>Tìm</value>
+  </data>
+  <data name="Shared_ExportExcel" xml:space="preserve">
+    <value>Xuất Excel</value>
+  </data>
+  <data name="Shared_Back" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Shared_Edit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="Shared_Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Shared_SaveChanges" xml:space="preserve">
+    <value>Lưu thay đổi</value>
+  </data>
+  <data name="Shared_Actions" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="Shared_Active" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Shared_Inactive" xml:space="preserve">
+    <value>Ngừng</value>
+  </data>
+  <data name="Shared_STT" xml:space="preserve">
+    <value>STT</value>
+  </data>
+  <data name="Shared_Order" xml:space="preserve">
+    <value>Thứ tự</value>
+  </data>
+  <data name="Shared_SelectOption" xml:space="preserve">
+    <value>Chọn</value>
+  </data>
+  <data name="Shared_DanhMuc" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Shared_CaiDat" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Shared_QuanLy" xml:space="preserve">
+    <value>Quản lý</value>
+  </data>
+  <data name="Shared_TramTron" xml:space="preserve">
+    <value>Trạm trộn</value>
+  </data>
+  <data name="Shared_DiaChi" xml:space="preserve">
+    <value>Địa chỉ</value>
+  </data>
+  <data name="Shared_KhachHang" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="Shared_DuAn" xml:space="preserve">
+    <value>Dự án</value>
+  </data>
+
+  <!-- ══ KhachHang module strings ══ -->
+  <data name="KhachHang_PageTitle" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="KhachHang_AddNew" xml:space="preserve">
+    <value>Thêm khách hàng</value>
+  </data>
+  <data name="KhachHang_CreateTitle" xml:space="preserve">
+    <value>Thêm khách hàng</value>
+  </data>
+  <data name="KhachHang_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa khách hàng</value>
+  </data>
+  <data name="KhachHang_TenKhachHang" xml:space="preserve">
+    <value>Tên khách hàng</value>
+  </data>
+  <data name="KhachHang_MaKH" xml:space="preserve">
+    <value>Mã KH</value>
+  </data>
+  <data name="KhachHang_DiaChiPlaceholder" xml:space="preserve">
+    <value>Địa chỉ khách hàng</value>
+  </data>
+  <data name="KhachHang_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu khách hàng.</value>
+  </data>
+  <data name="KhachHang_DeleteConfirm" xml:space="preserve">
+    <value>Xóa khách hàng này?</value>
+  </data>
+
+  <!-- ══ DuAn module strings ══ -->
+  <data name="DuAn_PageTitle" xml:space="preserve">
+    <value>Dự án</value>
+  </data>
+  <data name="DuAn_AddNew" xml:space="preserve">
+    <value>Thêm dự án</value>
+  </data>
+  <data name="DuAn_CreateTitle" xml:space="preserve">
+    <value>Thêm dự án</value>
+  </data>
+  <data name="DuAn_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa dự án</value>
+  </data>
+  <data name="DuAn_TenDuAn" xml:space="preserve">
+    <value>Tên dự án</value>
+  </data>
+  <data name="DuAn_TenDuAnPlaceholder" xml:space="preserve">
+    <value>Tên dự án / công trình</value>
+  </data>
+  <data name="DuAn_DiaDiemXD" xml:space="preserve">
+    <value>Địa điểm XD</value>
+  </data>
+  <data name="DuAn_HangMuc" xml:space="preserve">
+    <value>Hạng mục</value>
+  </data>
+  <data name="DuAn_MaDA" xml:space="preserve">
+    <value>Mã DA</value>
+  </data>
+  <data name="DuAn_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu dự án.</value>
+  </data>
+  <data name="DuAn_DeleteConfirm" xml:space="preserve">
+    <value>Xóa dự án này?</value>
+  </data>
+
+  <!-- ══ Xe module strings ══ -->
+  <data name="Xe_PageTitle" xml:space="preserve">
+    <value>Xe</value>
+  </data>
+  <data name="Xe_AddNew" xml:space="preserve">
+    <value>Thêm xe</value>
+  </data>
+  <data name="Xe_CreateTitle" xml:space="preserve">
+    <value>Thêm xe</value>
+  </data>
+  <data name="Xe_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa xe</value>
+  </data>
+  <data name="Xe_BienSo" xml:space="preserve">
+    <value>Biển số</value>
+  </data>
+  <data name="Xe_TenLaiXe" xml:space="preserve">
+    <value>Tên lái xe</value>
+  </data>
+  <data name="Xe_MaBX" xml:space="preserve">
+    <value>Mã BX</value>
+  </data>
+  <data name="Xe_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu xe.</value>
+  </data>
+  <data name="Xe_DeleteConfirm" xml:space="preserve">
+    <value>Xóa xe này?</value>
+  </data>
+
+  <!-- ══ PhuGia module strings ══ -->
+  <data name="PhuGia_PageTitle" xml:space="preserve">
+    <value>Phụ gia</value>
+  </data>
+  <data name="PhuGia_AddNew" xml:space="preserve">
+    <value>Thêm phụ gia</value>
+  </data>
+  <data name="PhuGia_CreateTitle" xml:space="preserve">
+    <value>Thêm phụ gia</value>
+  </data>
+  <data name="PhuGia_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa phụ gia</value>
+  </data>
+  <data name="PhuGia_TenPhuGia" xml:space="preserve">
+    <value>Tên phụ gia</value>
+  </data>
+  <data name="PhuGia_MaPhuGia" xml:space="preserve">
+    <value>Mã phụ gia</value>
+  </data>
+  <data name="PhuGia_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu phụ gia.</value>
+  </data>
+  <data name="PhuGia_DeleteConfirm" xml:space="preserve">
+    <value>Xóa phụ gia này?</value>
+  </data>
+
+  <!-- ══ CuaVatLieu module strings ══ -->
+  <data name="CuaVatLieu_PageTitle" xml:space="preserve">
+    <value>Cửa vật liệu</value>
+  </data>
+  <data name="CuaVatLieu_AddNew" xml:space="preserve">
+    <value>Thêm cửa</value>
+  </data>
+  <data name="CuaVatLieu_CreateTitle" xml:space="preserve">
+    <value>Thêm cửa vật liệu</value>
+  </data>
+  <data name="CuaVatLieu_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa cửa vật liệu</value>
+  </data>
+  <data name="CuaVatLieu_TenCua" xml:space="preserve">
+    <value>Tên cửa</value>
+  </data>
+  <data name="CuaVatLieu_LoaiVL" xml:space="preserve">
+    <value>Loại VL</value>
+  </data>
+  <data name="CuaVatLieu_HesoQuyDoi" xml:space="preserve">
+    <value>Hệ số quy đổi</value>
+  </data>
+  <data name="CuaVatLieu_DonViTinh" xml:space="preserve">
+    <value>Đơn vị tính</value>
+  </data>
+  <data name="CuaVatLieu_InitDefault" xml:space="preserve">
+    <value>Khởi tạo 9 cửa mặc định</value>
+  </data>
+  <data name="CuaVatLieu_InitConfirm" xml:space="preserve">
+    <value>Khởi tạo 9 cửa vật liệu mặc định cho trạm này?</value>
+  </data>
+  <data name="CuaVatLieu_SelectStationPrompt" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn</value>
+  </data>
+  <data name="CuaVatLieu_SelectStationHint" xml:space="preserve">
+    <value>Chọn trạm trộn ở thanh bên trái để xem và quản lý cửa vật liệu.</value>
+  </data>
+  <data name="CuaVatLieu_NoData" xml:space="preserve">
+    <value>Chưa có cửa vật liệu. Nhấn "Khởi tạo 9 cửa mặc định" hoặc "Thêm cửa" để bắt đầu.</value>
+  </data>
+  <data name="CuaVatLieu_DeleteConfirm" xml:space="preserve">
+    <value>Xóa cửa vật liệu này?</value>
+  </data>
+
+  <!-- ══ MacBeTong module strings ══ -->
+  <data name="MacBeTong_PageTitle" xml:space="preserve">
+    <value>Cấp phối</value>
+  </data>
+  <data name="MacBeTong_AddNew" xml:space="preserve">
+    <value>Thêm cấp phối</value>
+  </data>
+  <data name="MacBeTong_CreateTitle" xml:space="preserve">
+    <value>Thêm cấp phối</value>
+  </data>
+  <data name="MacBeTong_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa cấp phối</value>
+  </data>
+  <data name="MacBeTong_TenMac" xml:space="preserve">
+    <value>Tên cấp phối</value>
+  </data>
+  <data name="MacBeTong_CuongDo" xml:space="preserve">
+    <value>Cường độ</value>
+  </data>
+  <data name="MacBeTong_CotLieuMax" xml:space="preserve">
+    <value>Cốt liệu max</value>
+  </data>
+  <data name="MacBeTong_DoSut" xml:space="preserve">
+    <value>Độ sụt</value>
+  </data>
+  <data name="MacBeTong_DonGia" xml:space="preserve">
+    <value>Đơn giá</value>
+  </data>
+  <data name="MacBeTong_TongKhoiLuong" xml:space="preserve">
+    <value>Tổng khối lượng (kg)</value>
+  </data>
+  <data name="MacBeTong_MaterialQuantities" xml:space="preserve">
+    <value>Định lượng vật liệu</value>
+  </data>
+  <data name="MacBeTong_Total" xml:space="preserve">
+    <value>Tổng</value>
+  </data>
+  <data name="MacBeTong_NoGatesWarning" xml:space="preserve">
+    <value>Trạm chưa có cửa vật liệu. Không thể nhập định lượng.</value>
+  </data>
+  <data name="MacBeTong_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu cấp phối.</value>
+  </data>
+  <data name="MacBeTong_DeleteConfirm" xml:space="preserve">
+    <value>Xóa cấp phối này?</value>
+  </data>
+
+  <!-- ══ DatHang module strings ══ -->
+  <data name="DatHang_PageTitle" xml:space="preserve">
+    <value>Đặt hàng</value>
+  </data>
+  <data name="DatHang_AddNew" xml:space="preserve">
+    <value>Thêm đặt hàng</value>
+  </data>
+  <data name="DatHang_CreateTitle" xml:space="preserve">
+    <value>Thêm đặt hàng</value>
+  </data>
+  <data name="DatHang_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa đặt hàng</value>
+  </data>
+  <data name="DatHang_MaDH" xml:space="preserve">
+    <value>Mã ĐH</value>
+  </data>
+  <data name="DatHang_CapPhoi" xml:space="preserve">
+    <value>Cấp phối</value>
+  </data>
+  <data name="DatHang_M3DatHang" xml:space="preserve">
+    <value>M³ đặt hàng</value>
+  </data>
+  <data name="DatHang_NgayDat" xml:space="preserve">
+    <value>Ngày đặt</value>
+  </data>
+  <data name="DatHang_SoPhieu" xml:space="preserve">
+    <value>Số phiếu</value>
+  </data>
+  <data name="DatHang_TichLuy" xml:space="preserve">
+    <value>Tích lũy</value>
+  </data>
+  <data name="DatHang_TienDo" xml:space="preserve">
+    <value>Tiến độ</value>
+  </data>
+  <data name="DatHang_TienDoNoData" xml:space="preserve">
+    <value>Tiến độ: chưa có dữ liệu</value>
+  </data>
+  <data name="DatHang_SelectKhachHang" xml:space="preserve">
+    <value>Chọn khách hàng</value>
+  </data>
+  <data name="DatHang_SelectDuAn" xml:space="preserve">
+    <value>Chọn dự án</value>
+  </data>
+  <data name="DatHang_SelectCapPhoi" xml:space="preserve">
+    <value>Chọn cấp phối</value>
+  </data>
+  <data name="DatHang_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu đặt hàng.</value>
+  </data>
+  <data name="DatHang_DeleteConfirm" xml:space="preserve">
+    <value>Xóa đặt hàng này?</value>
+  </data>
+
+  <!-- ══ TramTron module strings ══ -->
+  <data name="TramTron_PageTitle" xml:space="preserve">
+    <value>Trạm trộn</value>
+  </data>
+  <data name="TramTron_AddNew" xml:space="preserve">
+    <value>Thêm trạm</value>
+  </data>
+  <data name="TramTron_CreateTitle" xml:space="preserve">
+    <value>Thêm trạm trộn</value>
+  </data>
+  <data name="TramTron_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa trạm trộn</value>
+  </data>
+  <data name="TramTron_TenTram" xml:space="preserve">
+    <value>Tên trạm</value>
+  </data>
+  <data name="TramTron_DiaDiem" xml:space="preserve">
+    <value>Địa điểm</value>
+  </data>
+  <data name="TramTron_SDT" xml:space="preserve">
+    <value>SĐT</value>
+  </data>
+  <data name="TramTron_CongSuat" xml:space="preserve">
+    <value>Công suất</value>
+  </data>
+  <data name="TramTron_SoTram" xml:space="preserve">
+    <value>Số trạm</value>
+  </data>
+  <data name="TramTron_TonTai" xml:space="preserve">
+    <value>Tồn tại</value>
+  </data>
+  <data name="TramTron_TrangThaiHD" xml:space="preserve">
+    <value>Trạng thái HĐ</value>
+  </data>
+  <data name="TramTron_InPhieuCP" xml:space="preserve">
+    <value>In phiếu cấp phối</value>
+  </data>
+  <data name="TramTron_DangHoatDong" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="TramTron_Stopped" xml:space="preserve">
+    <value>Ngừng</value>
+  </data>
+  <data name="TramTron_Connected" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="TramTron_ConnectedTitle" xml:space="preserve">
+    <value>Trạm đang vận hành (STATUS:</value>
+  </data>
+  <data name="TramTron_Disconnected" xml:space="preserve">
+    <value>Mất kết nối</value>
+  </data>
+  <data name="TramTron_DisconnectedTitle" xml:space="preserve">
+    <value>Trạm không phản hồi (STATUS:</value>
+  </data>
+  <data name="TramTron_NoData" xml:space="preserve">
+    <value>Chưa có dữ liệu trạm trộn.</value>
+  </data>
+  <data name="TramTron_DeleteConfirm" xml:space="preserve">
+    <value>Xóa trạm trộn này?</value>
+  </data>
+
+  <!-- ══ Dashboard strings ══ -->
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>Trang chủ</value>
+  </data>
+  <data name="Dashboard_Today" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="Dashboard_Yesterday" xml:space="preserve">
+    <value>Hôm qua</value>
+  </data>
+  <data name="Dashboard_ThisWeek" xml:space="preserve">
+    <value>Tuần này</value>
+  </data>
+  <data name="Dashboard_LastWeek" xml:space="preserve">
+    <value>Tuần trước</value>
+  </data>
+  <data name="Dashboard_ThisMonth" xml:space="preserve">
+    <value>Tháng này</value>
+  </data>
+  <data name="Dashboard_LastMonth" xml:space="preserve">
+    <value>Tháng trước</value>
+  </data>
+  <data name="Dashboard_Custom" xml:space="preserve">
+    <value>Tuỳ chỉnh</value>
+  </data>
+  <data name="Dashboard_SelectStationPrompt" xml:space="preserve">
+    <value>Vui lòng chọn trạm để xem dữ liệu sản xuất.</value>
+  </data>
+  <data name="Dashboard_SelectStation" xml:space="preserve">
+    <value>Chọn trạm</value>
+  </data>
+  <data name="Dashboard_TotalM3" xml:space="preserve">
+    <value>Tổng m³</value>
+  </data>
+  <data name="Dashboard_Batches" xml:space="preserve">
+    <value>Mẻ trộn</value>
+  </data>
+  <data name="Dashboard_Tickets" xml:space="preserve">
+    <value>Phiếu</value>
+  </data>
+  <data name="Dashboard_StationConnections" xml:space="preserve">
+    <value>Kết nối trạm</value>
+  </data>
+  <data name="Dashboard_AllConnected" xml:space="preserve">
+    <value>Tất cả trạm đang kết nối</value>
+  </data>
+  <data name="Dashboard_Disconnected" xml:space="preserve">
+    <value>trạm mất kết nối</value>
+  </data>
+  <data name="Dashboard_ProductionByStation" xml:space="preserve">
+    <value>Sản lượng theo trạm</value>
+  </data>
+  <data name="Dashboard_StationOverview" xml:space="preserve">
+    <value>Tổng quan trạm trộn</value>
+  </data>
+  <data name="Dashboard_Refresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="Dashboard_CapacityLocation" xml:space="preserve">
+    <value>Công suất — Địa điểm</value>
+  </data>
+  <data name="Dashboard_TotalVolume" xml:space="preserve">
+    <value>Tổng KL</value>
+  </data>
+  <data name="Dashboard_LastCustomer" xml:space="preserve">
+    <value>Khách hàng vừa trộn</value>
+  </data>
+  <data name="Dashboard_LastVehicle" xml:space="preserve">
+    <value>Biển xe vừa trộn</value>
+  </data>
+  <data name="Dashboard_LastVolume" xml:space="preserve">
+    <value>KL xe vừa trộn</value>
+  </data>
+  <data name="Dashboard_LastGrade" xml:space="preserve">
+    <value>Mác BT vừa trộn</value>
+  </data>
+  <data name="Dashboard_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Dashboard_StationInactive" xml:space="preserve">
+    <value>Trạm đã ngừng hoạt động</value>
+  </data>
+  <data name="Dashboard_Stopped" xml:space="preserve">
+    <value>Ngừng</value>
+  </data>
+  <data name="Dashboard_StationConnected" xml:space="preserve">
+    <value>Trạm đang kết nối / hoạt động</value>
+  </data>
+  <data name="Dashboard_Connected" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="Dashboard_StationDisconnected" xml:space="preserve">
+    <value>Trạm mất kết nối / không hoạt động</value>
+  </data>
+  <data name="Dashboard_LostConnection" xml:space="preserve">
+    <value>Mất kết nối</value>
+  </data>
+  <data name="Dashboard_Viewing" xml:space="preserve">
+    <value>đang xem</value>
+  </data>
+  <data name="Dashboard_NoStationData" xml:space="preserve">
+    <value>Chưa có dữ liệu trạm trộn.</value>
+  </data>
+  <data name="Dashboard_StatusHint" xml:space="preserve">
+    <value>Trạng thái cập nhật khi tải trang. Nhấn</value>
+  </data>
+  <data name="Dashboard_StatusHint2" xml:space="preserve">
+    <value>để kiểm tra lại.</value>
+  </data>
+  <data name="Dashboard_ActiveStation" xml:space="preserve">
+    <value>Trạm đang vận hành (STATUS thay đổi)</value>
+  </data>
+  <data name="Dashboard_InactiveStation" xml:space="preserve">
+    <value>Trạm không phản hồi</value>
+  </data>
+  <data name="Dashboard_RecentBatches" xml:space="preserve">
+    <value>Lịch sử trộn</value>
+  </data>
+  <data name="Dashboard_Time" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="Dashboard_PlateNumber" xml:space="preserve">
+    <value>Biển số</value>
+  </data>
+  <data name="Dashboard_Customer" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="Dashboard_Grade" xml:space="preserve">
+    <value>Cấp phối</value>
+  </data>
+  <data name="Dashboard_NoBatchData" xml:space="preserve">
+    <value>Chưa có dữ liệu trộn</value>
+  </data>
+  <data name="Dashboard_View" xml:space="preserve">
+    <value>Xem</value>
+  </data>
+
+  <!-- ══ PhieuXuat strings ══ -->
+  <data name="PhieuXuat_PageTitle" xml:space="preserve">
+    <value>Phiếu xuất</value>
+  </data>
+  <data name="PhieuXuat_SelectStationPrompt" xml:space="preserve">
+    <value>Vui lòng chọn trạm để xem phiếu xuất.</value>
+  </data>
+  <data name="PhieuXuat_PlateNumber" xml:space="preserve">
+    <value>Biển số</value>
+  </data>
+  <data name="PhieuXuat_Driver" xml:space="preserve">
+    <value>Lái xe</value>
+  </data>
+  <data name="PhieuXuat_DriverPlaceholder" xml:space="preserve">
+    <value>Tên lái xe...</value>
+  </data>
+  <data name="PhieuXuat_Customer" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="PhieuXuat_CustomerPlaceholder" xml:space="preserve">
+    <value>Tên khách hàng...</value>
+  </data>
+  <data name="PhieuXuat_TicketList" xml:space="preserve">
+    <value>Danh sách phiếu</value>
+  </data>
+  <data name="PhieuXuat_TicketNo" xml:space="preserve">
+    <value>Số phiếu</value>
+  </data>
+  <data name="PhieuXuat_ConcreteGrade" xml:space="preserve">
+    <value>Mác BT</value>
+  </data>
+  <data name="PhieuXuat_TotalM3" xml:space="preserve">
+    <value>Tổng m³</value>
+  </data>
+  <data name="PhieuXuat_StartTime" xml:space="preserve">
+    <value>Giờ BĐ</value>
+  </data>
+  <data name="PhieuXuat_EndTime" xml:space="preserve">
+    <value>Giờ KT</value>
+  </data>
+  <data name="PhieuXuat_NoResultsFilter" xml:space="preserve">
+    <value>Không tìm thấy phiếu xuất phù hợp với bộ lọc.</value>
+  </data>
+  <data name="PhieuXuat_NoResultsPeriod" xml:space="preserve">
+    <value>Không có phiếu xuất trong khoảng thời gian đã chọn.</value>
+  </data>
+  <data name="PhieuXuat_DetailsTitle" xml:space="preserve">
+    <value>Chi tiết phiếu xuất</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfSummary" xml:space="preserve">
+    <value>Xuất PDF Tổng</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfDetail" xml:space="preserve">
+    <value>Xuất PDF Chi Tiết</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfDetailTD" xml:space="preserve">
+    <value>Xuất PDF Chi Tiết TĐ</value>
+  </data>
+  <data name="PhieuXuat_ExportPdfDetailCP" xml:space="preserve">
+    <value>Xuất PDF Chi Tiết CP</value>
+  </data>
+  <data name="PhieuXuat_CustomerInfo" xml:space="preserve">
+    <value>Thông tin khách hàng</value>
+  </data>
+  <data name="PhieuXuat_Project" xml:space="preserve">
+    <value>Dự án</value>
+  </data>
+  <data name="PhieuXuat_ConstructionSite" xml:space="preserve">
+    <value>Địa điểm XD</value>
+  </data>
+  <data name="PhieuXuat_OrderInfo" xml:space="preserve">
+    <value>Thông tin đơn hàng</value>
+  </data>
+  <data name="PhieuXuat_WorkItem" xml:space="preserve">
+    <value>Hạng mục</value>
+  </data>
+  <data name="PhieuXuat_OrderedM3" xml:space="preserve">
+    <value>m³ đặt hàng</value>
+  </data>
+  <data name="PhieuXuat_CumulativeM3" xml:space="preserve">
+    <value>m³ tích lũy</value>
+  </data>
+  <data name="PhieuXuat_TotalTickets" xml:space="preserve">
+    <value>Tổng số phiếu</value>
+  </data>
+  <data name="PhieuXuat_TicketInfo" xml:space="preserve">
+    <value>Thông tin phiếu xuất</value>
+  </data>
+  <data name="PhieuXuat_BatchingStation" xml:space="preserve">
+    <value>Trạm trộn</value>
+  </data>
+  <data name="PhieuXuat_TicketCode" xml:space="preserve">
+    <value>Mã phiếu</value>
+  </data>
+  <data name="PhieuXuat_MixDate" xml:space="preserve">
+    <value>Ngày trộn</value>
+  </data>
+  <data name="PhieuXuat_GradeName" xml:space="preserve">
+    <value>Tên mác</value>
+  </data>
+  <data name="PhieuXuat_VehicleInfo" xml:space="preserve">
+    <value>Thông tin xe</value>
+  </data>
+  <data name="PhieuXuat_Strength" xml:space="preserve">
+    <value>Cường độ (kg/cm2)</value>
+  </data>
+  <data name="PhieuXuat_MaxAggregate" xml:space="preserve">
+    <value>Cốt liệu MAX (mm)</value>
+  </data>
+  <data name="PhieuXuat_Slump" xml:space="preserve">
+    <value>Độ sụt (mm)</value>
+  </data>
+  <data name="PhieuXuat_Admixture" xml:space="preserve">
+    <value>Phụ gia</value>
+  </data>
+  <data name="PhieuXuat_TotalVolume" xml:space="preserve">
+    <value>Tổng khối lượng</value>
+  </data>
+  <data name="PhieuXuat_Material" xml:space="preserve">
+    <value>Vật liệu</value>
+  </data>
+  <data name="PhieuXuat_Unit" xml:space="preserve">
+    <value>ĐV</value>
+  </data>
+  <data name="PhieuXuat_MaterialAdjustment" xml:space="preserve">
+    <value>Bù vật liệu</value>
+  </data>
+  <data name="PhieuXuat_Moisture" xml:space="preserve">
+    <value>Độ ẩm (%)</value>
+  </data>
+  <data name="PhieuXuat_GravelAdjust" xml:space="preserve">
+    <value>Bù sỏi (%)</value>
+  </data>
+  <data name="PhieuXuat_StoneDeduct" xml:space="preserve">
+    <value>Bớt đá (%)</value>
+  </data>
+  <data name="PhieuXuat_BatchDetails" xml:space="preserve">
+    <value>Chi tiết mẻ trộn</value>
+  </data>
+  <data name="PhieuXuat_BatchCount" xml:space="preserve">
+    <value>mẻ</value>
+  </data>
+  <data name="PhieuXuat_BatchNo" xml:space="preserve">
+    <value>STT mẻ</value>
+  </data>
+  <data name="PhieuXuat_MixRecipe" xml:space="preserve">
+    <value>Cấp phối chuẩn</value>
+  </data>
+  <data name="PhieuXuat_DesignQuantity" xml:space="preserve">
+    <value>Định mức</value>
+  </data>
+  <data name="PhieuXuat_NoBatchDetails" xml:space="preserve">
+    <value>Không có chi tiết mẻ trộn cho phiếu này.</value>
+  </data>
+
+  <!-- ══ ThongKe strings ══ -->
+  <data name="ThongKe_PageTitle" xml:space="preserve">
+    <value>Thống kê sản lượng</value>
+  </data>
+  <data name="ThongKe_ViewMode" xml:space="preserve">
+    <value>Dạng thống kê</value>
+  </data>
+  <data name="ThongKe_Detailed" xml:space="preserve">
+    <value>Chi tiết</value>
+  </data>
+  <data name="ThongKe_Summary" xml:space="preserve">
+    <value>Tổng hợp</value>
+  </data>
+  <data name="ThongKe_WorkItem" xml:space="preserve">
+    <value>Hạng mục</value>
+  </data>
+  <data name="ThongKe_Customer" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="ThongKe_ConcreteGrade" xml:space="preserve">
+    <value>Mác bê tông</value>
+  </data>
+  <data name="ThongKe_MixTruck" xml:space="preserve">
+    <value>Xe trộn</value>
+  </data>
+  <data name="ThongKe_SelectStationPrompt" xml:space="preserve">
+    <value>Vui lòng chọn trạm để xem thống kê sản lượng.</value>
+  </data>
+  <data name="ThongKe_SummaryStats" xml:space="preserve">
+    <value>Thống kê tổng hợp</value>
+  </data>
+  <data name="ThongKe_DetailedStats" xml:space="preserve">
+    <value>Thống kê chi tiết</value>
+  </data>
+  <data name="ThongKe_Rows" xml:space="preserve">
+    <value>dòng</value>
+  </data>
+  <data name="ThongKe_Batches" xml:space="preserve">
+    <value>mẻ</value>
+  </data>
+  <data name="ThongKe_StartTime" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="ThongKe_EndTime" xml:space="preserve">
+    <value>Kết thúc</value>
+  </data>
+  <data name="ThongKe_Project" xml:space="preserve">
+    <value>Tên dự án</value>
+  </data>
+  <data name="ThongKe_Location" xml:space="preserve">
+    <value>Tên địa điểm</value>
+  </data>
+  <data name="ThongKe_Plate" xml:space="preserve">
+    <value>Biển xe</value>
+  </data>
+  <data name="ThongKe_Volume" xml:space="preserve">
+    <value>Thể tích</value>
+  </data>
+  <data name="ThongKe_Admixture" xml:space="preserve">
+    <value>Tên phụ gia</value>
+  </data>
+  <data name="ThongKe_TotalStats" xml:space="preserve">
+    <value>Thống kê tổng</value>
+  </data>
+  <data name="ThongKe_TotalWeight" xml:space="preserve">
+    <value>Tổng khối lượng</value>
+  </data>
+  <data name="ThongKe_TotalVolume" xml:space="preserve">
+    <value>Tổng thể tích</value>
+  </data>
+
+  <!-- ══ Shared restriction message ══ -->
+  <data name="Shared_SyncModeRestriction" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- ══ Users module strings ══ -->
+  <data name="Users_PageTitle" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Users_AddNew" xml:space="preserve">
+    <value>Thêm người dùng</value>
+  </data>
+  <data name="Users_CreateTitle" xml:space="preserve">
+    <value>Tạo người dùng</value>
+  </data>
+  <data name="Users_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa người dùng</value>
+  </data>
+  <data name="Users_HoVaTen" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="Users_VaiTro" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="Users_Nhom" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="Users_KhachHangTenant" xml:space="preserve">
+    <value>Khách hàng (Tenant)</value>
+  </data>
+  <data name="Users_TenantHint" xml:space="preserve">
+    <value>Để trống = người dùng hệ thống VPCP</value>
+  </data>
+  <data name="Users_SoDienThoai" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Users_DangHoatDong" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="Users_MatKhau" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Users_MatKhauHint" xml:space="preserve">
+    <value>(để trống nếu không đổi)</value>
+  </data>
+  <data name="Users_MatKhauMin" xml:space="preserve">
+    <value>Tối thiểu 8 ký tự</value>
+  </data>
+  <data name="Users_XacNhanMatKhau" xml:space="preserve">
+    <value>Xác nhận mật khẩu</value>
+  </data>
+  <data name="Users_XacNhanMatKhauHint" xml:space="preserve">
+    <value>Nhập lại mật khẩu</value>
+  </data>
+  <data name="Users_NoRoles" xml:space="preserve">
+    <value>Chưa có vai trò nào</value>
+  </data>
+  <data name="Users_NoGroups" xml:space="preserve">
+    <value>Chưa có nhóm nào</value>
+  </data>
+  <data name="Users_NoData" xml:space="preserve">
+    <value>Chưa có người dùng nào</value>
+  </data>
+  <data name="Users_DeactivateConfirm" xml:space="preserve">
+    <value>Bạn có chắc muốn vô hiệu hóa người dùng này?</value>
+  </data>
+
+  <!-- ══ Roles module strings ══ -->
+  <data name="Roles_PageTitle" xml:space="preserve">
+    <value>Vai trò &amp; Quyền</value>
+  </data>
+  <data name="Roles_AddNew" xml:space="preserve">
+    <value>Thêm vai trò</value>
+  </data>
+  <data name="Roles_TenVaiTro" xml:space="preserve">
+    <value>Tên vai trò</value>
+  </data>
+  <data name="Roles_MoTa" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Roles_Loai" xml:space="preserve">
+    <value>Loại</value>
+  </data>
+  <data name="Roles_PhamVi" xml:space="preserve">
+    <value>Phạm vi</value>
+  </data>
+  <data name="Roles_HeTHong" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="Roles_TuyChinh" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="Roles_SoQuyen" xml:space="preserve">
+    <value>Số quyền</value>
+  </data>
+  <data name="Roles_DeleteConfirm" xml:space="preserve">
+    <value>Xóa vai trò này?</value>
+  </data>
+
+  <!-- ══ Groups module strings ══ -->
+  <data name="Groups_PageTitle" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="Groups_AddNew" xml:space="preserve">
+    <value>Thêm nhóm</value>
+  </data>
+  <data name="Groups_TenNhom" xml:space="preserve">
+    <value>Tên nhóm</value>
+  </data>
+  <data name="Groups_MoTa" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Groups_ThanhVien" xml:space="preserve">
+    <value>Thành viên</value>
+  </data>
+  <data name="Groups_ThanhVienUnit" xml:space="preserve">
+    <value>thành viên</value>
+  </data>
+  <data name="Groups_NoData" xml:space="preserve">
+    <value>Chưa có nhóm nào</value>
+  </data>
+  <data name="Groups_DeleteConfirm" xml:space="preserve">
+    <value>Xóa nhóm này?</value>
+  </data>
+
+  <!-- ══ Tenants module strings ══ -->
+  <data name="Tenants_PageTitle" xml:space="preserve">
+    <value>Khách hàng VPCP</value>
+  </data>
+  <data name="Tenants_Pretitle" xml:space="preserve">
+    <value>Quản trị hệ thống</value>
+  </data>
+  <data name="Tenants_AddNew" xml:space="preserve">
+    <value>Thêm khách hàng</value>
+  </data>
+  <data name="Tenants_Ma" xml:space="preserve">
+    <value>Mã</value>
+  </data>
+  <data name="Tenants_LienHe" xml:space="preserve">
+    <value>Liên hệ</value>
+  </data>
+  <data name="Tenants_NguoiDung" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Tenants_NgayTao" xml:space="preserve">
+    <value>Ngày tạo</value>
+  </data>
+  <data name="Tenants_DeactivateConfirm" xml:space="preserve">
+    <value>Vô hiệu hóa khách hàng này?</value>
+  </data>
+
+  <!-- ══ Settings module strings ══ -->
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>Thiết lập chung</value>
+  </data>
+  <data name="Settings_ThuongHieu" xml:space="preserve">
+    <value>Thương hiệu</value>
+  </data>
+  <data name="Settings_TenHeThong" xml:space="preserve">
+    <value>Tên hệ thống</value>
+  </data>
+  <data name="Settings_LogoHint" xml:space="preserve">
+    <value>PNG, JPG, SVG. Hiển thị ở sidebar và trang đăng nhập.</value>
+  </data>
+  <data name="Settings_FaviconHint" xml:space="preserve">
+    <value>ICO, PNG. Hiển thị trên tab trình duyệt.</value>
+  </data>
+  <data name="Settings_CauHinhSmtp" xml:space="preserve">
+    <value>Cấu hình email (SMTP)</value>
+  </data>
+  <data name="Settings_SuDungSsl" xml:space="preserve">
+    <value>Sử dụng SSL</value>
+  </data>
+  <data name="Settings_TenDangNhap" xml:space="preserve">
+    <value>Tên đăng nhập</value>
+  </data>
+  <data name="Settings_MatKhau" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Settings_MatKhauHint" xml:space="preserve">
+    <value>Để trống nếu không đổi</value>
+  </data>
+  <data name="Settings_EmailGui" xml:space="preserve">
+    <value>Email gửi</value>
+  </data>
+  <data name="Settings_TenNguoiGui" xml:space="preserve">
+    <value>Tên người gửi</value>
+  </data>
+  <data name="Settings_TestSmtp" xml:space="preserve">
+    <value>Gửi email thử</value>
+  </data>
+  <data name="Settings_AuditRetention" xml:space="preserve">
+    <value>Tự động xóa nhật ký sau (ngày)</value>
+  </data>
+  <data name="Settings_AuditRetentionHint" xml:space="preserve">
+    <value>Nhập 0 để không tự động xóa. Mặc định: 10 ngày. Hệ thống kiểm tra mỗi giờ.</value>
+  </data>
+  <data name="Settings_LuuCaiDat" xml:space="preserve">
+    <value>Lưu thiết lập</value>
+  </data>
+
+  <!-- ══ ErrorLogs module strings ══ -->
+  <data name="ErrorLogs_PageTitle" xml:space="preserve">
+    <value>Nhật ký lỗi</value>
+  </data>
+  <data name="ErrorLogs_Pretitle" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="ErrorLogs_Nghiemtrong" xml:space="preserve">
+    <value>Nghiêm trọng</value>
+  </data>
+  <data name="ErrorLogs_CanhBao" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="ErrorLogs_HomNay" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="ErrorLogs_Tong" xml:space="preserve">
+    <value>Tổng</value>
+  </data>
+  <data name="ErrorLogs_XoaTatCa" xml:space="preserve">
+    <value>Xóa tất cả</value>
+  </data>
+  <data name="ErrorLogs_ClearConfirm" xml:space="preserve">
+    <value>Xóa toàn bộ nhật ký lỗi?</value>
+  </data>
+  <data name="ErrorLogs_MucDo" xml:space="preserve">
+    <value>Mức độ</value>
+  </data>
+  <data name="ErrorLogs_NoiDung" xml:space="preserve">
+    <value>Nội dung</value>
+  </data>
+  <data name="ErrorLogs_DuongDan" xml:space="preserve">
+    <value>Đường dẫn</value>
+  </data>
+  <data name="ErrorLogs_NoData" xml:space="preserve">
+    <value>Không có lỗi nào — Tuyệt vời!</value>
+  </data>
+
+  <!-- ══ Audit module strings ══ -->
+  <data name="Audit_PageTitle" xml:space="preserve">
+    <value>Nhật ký hoạt động</value>
+  </data>
+  <data name="Audit_Pretitle" xml:space="preserve">
+    <value>Bảo mật</value>
+  </data>
+  <data name="Audit_HanhDong" xml:space="preserve">
+    <value>Hành động</value>
+  </data>
+  <data name="Audit_DoiTuong" xml:space="preserve">
+    <value>Đối tượng</value>
+  </data>
+  <data name="Audit_NguoiDung" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Audit_DiaChiIP" xml:space="preserve">
+    <value>Địa chỉ IP</value>
+  </data>
+  <data name="Audit_NguoiDungPlaceholder" xml:space="preserve">
+    <value>Tên người dùng</value>
+  </data>
+  <data name="Audit_NoData" xml:space="preserve">
+    <value>Không tìm thấy nhật ký nào</value>
+  </data>
+
+  <!-- ══ Profile module strings ══ -->
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>Hồ sơ cá nhân</value>
+  </data>
+  <data name="Profile_Pretitle" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="Profile_EditProfile" xml:space="preserve">
+    <value>Chỉnh sửa hồ sơ</value>
+  </data>
+  <data name="Profile_Security" xml:space="preserve">
+    <value>Bảo mật</value>
+  </data>
+  <data name="Profile_ChangePassword" xml:space="preserve">
+    <value>Đổi mật khẩu</value>
+  </data>
+  <data name="Profile_LanguageTitle" xml:space="preserve">
+    <value>Ngôn ngữ / Language</value>
+  </data>
+  <data name="Profile_CurrentPassword" xml:space="preserve">
+    <value>Mật khẩu hiện tại</value>
+  </data>
+  <data name="Profile_NewPassword" xml:space="preserve">
+    <value>Mật khẩu mới</value>
+  </data>
+  <data name="Profile_NewPasswordHint" xml:space="preserve">
+    <value>Tối thiểu 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt</value>
+  </data>
+  <data name="Profile_ConfirmNewPassword" xml:space="preserve">
+    <value>Xác nhận mật khẩu mới</value>
+  </data>
+
+  <!-- ══ Shared filter/pagination strings ══ -->
+  <data name="Shared_TatCa" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="Shared_Loc" xml:space="preserve">
+    <value>Lọc</value>
+  </data>
+  <data name="Shared_TimKiem" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="Shared_TuNgay" xml:space="preserve">
+    <value>Từ ngày</value>
+  </data>
+  <data name="Shared_DenNgay" xml:space="preserve">
+    <value>Đến ngày</value>
+  </data>
+  <data name="Shared_ThoiGian" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="Shared_TrangThai" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Shared_Trang" xml:space="preserve">
+    <value>Trang</value>
+  </data>
+  <data name="Shared_BanGhi" xml:space="preserve">
+    <value>bản ghi</value>
+  </data>
+  <data name="Shared_Truoc" xml:space="preserve">
+    <value>trước</value>
+  </data>
+  <data name="Shared_Sau" xml:space="preserve">
+    <value>sau</value>
+  </data>
+  <data name="Shared_XoaBoLoc" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+
+  <!-- ══ DataAnnotations / Validation strings ══ -->
+  <data name="Vui lòng nhập email" xml:space="preserve">
+    <value>Vui lòng nhập email</value>
+  </data>
+  <data name="Email không hợp lệ" xml:space="preserve">
+    <value>Email không hợp lệ</value>
+  </data>
+  <data name="Vui lòng nhập mật khẩu" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu</value>
+  </data>
+  <data name="Vui lòng nhập họ và tên" xml:space="preserve">
+    <value>Vui lòng nhập họ và tên</value>
+  </data>
+  <data name="Vui lòng nhập mật khẩu hiện tại" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu hiện tại</value>
+  </data>
+  <data name="Vui lòng nhập mật khẩu mới" xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu mới</value>
+  </data>
+  <data name="Mật khẩu tối thiểu 8 ký tự" xml:space="preserve">
+    <value>Mật khẩu tối thiểu 8 ký tự</value>
+  </data>
+  <data name="Vui lòng xác nhận mật khẩu" xml:space="preserve">
+    <value>Vui lòng xác nhận mật khẩu</value>
+  </data>
+  <data name="Mật khẩu xác nhận không khớp" xml:space="preserve">
+    <value>Mật khẩu xác nhận không khớp</value>
+  </data>
+  <data name="Vui lòng nhập họ tên" xml:space="preserve">
+    <value>Vui lòng nhập họ tên</value>
+  </data>
+  <data name="Vui lòng nhập tên vai trò" xml:space="preserve">
+    <value>Vui lòng nhập tên vai trò</value>
+  </data>
+  <data name="Vui lòng nhập tên nhóm" xml:space="preserve">
+    <value>Vui lòng nhập tên nhóm</value>
+  </data>
+  <data name="Vui lòng nhập tên khách hàng" xml:space="preserve">
+    <value>Vui lòng nhập tên khách hàng</value>
+  </data>
+  <data name="Vui lòng nhập mã" xml:space="preserve">
+    <value>Vui lòng nhập mã</value>
+  </data>
+  <data name="Mã phải là chữ hoa và số" xml:space="preserve">
+    <value>Mã phải là chữ hoa và số</value>
+  </data>
+  <data name="Vui lòng nhập tên dự án" xml:space="preserve">
+    <value>Vui lòng nhập tên dự án</value>
+  </data>
+  <data name="Vui lòng nhập biển số" xml:space="preserve">
+    <value>Vui lòng nhập biển số</value>
+  </data>
+  <data name="Vui lòng nhập tên phụ gia" xml:space="preserve">
+    <value>Vui lòng nhập tên phụ gia</value>
+  </data>
+  <data name="Vui lòng nhập tên mác bê tông" xml:space="preserve">
+    <value>Vui lòng nhập tên mác bê tông</value>
+  </data>
+  <data name="Vui lòng nhập cường độ" xml:space="preserve">
+    <value>Vui lòng nhập cường độ</value>
+  </data>
+  <data name="Vui lòng nhập cốt liệu max" xml:space="preserve">
+    <value>Vui lòng nhập cốt liệu max</value>
+  </data>
+  <data name="Vui lòng nhập độ sụt" xml:space="preserve">
+    <value>Vui lòng nhập độ sụt</value>
+  </data>
+  <data name="Vui lòng nhập đơn giá" xml:space="preserve">
+    <value>Vui lòng nhập đơn giá</value>
+  </data>
+  <data name="Vui lòng nhập tên trạm trộn" xml:space="preserve">
+    <value>Vui lòng nhập tên trạm trộn</value>
+  </data>
+  <data name="Vui lòng chọn loại vật liệu" xml:space="preserve">
+    <value>Vui lòng chọn loại vật liệu</value>
+  </data>
+  <data name="Vui lòng nhập tên cửa" xml:space="preserve">
+    <value>Vui lòng nhập tên cửa</value>
+  </data>
+  <data name="Vui lòng nhập hệ số quy đổi" xml:space="preserve">
+    <value>Vui lòng nhập hệ số quy đổi</value>
+  </data>
+  <data name="Vui lòng nhập đơn vị tính" xml:space="preserve">
+    <value>Vui lòng nhập đơn vị tính</value>
+  </data>
+  <data name="Vui lòng nhập tên trạm" xml:space="preserve">
+    <value>Vui lòng nhập tên trạm</value>
+  </data>
+
+  <!-- ══ Controller TempData keys ══ -->
+
+  <!-- CuaVatLieu -->
+  <data name="CuaVatLieu_Created" xml:space="preserve">
+    <value>Đã tạo cửa vật liệu '{0}' thành công.</value>
+  </data>
+  <data name="CuaVatLieu_Updated" xml:space="preserve">
+    <value>Đã cập nhật cửa vật liệu '{0}' thành công.</value>
+  </data>
+  <data name="CuaVatLieu_Deleted" xml:space="preserve">
+    <value>Đã xóa cửa vật liệu thành công.</value>
+  </data>
+  <data name="CuaVatLieu_AlreadyHasBins" xml:space="preserve">
+    <value>Trạm đã có cửa vật liệu được khởi tạo.</value>
+  </data>
+  <data name="CuaVatLieu_InUseCannotDelete" xml:space="preserve">
+    <value>Không thể xóa cửa vật liệu đang được sử dụng.</value>
+  </data>
+  <data name="CuaVatLieu_InitOK" xml:space="preserve">
+    <value>Đã khởi tạo cửa vật liệu thành công.</value>
+  </data>
+  <data name="CuaVatLieu_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+
+  <!-- DatHang -->
+  <data name="DatHang_Created" xml:space="preserve">
+    <value>Đã tạo đơn đặt hàng thành công.</value>
+  </data>
+  <data name="DatHang_Updated" xml:space="preserve">
+    <value>Đã cập nhật đơn đặt hàng thành công.</value>
+  </data>
+  <data name="DatHang_Deleted" xml:space="preserve">
+    <value>Đã xóa đơn đặt hàng thành công.</value>
+  </data>
+  <data name="DatHang_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+  <data name="DatHang_SyncMode" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- DuAn -->
+  <data name="DuAn_Created" xml:space="preserve">
+    <value>Đã tạo dự án '{0}' thành công.</value>
+  </data>
+  <data name="DuAn_Updated" xml:space="preserve">
+    <value>Đã cập nhật dự án '{0}' thành công.</value>
+  </data>
+  <data name="DuAn_Deleted" xml:space="preserve">
+    <value>Đã xóa dự án thành công.</value>
+  </data>
+  <data name="DuAn_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+  <data name="DuAn_SyncMode" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- ErrorLogs -->
+  <data name="ErrorLogs_Cleaned" xml:space="preserve">
+    <value>Đã xóa nhật ký lỗi cũ thành công.</value>
+  </data>
+
+  <!-- Groups -->
+  <data name="Groups_Created" xml:space="preserve">
+    <value>Đã tạo nhóm '{0}' thành công.</value>
+  </data>
+  <data name="Groups_Updated" xml:space="preserve">
+    <value>Đã cập nhật nhóm '{0}' thành công.</value>
+  </data>
+  <data name="Groups_Deleted" xml:space="preserve">
+    <value>Đã xóa nhóm thành công.</value>
+  </data>
+
+  <!-- KhachHang -->
+  <data name="KhachHang_Created" xml:space="preserve">
+    <value>Đã tạo khách hàng '{0}' thành công.</value>
+  </data>
+  <data name="KhachHang_Updated" xml:space="preserve">
+    <value>Đã cập nhật khách hàng '{0}' thành công.</value>
+  </data>
+  <data name="KhachHang_Deleted" xml:space="preserve">
+    <value>Đã xóa khách hàng thành công.</value>
+  </data>
+  <data name="KhachHang_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+  <data name="KhachHang_SyncMode" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- KieuDongBo -->
+  <data name="KieuDongBo_Updated" xml:space="preserve">
+    <value>Đã cập nhật kiểu đồng bộ thành công.</value>
+  </data>
+
+  <!-- MacBeTong -->
+  <data name="MacBeTong_Created" xml:space="preserve">
+    <value>Đã tạo mác bê tông '{0}' thành công.</value>
+  </data>
+  <data name="MacBeTong_Updated" xml:space="preserve">
+    <value>Đã cập nhật mác bê tông '{0}' thành công.</value>
+  </data>
+  <data name="MacBeTong_Deleted" xml:space="preserve">
+    <value>Đã xóa mác bê tông thành công.</value>
+  </data>
+  <data name="MacBeTong_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+  <data name="MacBeTong_SyncMode" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- PhuGia -->
+  <data name="PhuGia_Created" xml:space="preserve">
+    <value>Đã tạo phụ gia '{0}' thành công.</value>
+  </data>
+  <data name="PhuGia_Updated" xml:space="preserve">
+    <value>Đã cập nhật phụ gia '{0}' thành công.</value>
+  </data>
+  <data name="PhuGia_Deleted" xml:space="preserve">
+    <value>Đã xóa phụ gia thành công.</value>
+  </data>
+  <data name="PhuGia_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+  <data name="PhuGia_SyncMode" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- Roles -->
+  <data name="Roles_Created" xml:space="preserve">
+    <value>Đã tạo vai trò '{0}' thành công.</value>
+  </data>
+  <data name="Roles_Updated" xml:space="preserve">
+    <value>Đã cập nhật vai trò '{0}' thành công.</value>
+  </data>
+  <data name="Roles_Deleted" xml:space="preserve">
+    <value>Đã xóa vai trò thành công.</value>
+  </data>
+  <data name="Roles_CannotDeleteSystem" xml:space="preserve">
+    <value>Không thể xóa vai trò hệ thống.</value>
+  </data>
+
+  <!-- Settings -->
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Đã lưu cài đặt thành công.</value>
+  </data>
+  <data name="Settings_SmtpNotConfigured" xml:space="preserve">
+    <value>Chưa cấu hình SMTP. Vui lòng nhập thông tin máy chủ mail.</value>
+  </data>
+  <data name="Settings_SmtpTestOK" xml:space="preserve">
+    <value>Gửi email kiểm tra thành công.</value>
+  </data>
+  <data name="Settings_SmtpTestFailed" xml:space="preserve">
+    <value>Gửi email kiểm tra thất bại. Vui lòng kiểm tra cấu hình SMTP.</value>
+  </data>
+
+  <!-- Station -->
+  <data name="Station_Selected" xml:space="preserve">
+    <value>Đã chọn trạm '{0}'.</value>
+  </data>
+  <data name="Station_NotFound" xml:space="preserve">
+    <value>Không tìm thấy trạm.</value>
+  </data>
+  <data name="Station_NoAccess" xml:space="preserve">
+    <value>Bạn không có quyền truy cập trạm này.</value>
+  </data>
+  <data name="Station_Cleared" xml:space="preserve">
+    <value>Đã bỏ chọn trạm.</value>
+  </data>
+
+  <!-- Tenants -->
+  <data name="Tenants_Created" xml:space="preserve">
+    <value>Đã tạo khách hàng VPCP '{0}' thành công.</value>
+  </data>
+  <data name="Tenants_Updated" xml:space="preserve">
+    <value>Đã cập nhật khách hàng VPCP '{0}' thành công.</value>
+  </data>
+  <data name="Tenants_Deactivated" xml:space="preserve">
+    <value>Đã vô hiệu hóa khách hàng VPCP thành công.</value>
+  </data>
+
+  <!-- TramTron -->
+  <data name="TramTron_Created" xml:space="preserve">
+    <value>Đã tạo trạm trộn '{0}' thành công.</value>
+  </data>
+  <data name="TramTron_Updated" xml:space="preserve">
+    <value>Đã cập nhật trạm trộn '{0}' thành công.</value>
+  </data>
+  <data name="TramTron_Deleted" xml:space="preserve">
+    <value>Đã xóa trạm trộn thành công.</value>
+  </data>
+  <data name="TramTron_HasChildren" xml:space="preserve">
+    <value>Không thể xóa trạm trộn đang có dữ liệu liên quan.</value>
+  </data>
+
+  <!-- Users -->
+  <data name="Users_Created" xml:space="preserve">
+    <value>Đã tạo người dùng '{0}' thành công.</value>
+  </data>
+  <data name="Users_Updated" xml:space="preserve">
+    <value>Đã cập nhật người dùng '{0}' thành công.</value>
+  </data>
+  <data name="Users_Deactivated" xml:space="preserve">
+    <value>Đã vô hiệu hóa người dùng thành công.</value>
+  </data>
+  <data name="Users_CannotDeactivateSelf" xml:space="preserve">
+    <value>Không thể vô hiệu hóa tài khoản của chính mình.</value>
+  </data>
+  <data name="Users_CannotDeactivateSharedRole" xml:space="preserve">
+    <value>Không thể vô hiệu hóa người dùng có vai trò chia sẻ.</value>
+  </data>
+
+  <!-- Xe -->
+  <data name="Xe_Created" xml:space="preserve">
+    <value>Đã tạo xe '{0}' thành công.</value>
+  </data>
+  <data name="Xe_Updated" xml:space="preserve">
+    <value>Đã cập nhật xe '{0}' thành công.</value>
+  </data>
+  <data name="Xe_Deleted" xml:space="preserve">
+    <value>Đã xóa xe thành công.</value>
+  </data>
+  <data name="Xe_SelectStation" xml:space="preserve">
+    <value>Vui lòng chọn trạm trộn trước.</value>
+  </data>
+  <data name="Xe_SyncMode" xml:space="preserve">
+    <value>Danh mục đang ở chế độ đồng bộ từ trạm — không cho phép thêm/sửa/xóa từ máy chủ.</value>
+  </data>
+
+  <!-- ══ Shared page pretitle for template/settings pages ══ -->
+  <data name="Shared_CauHinhHoSo" xml:space="preserve">
+    <value>Cấu hình hồ sơ</value>
+  </data>
+
+  <!-- ══ Templates module strings (Phase 6) ══ -->
+  <data name="Templates_PageTitle" xml:space="preserve">
+    <value>Quản lý template xuất phiếu</value>
+  </data>
+  <data name="Templates_Upload" xml:space="preserve">
+    <value>Tải lên template</value>
+  </data>
+  <data name="Templates_UploadTitle" xml:space="preserve">
+    <value>Tải lên template mới</value>
+  </data>
+  <data name="Templates_UploadConfirm" xml:space="preserve">
+    <value>Tải lên</value>
+  </data>
+  <data name="Templates_DisplayName" xml:space="preserve">
+    <value>Tên template</value>
+  </data>
+  <data name="Templates_DisplayNamePlaceholder" xml:space="preserve">
+    <value>Ví dụ: Mẫu tổng hợp, Mẫu TP...</value>
+  </data>
+  <data name="Templates_DisplayNameHint" xml:space="preserve">
+    <value>Tên này sẽ hiển thị trên nút xuất phiếu</value>
+  </data>
+  <data name="Templates_FileLabel" xml:space="preserve">
+    <value>File template (.docx)</value>
+  </data>
+  <data name="Templates_FileHint" xml:space="preserve">
+    <value>Chỉ chấp nhận .docx, tối đa 5MB</value>
+  </data>
+  <data name="Templates_NoData" xml:space="preserve">
+    <value>Chưa có template nào. Nhấn 'Tải lên template' để bắt đầu.</value>
+  </data>
+  <data name="Templates_DeleteConfirm" xml:space="preserve">
+    <value>Xóa template này? Các nút đang dùng template này sẽ bị tắt.</value>
+  </data>
+  <data name="Templates_ButtonMappingTitle" xml:space="preserve">
+    <value>Cấu hình nút xuất phiếu</value>
+  </data>
+  <data name="Templates_ButtonN" xml:space="preserve">
+    <value>Nút {0}</value>
+  </data>
+  <data name="Templates_NoMapping" xml:space="preserve">
+    <value>–– Không dùng ––</value>
+  </data>
+  <data name="Templates_SaveMapping" xml:space="preserve">
+    <value>Lưu cấu hình</value>
+  </data>
+  <data name="Templates_PlaceholderRef" xml:space="preserve">
+    <value>Danh sách trường hỗ trợ</value>
+  </data>
+  <data name="Templates_PlaceholderCount" xml:space="preserve">
+    <value>{0} trường</value>
+  </data>
+  <data name="Templates_PlaceholderNote" xml:space="preserve">
+    <value>Dùng các tên trường bên dưới (cú pháp {{ten_truong}}) khi thiết kế file .docx template.</value>
+  </data>
+  <data name="Templates_PlaceholderEmpty" xml:space="preserve">
+    <value>Chưa có trường nào được đăng ký.</value>
+  </data>
+  <data name="Templates_UploadSuccess" xml:space="preserve">
+    <value>Template "{0}" đã được tải lên thành công.</value>
+  </data>
+  <data name="Templates_UploadErrorExtension" xml:space="preserve">
+    <value>Chỉ chấp nhận file .docx (không phải .docm hoặc định dạng khác).</value>
+  </data>
+  <data name="Templates_UploadErrorSize" xml:space="preserve">
+    <value>File vượt quá giới hạn 5MB.</value>
+  </data>
+  <data name="Templates_UploadErrorGeneric" xml:space="preserve">
+    <value>Tải lên thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="Templates_DeleteSuccess" xml:space="preserve">
+    <value>Đã xóa template.</value>
+  </data>
+  <data name="Templates_DeleteError" xml:space="preserve">
+    <value>Không thể xóa template. Vui lòng thử lại.</value>
+  </data>
+  <data name="Templates_MappingSaved" xml:space="preserve">
+    <value>Đã lưu cấu hình nút xuất phiếu.</value>
+  </data>
+  <data name="Templates_ColumnDisplayName" xml:space="preserve">
+    <value>Tên template</value>
+  </data>
+  <data name="Templates_ColumnFileName" xml:space="preserve">
+    <value>Tên file</value>
+  </data>
+  <data name="Templates_ColumnUploadedAt" xml:space="preserve">
+    <value>Ngày tải lên</value>
+  </data>
+  <data name="Templates_ColumnActions" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="Templates_FieldName" xml:space="preserve">
+    <value>Tên trường</value>
+  </data>
+  <data name="Templates_FieldDescription" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Templates_FieldDataSource" xml:space="preserve">
+    <value>Nguồn dữ liệu</value>
+  </data>
+  <data name="Templates_FieldFormatHint" xml:space="preserve">
+    <value>Định dạng</value>
+  </data>
+
+  <!-- ══ Home / Activity page strings ══ -->
+  <data name="Home_AdminPretitle" xml:space="preserve">
+    <value>Quản trị</value>
+  </data>
+  <data name="Home_PageTitle" xml:space="preserve">
+    <value>Hoạt động</value>
+  </data>
+  <data name="Home_Customers" xml:space="preserve">
+    <value>Khách hàng</value>
+  </data>
+  <data name="Home_Users" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Home_ActiveUsers" xml:space="preserve">
+    <value>hoạt động</value>
+  </data>
+  <data name="Home_Groups" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="Home_Roles" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="Home_RecentActivities" xml:space="preserve">
+    <value>Hoạt động gần đây</value>
+  </data>
+  <data name="Home_User" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Home_Action" xml:space="preserve">
+    <value>Hành động</value>
+  </data>
+  <data name="Home_Entity" xml:space="preserve">
+    <value>Đối tượng</value>
+  </data>
+  <data name="Home_IpAddress" xml:space="preserve">
+    <value>Địa chỉ IP</value>
+  </data>
+  <data name="Home_Timestamp" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="Home_NoActivities" xml:space="preserve">
+    <value>Chưa có hoạt động nào</value>
+  </data>
+
+  <!-- ══ Account / AccessDenied strings ══ -->
+  <data name="Account_AccessDeniedTitle" xml:space="preserve">
+    <value>Truy cập bị từ chối</value>
+  </data>
+  <data name="Account_AccessDeniedSubtitle" xml:space="preserve">
+    <value>Bạn không có quyền truy cập tài nguyên này. Vui lòng liên hệ quản trị viên.</value>
+  </data>
+  <data name="Account_BackToHome" xml:space="preserve">
+    <value>Về trang chủ</value>
+  </data>
+
+  <!-- ══ Error page strings ══ -->
+  <data name="Error_Cat_Database" xml:space="preserve">
+    <value>Cơ sở dữ liệu</value>
+  </data>
+  <data name="Error_Cat_Network" xml:space="preserve">
+    <value>Kết nối mạng</value>
+  </data>
+  <data name="Error_Cat_Auth" xml:space="preserve">
+    <value>Xác thực</value>
+  </data>
+  <data name="Error_Cat_NotFound" xml:space="preserve">
+    <value>Không tìm thấy</value>
+  </data>
+  <data name="Error_Cat_Server" xml:space="preserve">
+    <value>Máy chủ</value>
+  </data>
+  <data name="Error_Cat_Cancelled" xml:space="preserve">
+    <value>Đã hủy</value>
+  </data>
+  <data name="Error_Cat_System" xml:space="preserve">
+    <value>Lỗi hệ thống</value>
+  </data>
+  <data name="Error_TrySuggestions" xml:space="preserve">
+    <value>Bạn có thể thử</value>
+  </data>
+  <data name="Error_GoBack" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Error_BackToHome" xml:space="preserve">
+    <value>Về trang chủ</value>
+  </data>
+  <data name="Error_TryAgain" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="Error_Login" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Error_TechDetails" xml:space="preserve">
+    <value>Chi tiết kỹ thuật</value>
+  </data>
+  <data name="Error_Timestamp" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="Error_RequestCode" xml:space="preserve">
+    <value>Mã yêu cầu</value>
+  </data>
+
+  <!-- ══ Shared table filter strings ══ -->
+  <data name="Shared_QuickSearch" xml:space="preserve">
+    <value>Tìm kiếm nhanh...</value>
+  </data>
+  <data name="Shared_ClearSearch" xml:space="preserve">
+    <value>Xóa tìm kiếm</value>
+  </data>
+
+  <!-- ══ Roles Create/Edit strings ══ -->
+  <data name="Roles_CreateTitle" xml:space="preserve">
+    <value>Tạo vai trò</value>
+  </data>
+  <data name="Roles_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa vai trò</value>
+  </data>
+  <data name="Roles_Pretitle" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="Roles_Permissions" xml:space="preserve">
+    <value>Quyền hạn</value>
+  </data>
+
+  <!-- ══ Tenants Create/Edit strings ══ -->
+  <data name="Tenants_CreateTitle" xml:space="preserve">
+    <value>Thêm khách hàng</value>
+  </data>
+  <data name="Tenants_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa khách hàng</value>
+  </data>
+  <data name="Tenants_CustomerName" xml:space="preserve">
+    <value>Tên khách hàng</value>
+  </data>
+  <data name="Tenants_CustomerNamePlaceholder" xml:space="preserve">
+    <value>Tên công ty</value>
+  </data>
+  <data name="Tenants_CodeHint" xml:space="preserve">
+    <value>Viết hoa, mã định danh duy nhất</value>
+  </data>
+  <data name="Tenants_ContactEmail" xml:space="preserve">
+    <value>Email liên hệ</value>
+  </data>
+
+  <!-- ══ Groups Create/Edit strings ══ -->
+  <data name="Groups_CreateTitle" xml:space="preserve">
+    <value>Tạo nhóm</value>
+  </data>
+  <data name="Groups_EditTitle" xml:space="preserve">
+    <value>Chỉnh sửa nhóm</value>
+  </data>
+  <data name="Groups_Pretitle" xml:space="preserve">
+    <value>Nhóm</value>
+  </data>
+  <data name="Groups_TenantLabel" xml:space="preserve">
+    <value>Khách hàng (Tenant)</value>
+  </data>
+  <data name="Groups_TenantHint" xml:space="preserve">
+    <value>Để trống = nhóm hệ thống VPCP</value>
+  </data>
+  <data name="Groups_AssignRoles" xml:space="preserve">
+    <value>Gán vai trò</value>
+  </data>
+  <data name="Groups_NoRoles" xml:space="preserve">
+    <value>Chưa có vai trò nào</value>
+  </data>
+
+  <!-- ══ Users Create/Edit strings ══ -->
+  <data name="Users_FullNamePlaceholder" xml:space="preserve">
+    <value>Nhập họ và tên</value>
+  </data>
+
+  <!-- ══ Error page fallback strings ══ -->
+  <data name="Error_DefaultTitle" xml:space="preserve">
+    <value>Đã xảy ra lỗi</value>
+  </data>
+  <data name="Error_DefaultDescription" xml:space="preserve">
+    <value>Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau.</value>
+  </data>
+
+  <!-- ══ VPCP system tenant option ══ -->
+  <data name="Groups_CieSystemOption" xml:space="preserve">
+    <value>-- VPCP (Hệ thống) --</value>
+  </data>
+
+  <!-- ══ Dashboard period labels ══ -->
+  <data name="Dashboard_Period_Today" xml:space="preserve">
+    <value>hôm nay</value>
+  </data>
+  <data name="Dashboard_Period_Yesterday" xml:space="preserve">
+    <value>hôm qua</value>
+  </data>
+  <data name="Dashboard_Period_ThisWeek" xml:space="preserve">
+    <value>tuần này</value>
+  </data>
+  <data name="Dashboard_Period_LastWeek" xml:space="preserve">
+    <value>tuần trước</value>
+  </data>
+  <data name="Dashboard_Period_ThisMonth" xml:space="preserve">
+    <value>tháng này</value>
+  </data>
+  <data name="Dashboard_Period_LastMonth" xml:space="preserve">
+    <value>tháng trước</value>
+  </data>
+
+  <!-- ══ Shared_Phieu ══ -->
+  <data name="Shared_Phieu" xml:space="preserve">
+    <value>phiếu</value>
+  </data>
+
+  <!-- ══ MenuAdmin ══ -->
+  <data name="MenuAdmin_PageTitle" xml:space="preserve">
+    <value>Cấu hình Menu</value>
+  </data>
+  <data name="MenuAdmin_Pretitle" xml:space="preserve">
+    <value>Quản trị hệ thống</value>
+  </data>
+  <data name="MenuAdmin_CardTitle" xml:space="preserve">
+    <value>Cây menu hiện tại</value>
+  </data>
+  <data name="MenuAdmin_ClearCache" xml:space="preserve">
+    <value>Xóa cache</value>
+  </data>
+  <data name="MenuAdmin_CacheClearedSuccess" xml:space="preserve">
+    <value>Đã xóa cache menu. Trang sẽ tải lại từ DB.</value>
+  </data>
+  <data name="MenuAdmin_ColIcon" xml:space="preserve">
+    <value>Biểu tượng</value>
+  </data>
+  <data name="MenuAdmin_ColName" xml:space="preserve">
+    <value>Tên menu</value>
+  </data>
+  <data name="MenuAdmin_ColRoute" xml:space="preserve">
+    <value>Đường dẫn</value>
+  </data>
+  <data name="MenuAdmin_ColPermissionKey" xml:space="preserve">
+    <value>Permission key</value>
+  </data>
+  <data name="MenuAdmin_ColParent" xml:space="preserve">
+    <value>Nhóm cha</value>
+  </data>
+  <data name="MenuAdmin_ParentNone" xml:space="preserve">
+    <value>Root</value>
+  </data>
+  <data name="MenuAdmin_ColOrder" xml:space="preserve">
+    <value>Thứ tự</value>
+  </data>
+  <data name="MenuAdmin_ColVisibility" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="MenuAdmin_Visible" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="MenuAdmin_Hidden" xml:space="preserve">
+    <value>Ẩn</value>
+  </data>
+  <data name="MenuAdmin_ItemCount" xml:space="preserve">
+    <value>items</value>
+  </data>
+  <data name="MenuAdmin_SaveConfig" xml:space="preserve">
+    <value>Lưu cấu hình</value>
+  </data>
+  <data name="MenuAdmin_ResetConfig" xml:space="preserve">
+    <value>Reset về mặc định</value>
+  </data>
+  <data name="MenuAdmin_ColDragHandle" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="MenuAdmin_ConfirmResetTitle" xml:space="preserve">
+    <value>Reset về mặc định?</value>
+  </data>
+  <data name="MenuAdmin_ConfirmResetBody" xml:space="preserve">
+    <value>Toàn bộ cấu hình menu sẽ bị xóa. Sidebar sẽ hiển thị theo thứ tự mặc định. Hành động này không thể hoàn tác.</value>
+  </data>
+  <data name="MenuAdmin_ConfirmResetBtn" xml:space="preserve">
+    <value>Đặt lại mặc định</value>
+  </data>
+  <data name="MenuAdmin_CancelBtn" xml:space="preserve">
+    <value>Giữ nguyên</value>
+  </data>
+  <data name="MenuAdmin_SaveSuccess" xml:space="preserve">
+    <value>Đã lưu cấu hình menu.</value>
+  </data>
+  <data name="MenuAdmin_SaveError" xml:space="preserve">
+    <value>Lưu cấu hình thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="MenuAdmin_ResetSuccess" xml:space="preserve">
+    <value>Đã reset về cấu hình mặc định.</value>
+  </data>
+  <data name="MenuAdmin_ResetError" xml:space="preserve">
+    <value>Reset thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="MenuAdmin_Saving" xml:space="preserve">
+    <value>Đang lưu...</value>
+  </data>
+  <data name="MenuAdmin_Processing" xml:space="preserve">
+    <value>Đang xử lý...</value>
+  </data>
+  <data name="MenuAdmin_ConnError" xml:space="preserve">
+    <value>Lỗi kết nối. Vui lòng thử lại.</value>
+  </data>
+  <data name="MenuAdmin_DeleteItem" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="MenuAdmin_ConfirmDeleteBtn" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="MenuAdmin_AddGroup" xml:space="preserve">
+    <value>Thêm nhóm</value>
+  </data>
+  <data name="MenuAdmin_AddGroupTitle" xml:space="preserve">
+    <value>Tạo nhóm menu mới</value>
+  </data>
+  <data name="MenuAdmin_DisplayNameLabel" xml:space="preserve">
+    <value>Tên hiển thị</value>
+  </data>
+  <data name="MenuAdmin_IconLabel" xml:space="preserve">
+    <value>Icon (ví dụ: ti-folder)</value>
+  </data>
+  <data name="MenuAdmin_CreateBtn" xml:space="preserve">
+    <value>Tạo nhóm</value>
+  </data>
+  <data name="MenuAdmin_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Xác nhận xóa</value>
+  </data>
+  <data name="MenuAdmin_ConfirmDeleteBody" xml:space="preserve">
+    <value>Bạn có chắc muốn xóa mục này? Các mục con sẽ được chuyển về cấp gốc.</value>
+  </data>
+  <data name="MenuAdmin_DeleteSuccess" xml:space="preserve">
+    <value>Đã xóa mục menu.</value>
+  </data>
+  <data name="MenuAdmin_DeleteError" xml:space="preserve">
+    <value>Không thể xóa mục menu. Vui lòng thử lại.</value>
+  </data>
+  <data name="MenuAdmin_CreateSuccess" xml:space="preserve">
+    <value>Đã tạo nhóm menu mới.</value>
+  </data>
+  <data name="MenuAdmin_CreateError" xml:space="preserve">
+    <value>Không thể tạo nhóm menu. Vui lòng thử lại.</value>
+  </data>
+
+</root>

@@ -1,0 +1,75 @@
+@model GroupViewModel
+@{
+    ViewData["Title"] = Model.Id == Guid.Empty ? L["Groups_CreateTitle"].Value : L["Groups_EditTitle"].Value;
+    var isEdit = Model.Id != Guid.Empty;
+    var hasTenants = Model.AvailableTenants.Any();
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Groups_Pretitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="@(hasTenants ? "col-md-4" : "col-md-6")">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["Groups_TenNhom"]</label>
+                        <input asp-for="Name" class="form-control">
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+                @if (hasTenants)
+                {
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label">@L["Groups_TenantLabel"]</label>
+                            <select asp-for="TenantId" class="form-select">
+                                <option value="">@L["Groups_CieSystemOption"]</option>
+                                @foreach (var t in Model.AvailableTenants)
+                                {
+                                    if (t.Selected) { <option value="@t.Id" selected>@t.Name</option> }
+                                    else { <option value="@t.Id">@t.Name</option> }
+                                }
+                            </select>
+                            <small class="form-hint">@L["Groups_TenantHint"]</small>
+                        </div>
+                    </div>
+                }
+                <div class="@(hasTenants ? "col-md-4" : "col-md-6")">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Groups_MoTa"]</label>
+                        <input asp-for="Description" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="card-title mt-4 mb-3">
+                <i class="ti ti-shield me-2"></i> @L["Groups_AssignRoles"]
+            </h3>
+            @foreach (var role in Model.AvailableRoles)
+            {
+                <label class="form-check">
+                    <input type="checkbox" name="SelectedRoleIds" value="@role.Id"
+                           class="form-check-input" @(role.Selected ? "checked" : "")>
+                    <span class="form-check-label">@role.Name</span>
+                </label>
+            }
+            @if (!Model.AvailableRoles.Any()) { <p class="text-muted">@L["Groups_NoRoles"]</p> }
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"] : L["Groups_CreateTitle"])
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

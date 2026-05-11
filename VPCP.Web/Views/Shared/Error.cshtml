@@ -1,0 +1,151 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = Model?.Title ?? L["Error_DefaultTitle"].Value;
+    Layout = "_ErrorLayout";
+}
+
+<div class="container container-tight py-4">
+    <div class="card card-md">
+        <div class="card-body text-center py-4 p-sm-5">
+            @* ── Icon ── *@
+            <div class="mb-4">
+                <i class="ti @(Model?.Icon ?? "ti-alert-triangle")"
+                   style="font-size: 4.5rem; color: @(Model?.IconColor ?? "var(--tblr-warning)");">
+                </i>
+            </div>
+
+            @* ── Status code badge ── *@
+            @if (Model?.StatusCode > 0)
+            {
+                <div class="mb-2">
+                    @{
+                        var badgeColor = Model.Category switch
+                        {
+                            "database" => "bg-danger-lt",
+                            "network" => "bg-danger-lt",
+                            "auth" => "bg-yellow-lt",
+                            "notfound" => "bg-azure-lt",
+                            "server" => "bg-orange-lt",
+                            "cancelled" => "bg-secondary-lt",
+                            _ => "bg-secondary-lt"
+                        };
+                    }
+                    <span class="badge @badgeColor">
+                        @(Model.Category switch
+                        {
+                            "database" => L["Error_Cat_Database"].Value,
+                            "network" => L["Error_Cat_Network"].Value,
+                            "auth" => L["Error_Cat_Auth"].Value,
+                            "notfound" => L["Error_Cat_NotFound"].Value,
+                            "server" => L["Error_Cat_Server"].Value,
+                            "cancelled" => L["Error_Cat_Cancelled"].Value,
+                            _ => L["Error_Cat_System"].Value
+                        })
+                    </span>
+                    <span class="badge bg-secondary-lt ms-1">HTTP @Model.StatusCode</span>
+                </div>
+            }
+
+            @* ── Title ── *@
+            <h2 class="mb-3">@(Model?.Title ?? L["Error_DefaultTitle"].Value)</h2>
+
+            @* ── Description ── *@
+            <p class="text-muted mb-4" style="max-width: 500px; margin: 0 auto;">
+                @(Model?.Description ?? L["Error_DefaultDescription"].Value)
+            </p>
+
+            @* ── Suggestions ── *@
+            @if (Model?.Suggestions?.Any() == true)
+            {
+                <div class="text-start mx-auto mb-4" style="max-width: 420px;">
+                    <div class="card bg-transparent border">
+                        <div class="card-header py-2">
+                            <h4 class="card-title mb-0">
+                                <i class="ti ti-bulb me-1 text-yellow"></i> @L["Error_TrySuggestions"]
+                            </h4>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            @foreach (var suggestion in Model.Suggestions)
+                            {
+                                <div class="list-group-item py-2">
+                                    <i class="ti ti-chevron-right me-1 text-muted"></i> @suggestion
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @* ── Action buttons ── *@
+            <div class="btn-list justify-content-center">
+                <a href="javascript:history.back()" class="btn btn-outline-secondary">
+                    <i class="ti ti-arrow-left me-1"></i> @L["Error_GoBack"]
+                </a>
+                <a href="/" class="btn btn-primary">
+                    <i class="ti ti-home me-1"></i> @L["Error_BackToHome"]
+                </a>
+                @if (Model?.Category == "database" || Model?.Category == "network")
+                {
+                    <a href="javascript:location.reload()" class="btn btn-outline-primary">
+                        <i class="ti ti-refresh me-1"></i> @L["Error_TryAgain"]
+                    </a>
+                }
+                @if (Model?.Category == "auth")
+                {
+                    <a href="/Account/Login" class="btn btn-primary">
+                        <i class="ti ti-login me-1"></i> @L["Error_Login"]
+                    </a>
+                }
+            </div>
+        </div>
+
+        @* ── Technical details (Dev / SuperAdmin only) ── *@
+        @if (Model?.ShowTechnicalDetails == true && (!string.IsNullOrEmpty(Model.ExceptionType) || !string.IsNullOrEmpty(Model.TechnicalDetail)))
+        {
+            <div class="card-footer">
+                <details class="text-start">
+                    <summary class="text-muted cursor-pointer small">
+                        <i class="ti ti-code me-1"></i> @L["Error_TechDetails"]
+                    </summary>
+                    <div class="mt-2">
+                        @if (!string.IsNullOrEmpty(Model.ExceptionType))
+                        {
+                            <div class="mb-1">
+                                <strong class="small">Exception:</strong>
+                                <code class="small">@Model.ExceptionType</code>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.TechnicalDetail))
+                        {
+                            <div class="mb-1">
+                                <strong class="small">Message:</strong>
+                                <pre class="small text-wrap bg-dark text-light p-2 rounded mt-1 mb-0"
+                                     style="max-height: 200px; overflow-y: auto; font-size: 0.75rem;">@Model.TechnicalDetail</pre>
+                            </div>
+                        }
+                        @if (Model.ShowRequestId)
+                        {
+                            <div class="mb-1">
+                                <strong class="small">Request ID:</strong>
+                                <code class="small">@Model.RequestId</code>
+                            </div>
+                        }
+                        <div>
+                            <strong class="small">@L["Error_Timestamp"]:</strong>
+                            <span class="small text-muted">@Model.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</span>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        }
+        else if (Model?.ShowRequestId == true)
+        {
+            <div class="card-footer text-center">
+                <span class="text-muted small">
+                    @L["Error_RequestCode"]: <code>@Model.RequestId</code>
+                    — @(Model?.Timestamp.ToString("dd/MM/yyyy HH:mm") ?? "")
+                </span>
+            </div>
+        }
+    </div>
+</div>

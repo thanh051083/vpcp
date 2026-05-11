@@ -1,0 +1,214 @@
+@model List<DatHangViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["DatHang_PageTitle"].Value;
+    var canEdit = (bool)(ViewBag.CanEdit ?? true);
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_QuanLy"]</div>
+                <h2 class="page-title">@L["DatHang_PageTitle"]</h2>
+            </div>
+            @if (canEdit)
+            {
+            <div class="col-auto ms-auto">
+                <a href="@Url.Action("Create")" class="btn btn-primary">
+                    <i class="ti ti-plus me-2"></i> @L["DatHang_AddNew"]
+                </a>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning alert-dismissible mt-3" role="alert">
+        <i class="ti ti-alert-triangle me-2"></i>@TempData["Warning"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card mt-3">
+    <div class="card-body py-2">
+        @{
+            var tfDH = (string?)ViewBag.TimeFilter ?? "this_month";
+            var fromDH = (DateTime?)ViewBag.FilterFrom ?? DateTime.Today;
+            var toDH = (DateTime?)ViewBag.FilterTo ?? DateTime.Today;
+        }
+        <form method="get" class="row align-items-end g-2">
+            <div class="col-auto">
+                <label class="form-label mb-1">@L["Shared_ThoiGian"]</label>
+                <select name="timeFilter" class="form-select form-select-sm" onchange="handleTimeFilter(this.value)">
+                    <option value="today" selected="@(tfDH == "today" ? "selected" : null)">@L["Dashboard_Today"]</option>
+                    <option value="yesterday" selected="@(tfDH == "yesterday" ? "selected" : null)">@L["Dashboard_Yesterday"]</option>
+                    <option value="this_week" selected="@(tfDH == "this_week" ? "selected" : null)">@L["Dashboard_ThisWeek"]</option>
+                    <option value="last_week" selected="@(tfDH == "last_week" ? "selected" : null)">@L["Dashboard_LastWeek"]</option>
+                    <option value="this_month" selected="@(tfDH == "this_month" ? "selected" : null)">@L["Dashboard_ThisMonth"]</option>
+                    <option value="last_month" selected="@(tfDH == "last_month" ? "selected" : null)">@L["Dashboard_LastMonth"]</option>
+                    <option value="custom" selected="@(tfDH == "custom" ? "selected" : null)">@L["Dashboard_Custom"]</option>
+                </select>
+            </div>
+            <div id="dateRangeFields" class="col-auto" style="display:@(tfDH == "custom" ? "" : "none")">
+                <div class="d-flex gap-1 align-items-end">
+                    <div>
+                        <label class="form-label mb-1">@L["Shared_FromDate"]</label>
+                        <input type="date" name="fromDate" class="form-control form-control-sm"
+                               value="@fromDH.ToString("yyyy-MM-dd")" style="width:140px" />
+                    </div>
+                    <span class="text-muted mb-2">—</span>
+                    <div>
+                        <label class="form-label mb-1">@L["Shared_ToDate"]</label>
+                        <input type="date" name="toDate" class="form-control form-control-sm"
+                               value="@toDH.ToString("yyyy-MM-dd")" style="width:140px" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-auto" style="min-width: 200px;">
+                <label class="form-label mb-1">@L["Shared_KhachHang"]</label>
+                <input type="text" name="searchKH" class="form-control form-control-sm"
+                       value="@Context.Request.Query["searchKH"]" placeholder="@L["KhachHang_TenKhachHang"].Value..." />
+            </div>
+            <div class="col-auto" style="min-width: 200px;">
+                <label class="form-label mb-1">@L["Shared_DuAn"]</label>
+                <input type="text" name="searchDA" class="form-control form-control-sm"
+                       value="@Context.Request.Query["searchDA"]" placeholder="@L["DuAn_TenDuAn"].Value..." />
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-sm btn-primary">
+                    <i class="ti ti-search me-1"></i>@L["Shared_Search"]
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary ms-1">@L["Shared_ClearFilter"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["DatHang_MaDH"]</th>
+                    <th>@L["Shared_KhachHang"]</th>
+                    <th>@L["Shared_DuAn"]</th>
+                    <th>@L["DatHang_CapPhoi"]</th>
+                    <th>@L["DatHang_M3DatHang"]</th>
+                    <th>@L["DatHang_NgayDat"]</th>
+                    <th>@L["DatHang_SoPhieu"]</th>
+                    <th>@L["DatHang_TichLuy"]</th>
+                    <th>@L["DatHang_TienDo"]</th>
+                    <th>@L["Shared_TramTron"]</th>
+                    <th>@L["Shared_Active"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="12" class="text-center text-muted py-4">@L["DatHang_NoData"]</td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.MADH?.ToString() ?? "—")</td>
+                        <td><strong>@(item.TenKhachHang ?? "—")</strong></td>
+                        <td>@(item.TenDuAn ?? "—")</td>
+                        <td>@(item.TenMacBeTong ?? "—")</td>
+                        <td>@(item.METKHOIDATHANG?.ToString("N1") ?? "—")</td>
+                        <td>@(item.NGAYDATHANG?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>@(item.TONGSOPHIEU?.ToString() ?? "—")</td>
+                        <td>@(item.METKHOITICHLUY?.ToString("N1") ?? "—")</td>
+                        <td>
+                            @{
+                                var percent = item.TienDoPercent;
+                                string barClass = percent == null || percent <= 0m
+                                    ? "bg-secondary"
+                                    : percent >= 100m ? "bg-success" : "bg-warning";
+                                double barWidth = percent == null ? 0.0 : Math.Min((double)percent.Value, 100.0);
+                                string displayText = percent == null
+                                    ? "—"
+                                    : string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.#}%", percent.Value);
+                                string textClass = percent == null ? "text-muted" : "";
+                                int ariaValueNow = percent == null ? 0 : (int)Math.Min((double)percent.Value, 100.0);
+                                string ariaLabel = percent == null ? L["DatHang_TienDoNoData"].Value : $"{L["DatHang_TienDo"].Value}: {displayText}";
+                                var widthCss = barWidth.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+                            }
+                            <div class="d-flex align-items-center gap-1">
+                                <div class="progress flex-grow-1" style="height:6px"
+                                     role="progressbar"
+                                     aria-valuemin="0" aria-valuemax="100"
+                                     aria-valuenow="@ariaValueNow"
+                                     aria-label="@ariaLabel">
+                                    <div class="progress-bar @barClass" style="width:@widthCss%"></div>
+                                </div>
+                                <span class="text-nowrap small @textClass">@displayText</span>
+                            </div>
+                            @{
+                                string completionBadgeClass;
+                                string completionLabel;
+                                if (percent == null || percent <= 0m)
+                                {
+                                    completionBadgeClass = "bg-secondary-lt"; completionLabel = "Chưa bắt đầu";
+                                }
+                                else if (percent >= 100m)
+                                {
+                                    completionBadgeClass = "bg-success-lt"; completionLabel = "Hoàn thành";
+                                }
+                                else
+                                {
+                                    completionBadgeClass = "bg-warning-lt"; completionLabel = "Đang thực hiện";
+                                }
+                            }
+                            <span class="badge @completionBadgeClass d-block mt-1">@completionLabel</span>
+                        </td>
+                        <td>@(item.TenTram ?? "—")</td>
+                        <td>
+                            @if (item.HOATDONG == true)
+                            {
+                                <span class="badge bg-success-lt">@L["Shared_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-lt">@L["Shared_Inactive"]</span>
+                            }
+                        </td>
+                        <td>
+                            @if (canEdit)
+                            {
+                            <div class="btn-list flex-nowrap">
+                                <a href="@Url.Action("Edit", new { id = item.MADATHANG })" class="btn btn-sm btn-outline-primary">
+                                    <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                </a>
+                                <form method="post" asp-action="Delete" asp-route-id="@item.MADATHANG" class="d-inline"
+                                      onsubmit="return confirm('@L["DatHang_DeleteConfirm"].Value')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="ti ti-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function handleTimeFilter(val) {
+            var d = document.getElementById('dateRangeFields');
+            if (d) d.style.display = val === 'custom' ? '' : 'none';
+        }
+    </script>
+}

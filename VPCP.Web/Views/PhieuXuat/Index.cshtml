@@ -1,0 +1,241 @@
+@using VPCP.Core.Interfaces
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@model VPCP.Web.Models.PhieuXuatIndexViewModel
+@inject ITenantContext TenantContext
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["PhieuXuat_PageTitle"].Value;
+    var stationLabel = Model.HasStation ? Model.StationName : L["Station_AllStations"].Value;
+    var isSameDay = Model.FromDate.Date == Model.ToDate.Date;
+    var dateLabel = isSameDay
+        ? Model.FromDate.ToString("dd/MM/yyyy")
+        : $"{Model.FromDate:dd/MM/yyyy} → {Model.ToDate:dd/MM/yyyy}";
+    var hasFilter = !string.IsNullOrEmpty(Model.FilterBienSo)
+        || !string.IsNullOrEmpty(Model.FilterLaiXe)
+        || !string.IsNullOrEmpty(Model.FilterKhachHang);
+    var totalM3 = Model.Items.Sum(i => i.TotalM3);
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@dateLabel</div>
+                <h2 class="page-title">
+                    @L["PhieuXuat_PageTitle"]
+                    <small class="text-muted ms-2">— @stationLabel</small>
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!Model.HasStation && !TenantContext.IsSuperAdmin && !TenantContext.IsTenantAdmin)
+{
+    <div class="container-xl mt-3">
+        <div class="alert alert-warning" role="alert">
+            <div class="d-flex">
+                <div><i class="ti ti-alert-triangle icon alert-icon"></i></div>
+                <div>@L["PhieuXuat_SelectStationPrompt"]</div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    @* ── Filter panel ── *@
+    <div class="container-xl mt-3">
+        <div class="card">
+            <div class="card-body py-3">
+                <form method="get" id="filterForm">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-auto">
+                            <label class="form-label small mb-1">@L["Shared_ThoiGian"]</label>
+                            <select name="timeFilter" class="form-select form-select-sm" onchange="handleTimeFilter(this.value)">
+                                <option value="today" selected="@(Model.TimeFilter == "today" ? "selected" : null)">@L["Dashboard_Today"]</option>
+                                <option value="yesterday" selected="@(Model.TimeFilter == "yesterday" ? "selected" : null)">@L["Dashboard_Yesterday"]</option>
+                                <option value="this_week" selected="@(Model.TimeFilter == "this_week" ? "selected" : null)">@L["Dashboard_ThisWeek"]</option>
+                                <option value="last_week" selected="@(Model.TimeFilter == "last_week" ? "selected" : null)">@L["Dashboard_LastWeek"]</option>
+                                <option value="this_month" selected="@(Model.TimeFilter == "this_month" ? "selected" : null)">@L["Dashboard_ThisMonth"]</option>
+                                <option value="last_month" selected="@(Model.TimeFilter == "last_month" ? "selected" : null)">@L["Dashboard_LastMonth"]</option>
+                                <option value="custom" selected="@(Model.TimeFilter == "custom" ? "selected" : null)">@L["Dashboard_Custom"]</option>
+                            </select>
+                        </div>
+                        <div id="dateRangeFields" class="col-auto" style="display:@(Model.TimeFilter == "custom" ? "" : "none")">
+                            <div class="d-flex gap-1 align-items-end">
+                                <div>
+                                    <label class="form-label small mb-1">@L["Shared_FromDate"]</label>
+                                    <input type="date" name="fromDate" class="form-control form-control-sm"
+                                           value="@Model.FromDate.ToString("yyyy-MM-dd")" style="width:140px" />
+                                </div>
+                                <span class="text-muted mb-2">—</span>
+                                <div>
+                                    <label class="form-label small mb-1">@L["Shared_ToDate"]</label>
+                                    <input type="date" name="toDate" class="form-control form-control-sm"
+                                           value="@Model.ToDate.ToString("yyyy-MM-dd")" style="width:140px" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-2">
+                            <label class="form-label small mb-1">@L["PhieuXuat_PlateNumber"]</label>
+                            <input type="text" name="bienSo" class="form-control form-control-sm"
+                                   value="@Model.FilterBienSo" placeholder="VD: 43C-123..." />
+                        </div>
+                        <div class="col-sm-6 col-lg-2">
+                            <label class="form-label small mb-1">@L["PhieuXuat_Driver"]</label>
+                            <input type="text" name="laiXe" class="form-control form-control-sm"
+                                   value="@Model.FilterLaiXe" placeholder="@L["PhieuXuat_DriverPlaceholder"]" />
+                        </div>
+                        <div class="col-sm-6 col-lg-2">
+                            <label class="form-label small mb-1">@L["PhieuXuat_Customer"]</label>
+                            <input type="text" name="khachHang" class="form-control form-control-sm"
+                                   value="@Model.FilterKhachHang" placeholder="@L["PhieuXuat_CustomerPlaceholder"]" />
+                        </div>
+                        <div class="col-sm-6 col-lg-2">
+                            <div class="btn-list">
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    <i class="ti ti-search me-1"></i> @L["Shared_Search"]
+                                </button>
+                                @if (hasFilter || !isSameDay)
+                                {
+                                    <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary" title="Xóa bộ lọc">
+                                        <i class="ti ti-x"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @* ── Results table ── *@
+    <div class="container-xl mt-3">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-file-text me-2"></i>
+                    @L["PhieuXuat_TicketList"]
+                    <span class="badge bg-blue-lt ms-2">@Model.Items.Count @L["Shared_Phieu"]</span>
+                    @if (totalM3 > 0)
+                    {
+                        <span class="badge bg-green-lt ms-1">@totalM3.ToString("N1") m³</span>
+                    }
+                </h3>
+                @if (hasFilter)
+                {
+                    <div class="card-actions">
+                        <span class="text-muted small">
+                            <i class="ti ti-filter me-1"></i>@L["Shared_Filtering"]:
+                            @if (!string.IsNullOrEmpty(Model.FilterBienSo)) { <span class="badge bg-secondary-lt me-1">BS: @Model.FilterBienSo</span> }
+                            @if (!string.IsNullOrEmpty(Model.FilterLaiXe)) { <span class="badge bg-secondary-lt me-1">LX: @Model.FilterLaiXe</span> }
+                            @if (!string.IsNullOrEmpty(Model.FilterKhachHang)) { <span class="badge bg-secondary-lt me-1">KH: @Model.FilterKhachHang</span> }
+                        </span>
+                    </div>
+                }
+            </div>
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table table-striped">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>@L["PhieuXuat_TicketNo"]</th>
+                            @if (!isSameDay) { <th>@L["Shared_Date"]</th> }
+                            <th>@L["PhieuXuat_PlateNumber"]</th>
+                            <th>@L["PhieuXuat_Driver"]</th>
+                            <th>@L["PhieuXuat_Customer"]</th>
+                            <th>@L["PhieuXuat_ConcreteGrade"]</th>
+                            <th class="text-end">@L["PhieuXuat_TotalM3"]</th>
+                            <th>@L["PhieuXuat_StartTime"]</th>
+                            <th>@L["PhieuXuat_EndTime"]</th>
+                            <th class="w-1"></th>
+                            <th>@L["Shared_TramTron"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Items.Any())
+                        {
+                            var rowNum = 0;
+                            @foreach (var item in Model.Items)
+                            {
+                                rowNum++;
+                                <tr>
+                                    <td class="text-muted">@rowNum</td>
+                                    <td>@(item.SOPHIEU?.ToString() ?? "—")</td>
+                                    @if (!isSameDay)
+                                    {
+                                        <td class="text-muted">@(item.NGAYTRON?.ToString("dd/MM") ?? "—")</td>
+                                    }
+                                    <td>@(item.BIENSO ?? "—")</td>
+                                    <td>@(item.TENLAIXE ?? "—")</td>
+                                    <td>@(item.TENKHACHHANG ?? "—")</td>
+                                    <td>@(item.TENMACBETONG ?? "—")</td>
+                                    <td class="text-end">@item.TotalM3.ToString("N1")</td>
+                                    <td>@(item.GIOBATDAU.HasValue ? item.GIOBATDAU.Value.ToString("HH:mm") : "—")</td>
+                                    <td>@(item.GIOXONG.HasValue ? item.GIOXONG.Value.ToString("HH:mm") : "—")</td>
+                                    <td>
+                                        <a href="@Url.Action("Details", "PhieuXuat", new { id = item.STTLSTRON })" class="btn btn-sm btn-outline-primary">
+                                            <i class="ti ti-eye"></i>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.TenTram))
+                                        {
+                                            <span class="badge @(item.IsStationOnline ? "bg-success-lt" : "bg-danger-lt")">
+                                                <span class="status-dot @(item.IsStationOnline ? "status-dot-animated bg-success" : "bg-danger") me-1"></span>@item.TenTram
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            var colSpan = isSameDay ? 11 : 12;
+                            <tr>
+                                <td colspan="@colSpan" class="text-center text-muted py-4">
+                                    @if (hasFilter)
+                                    {
+                                        <i class="ti ti-search-off me-1"></i>
+                                        @L["PhieuXuat_NoResultsFilter"]
+                                        <a href="@Url.Action("Index", new { fromDate = Model.FromDate.ToString("yyyy-MM-dd"), toDate = Model.ToDate.ToString("yyyy-MM-dd") })">@L["Shared_ClearFilter"]</a>
+                                    }
+                                    else
+                                    {
+                                        @L["PhieuXuat_NoResultsPeriod"]
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    @if (Model.Items.Any())
+                    {
+                        <tfoot>
+                            <tr class="fw-bold">
+                                <td colspan="@(isSameDay ? 8 : 9)" class="text-end">@L["Shared_Total"]:</td>
+                                <td class="text-end">@totalM3.ToString("N1")</td>
+                                <td colspan="2"></td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function handleTimeFilter(val) {
+            var d = document.getElementById('dateRangeFields');
+            if (d) d.style.display = val === 'custom' ? '' : 'none';
+        }
+    </script>
+}

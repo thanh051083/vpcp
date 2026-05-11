@@ -1,0 +1,275 @@
+@using VPCP.Core.Interfaces
+@using VPCP.Core.Constants
+@using VPCP.Core.Entities.Legacy
+@using VPCP.Core.Models
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@using System.Globalization
+@inject ITenantContext TenantContext
+@inject IPermissionService PermissionService
+@inject ISystemSettingService SettingService
+@inject IMenuService MenuService
+@inject VPCP.Infrastructure.Data.AppDbContext DbContext
+@inject IStringLocalizer<SharedResources> L
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@{
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var userPerms = userId != null ? await PermissionService.GetUserPermissionsAsync(int.Parse(userId)) : (IList<string>)Array.Empty<string>();
+    var menuItems = await MenuService.GetOrderedItemsAsync();
+    var rootItems = menuItems.Where(m => m.ParentMenuKey == null).ToList();
+    var settings = await SettingService.GetAllAsync();
+    var logoUrlRaw = settings.GetValueOrDefault(SettingKeys.LogoUrl);
+    var logoUrl = !string.IsNullOrEmpty(logoUrlRaw) && System.IO.File.Exists(System.IO.Path.Combine(Env.WebRootPath, logoUrlRaw.TrimStart('/')))
+        ? logoUrlRaw : null;
+    var faviconUrl = settings.GetValueOrDefault(SettingKeys.FaviconUrl);
+    var siteName = settings.GetValueOrDefault(SettingKeys.SiteName) ?? "VPCP Portal";
+
+    // Load stations for sidebar selector
+    var stationList = new List<McTramtron>();
+    if (User.Identity?.IsAuthenticated == true && (TenantContext.TenantId.HasValue || TenantContext.IsSuperAdmin))
+    {
+        var stationQuery = DbContext.McTramtrons.AsNoTracking();
+        if (!TenantContext.IsSuperAdmin)
+            stationQuery = stationQuery.Where(s => s.MACHUTRAM == TenantContext.TenantId);
+        stationList = await stationQuery.OrderBy(s => s.TENTRAM).ToListAsync();
+    }
+}
+<!doctype html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>@ViewData["Title"] - @siteName</title>
+    @if (!string.IsNullOrEmpty(faviconUrl))
+    {
+        <link rel="icon" href="@faviconUrl" type="image/x-icon">
+    }
+    <!-- Tabler CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/core@latest/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <style>
+        .form-label.required::after { content: " *"; color: red; }
+        .field-validation-error { color: var(--tblr-danger); font-size: 0.85rem; }
+        .input-group-password .btn-toggle-password { cursor: pointer; }
+    </style>
+    <style>
+        .navbar-brand-image { height: 2rem; }
+        .sidebar-logo { max-height: 36px; max-width: 140px; }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body class="layout-fluid">
+    <div class="page">
+        <!-- Sidebar -->
+        <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <h1 class="navbar-brand navbar-brand-autodark">
+                    <a href="/">
+                        @if (!string.IsNullOrEmpty(logoUrl))
+                        {
+                            <img src="@logoUrl" alt="@siteName" class="sidebar-logo">
+                        }
+                        else
+                        {
+                            <span class="text-white fs-3 fw-bold">VPCP</span>
+                            <span class="text-muted ms-1">Portal</span>
+                        }
+                    </a>
+                </h1>
+                @if (TenantContext.TenantName != null)
+                {
+                    <div class="text-muted small px-3 mb-2">
+                        <i class="ti ti-building"></i> @TenantContext.TenantName
+                    </div>
+                }
+                @if (stationList.Any())
+                {
+                    <div class="px-3 mb-2">
+                        <form method="post" action="/Station/Select" class="d-flex align-items-center gap-1">
+                            @Html.AntiForgeryToken()
+                            <select name="stationId" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="">@L["Station_AllStations"]</option>
+                                @foreach (var s in stationList)
+                                {
+                                    if (TenantContext.StationId == s.MATRAM)
+                                    {
+                                        <option value="@s.MATRAM" selected>@s.TENTRAM</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@s.MATRAM">@s.TENTRAM</option>
+                                    }
+                                }
+                            </select>
+                            @if (TenantContext.StationId.HasValue)
+                            {
+                                <button type="submit" formaction="/Station/Clear" class="btn btn-sm btn-ghost-secondary" title="@L["Station_ClearSelection"]">
+                                    <i class="ti ti-x"></i>
+                                </button>
+                            }
+                        </form>
+                    </div>
+                }
+                <div class="collapse navbar-collapse" id="sidebar-menu">
+                    <ul class="navbar-nav pt-lg-3">
+
+                        @foreach (var item in rootItems)
+                        {
+                            // Determine visibility: multi-perm group uses RequiredPermissions.Any(), leaf/single-perm uses MenuKey directly
+                            var itemVisible = item.RequiredPermissions.Length > 0
+                                ? item.RequiredPermissions.Any(p => userPerms.Contains(p))
+                                : userPerms.Contains(item.MenuKey) || (item.ShowForSuperAdmin && TenantContext.IsSuperAdmin);
+
+                            if (itemVisible)
+                            {
+                                var children = menuItems
+                                    .Where(m => m.ParentMenuKey == item.MenuKey)
+                                    .OrderBy(m => m.Order)
+                                    .ToList();
+
+                                if (item.IsGroup && children.Any())
+                                {
+                                    // Group dropdown (e.g. Danh mục, Cài đặt, Hệ thống)
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#navbar-@item.MenuKey.ToLowerInvariant().Replace(".", "-")" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+                                            <span class="nav-link-icon"><i class="ti @item.Icon"></i></span>
+                                            <span class="nav-link-title">@(string.IsNullOrEmpty(item.DisplayName) ? L[item.LocalizedNameKey].Value : item.DisplayName)</span>
+                                        </a>
+                                        <div class="dropdown-menu">
+                                            @foreach (var child in children)
+                                            {
+                                                // Show child if it has its own permission OR parent group permission covers it
+                                                if (userPerms.Contains(child.MenuKey) || userPerms.Contains(item.MenuKey))
+                                                {
+                                                    <a class="dropdown-item" href="@child.Route">@(string.IsNullOrEmpty(child.DisplayName) ? L[child.LocalizedNameKey].Value : child.DisplayName)</a>
+                                                }
+                                            }
+                                        </div>
+                                    </li>
+                                }
+                                else
+                                {
+                                    // Leaf nav-item
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="@item.Route">
+                                            <span class="nav-link-icon"><i class="ti @item.Icon"></i></span>
+                                            <span class="nav-link-title">@(string.IsNullOrEmpty(item.DisplayName) ? L[item.LocalizedNameKey].Value : item.DisplayName)</span>
+                                        </a>
+                                    </li>
+                                }
+                            }
+                        }
+                    </ul>
+
+                    <!-- User info at bottom of sidebar -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="mt-auto pt-3 border-top border-secondary">
+                            <div class="nav-item dropdown">
+                                <a href="#" class="nav-link d-flex align-items-center text-reset p-2" data-bs-toggle="dropdown">
+                                    <span class="avatar avatar-sm bg-primary-lt">
+                                        <i class="ti ti-user"></i>
+                                    </span>
+                                    <div class="ps-2 overflow-hidden">
+                                        <div class="text-truncate fw-medium">@User.Identity.Name</div>
+                                        <div class="small text-muted text-truncate">
+                                            @(TenantContext.IsSuperAdmin ? L["User_SuperAdminLabel"].Value : TenantContext.TenantName ?? "")
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-arrow">
+                                    <a href="/Profile" class="dropdown-item">
+                                        <i class="ti ti-user me-2"></i> @L["Nav_HoSo"]
+                                    </a>
+                                    <a href="/Profile/ChangePassword" class="dropdown-item">
+                                        <i class="ti ti-lock me-2"></i> @L["Nav_DoiMatKhau"]
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <form method="post" action="/Account/Logout">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="ti ti-logout me-2"></i> @L["Nav_DangXuat"]
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </aside>
+
+        <div class="page-wrapper">
+            <div class="page-body">
+                <div class="container-xl">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <div class="d-flex">
+                                <div><i class="ti ti-check me-2"></i></div>
+                                <div>@TempData["Success"]</div>
+                            </div>
+                            <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <div class="d-flex">
+                                <div><i class="ti ti-alert-circle me-2"></i></div>
+                                <div>@TempData["Error"]</div>
+                            </div>
+                            <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                        </div>
+                    }
+                    @if (TempData["LanguageChanged"] != null)
+                    {
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center">
+                                <div><i class="ti ti-alert-triangle me-2"></i></div>
+                                <div class="flex-fill">
+                                    @L["Profile_LanguageSavedBanner"]
+                                </div>
+                                <div class="ms-3">
+                                    <form method="post" action="/Account/Logout" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-warning">
+                                            <i class="ti ti-logout me-1"></i> @L["Profile_LogoutNow"]
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <a class="btn-close" data-bs-dismiss="alert" aria-label="close"></a>
+                        </div>
+                    }
+                    @RenderBody()
+                </div>
+            </div>
+
+            <footer class="footer footer-transparent d-print-none">
+                <div class="container-xl">
+                    <div class="row text-center align-items-center flex-row-reverse">
+                        <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                            <ul class="list-inline list-inline-dots mb-0">
+                                <li class="list-inline-item">
+                                    @L["Footer_Copyright"]
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@@tabler/core@latest/dist/js/tabler.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

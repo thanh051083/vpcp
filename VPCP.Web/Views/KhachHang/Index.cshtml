@@ -1,0 +1,96 @@
+@model List<KhachHangViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["KhachHang_PageTitle"].Value;
+    var canEdit = (bool)(ViewBag.CanEdit ?? true);
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_DanhMuc"]</div>
+                <h2 class="page-title">@L["KhachHang_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                @if (canEdit)
+                {
+                    <a href="@Url.Action("Create")" class="btn btn-primary">
+                        <i class="ti ti-plus me-2"></i> @L["KhachHang_AddNew"]
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning alert-dismissible mt-3" role="alert">
+        <i class="ti ti-alert-triangle me-2"></i>@TempData["Warning"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!canEdit)
+{
+    <div class="alert alert-info mt-3" role="alert">
+        <div class="d-flex">
+            <div><i class="ti ti-lock me-2"></i></div>
+            <div>@L["Shared_SyncModeRestriction"]</div>
+        </div>
+    </div>
+}
+
+<div class="card mt-3">
+    <partial name="_TableFilter" model='"tbl-khachhang"' />
+    <div class="table-responsive">
+        <table id="tbl-khachhang" class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["KhachHang_TenKhachHang"]</th>
+                    <th>@L["KhachHang_MaKH"]</th>
+                    <th>@L["Shared_DiaChi"]</th>
+                    <th>@L["Shared_TramTron"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">@L["KhachHang_NoData"]</td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.TENKHACHHANG</strong></td>
+                        <td>@(item.MAKHACHHANG?.ToString() ?? "—")</td>
+                        <td class="text-muted">@(item.DIACHI ?? "—")</td>
+                        <td>@(item.TenTram ?? "—")</td>
+                        <td>
+                            @if (canEdit)
+                            {
+                                <div class="btn-list flex-nowrap">
+                                    <a href="@Url.Action("Edit", new { id = item.MAKH })" class="btn btn-sm btn-outline-primary">
+                                        <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                    </a>
+                                    <form method="post" asp-action="Delete" asp-route-id="@item.MAKH" class="d-inline"
+                                          onsubmit="return confirm('@L["KhachHang_DeleteConfirm"].Value')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

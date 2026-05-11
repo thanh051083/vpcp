@@ -1,0 +1,133 @@
+@model List<GroupViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["Groups_PageTitle"];
+    var isSuperAdmin = (bool)(ViewBag.IsSuperAdmin ?? false);
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@L["Shared_QuanLy"]</div>
+                <h2 class="page-title">@L["Groups_PageTitle"]</h2>
+            </div>
+            <div class="col-auto ms-auto">
+                <a href="@Url.Action("Create")" class="btn btn-primary">
+                    <i class="ti ti-plus me-2"></i> @L["Groups_AddNew"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isSuperAdmin)
+{
+    <div class="card mt-3">
+        <div class="card-body py-2">
+            <form method="get" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label mb-1">@L["Shared_KhachHang"]</label>
+                    <select name="tenantId" class="form-select form-select-sm">
+                        <option value="">-- @L["Shared_TatCa"] --</option>
+                        @{
+                            var ftid = (int?)ViewBag.FilterTenantId;
+                        }
+                        @if (ftid == 0)
+                        {
+                            <option value="0" selected>VPCP (Hệ thống)</option>
+                        }
+                        else
+                        {
+                            <option value="0">VPCP (Hệ thống)</option>
+                        }
+                        @if (ViewBag.Tenants != null)
+                        {
+                            foreach (var t in (dynamic)ViewBag.Tenants)
+                            {
+                                var tid = (int)t.Id;
+                                if (ftid.HasValue && ftid.Value == tid)
+                                {
+                                    <option value="@tid" selected>@t.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@tid">@t.Name</option>
+                                }
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-sm btn-primary"><i class="ti ti-search me-1"></i> @L["Shared_Loc"]</button>
+                    <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary"><i class="ti ti-x"></i></a>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+<div class="card mt-3">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["Groups_TenNhom"]</th>
+                    @if (isSuperAdmin)
+                    {
+                        <th>@L["Shared_KhachHang"]</th>
+                    }
+                    <th>@L["Groups_MoTa"]</th>
+                    <th>@L["Groups_ThanhVien"]</th>
+                    <th class="w-1">@L["Shared_Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var group in Model)
+                {
+                    <tr>
+                        <td>
+                            <i class="ti ti-users-group me-2 text-primary"></i>
+                            <strong>@group.Name</strong>
+                        </td>
+                        @if (isSuperAdmin)
+                        {
+                            <td>
+                                @if (group.TenantName != null)
+                                {
+                                    <span class="badge bg-cyan-lt">@group.TenantName</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-purple-lt">VPCP</span>
+                                }
+                            </td>
+                        }
+                        <td class="text-muted">@(group.Description ?? "—")</td>
+                        <td><span class="badge bg-blue-lt">@group.MemberCount @L["Groups_ThanhVienUnit"]</span></td>
+                        <td>
+                            <div class="btn-list flex-nowrap">
+                                <a href="@Url.Action("Edit", new { id = group.Id })" class="btn btn-sm btn-outline-primary">
+                                    <i class="ti ti-edit"></i> @L["Shared_Edit"]
+                                </a>
+                                <form method="post" asp-action="Delete" asp-route-id="@group.Id" class="d-inline"
+                                      onsubmit="return confirm('@L["Groups_DeleteConfirm"]')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="@(isSuperAdmin ? 5 : 4)" class="text-center text-muted py-4">@L["Groups_NoData"]</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,149 @@
+@model UserViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? L["Users_CreateTitle"] : L["Users_EditTitle"];
+    var isEdit = Model.Id != 0;
+    var hasTenants = Model.AvailableTenants.Any();
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Users_PageTitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["Users_HoVaTen"]</label>
+                        <input asp-for="FullName" class="form-control" placeholder="@L["Users_FullNamePlaceholder"]">
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label required">Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="email@congty.com">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            @if (hasTenants)
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">@L["Users_KhachHangTenant"]</label>
+                            <select asp-for="TenantId" class="form-select">
+                                <option value="">@L["Groups_CieSystemOption"]</option>
+                                @foreach (var t in Model.AvailableTenants)
+                                {
+                                    if (t.Selected) { <option value="@t.Id" selected>@t.Name</option> }
+                                    else { <option value="@t.Id">@t.Name</option> }
+                                }
+                            </select>
+                            <small class="form-hint">@L["Users_TenantHint"]</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">@L["Users_SoDienThoai"]</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="+84...">
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">@L["Users_SoDienThoai"]</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="+84...">
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" type="checkbox">
+                    <span class="form-check-label">@L["Users_DangHoatDong"]</span>
+                </label>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label @(!isEdit ? "required" : "")">@L["Users_MatKhau"] @(isEdit ? L["Users_MatKhauHint"] : "")</label>
+                        <div class="input-group input-group-flat input-group-password">
+                            <input asp-for="Password" type="password" class="form-control"
+                                   placeholder="@(isEdit ? L["Users_MatKhauHint"] : L["Users_MatKhauMin"])">
+                            <span class="input-group-text">
+                                <a href="#" class="link-secondary btn-toggle-password"><i class="ti ti-eye"></i></a>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label @(!isEdit ? "required" : "")">@L["Users_XacNhanMatKhau"]</label>
+                        <div class="input-group input-group-flat input-group-password">
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="@L["Users_XacNhanMatKhauHint"]">
+                            <span class="input-group-text">
+                                <a href="#" class="link-secondary btn-toggle-password"><i class="ti ti-eye"></i></a>
+                            </span>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Users_VaiTro"]</label>
+                        @foreach (var role in Model.AvailableRoles)
+                        {
+                            <label class="form-check">
+                                <input type="checkbox" name="SelectedRoleIds" value="@role.Id"
+                                       class="form-check-input" @(role.Selected ? "checked" : "")>
+                                <span class="form-check-label">@role.Name</span>
+                            </label>
+                        }
+                        @if (!Model.AvailableRoles.Any()) { <p class="text-muted">@L["Users_NoRoles"]</p> }
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Users_Nhom"]</label>
+                        @foreach (var group in Model.AvailableGroups)
+                        {
+                            <label class="form-check">
+                                <input type="checkbox" name="SelectedGroupIds" value="@group.Id"
+                                       class="form-check-input" @(group.Selected ? "checked" : "")>
+                                <span class="form-check-label">@group.Name</span>
+                            </label>
+                        }
+                        @if (!Model.AvailableGroups.Any()) { <p class="text-muted">@L["Users_NoGroups"]</p> }
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"] : L["Users_CreateTitle"])
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

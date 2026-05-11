@@ -1,0 +1,108 @@
+@model RoleViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? L["Roles_CreateTitle"].Value : L["Roles_EditTitle"].Value;
+    var isEdit = Model.Id != 0;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Roles_Pretitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["Roles_TenVaiTro"]</label>
+                        @if (Model.IsSystemRole)
+                        {
+                            <input asp-for="Name" class="form-control" readonly>
+                        }
+                        else
+                        {
+                            <input asp-for="Name" class="form-control">
+                        }
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Roles_MoTa"]</label>
+                        <input asp-for="Description" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="card-title mt-4 mb-3">
+                <i class="ti ti-key me-2"></i> @L["Roles_Permissions"]
+            </h3>
+            <div class="row">
+                @{
+                    var modules = Model.AvailablePermissions.GroupBy(p => p.Module);
+                    var moduleIndex = 0;
+                }
+                @foreach (var module in modules)
+                {
+                    var mid = $"module_{moduleIndex}";
+                    var allSelected = module.All(p => p.Selected);
+                    <div class="col-md-4 col-lg-3 mb-3">
+                        <div class="card">
+                            <div class="card-header py-2">
+                                <label class="form-check m-0">
+                                    <input type="checkbox" class="form-check-input module-toggle"
+                                           data-module="@mid" @(allSelected ? "checked" : "")>
+                                    <span class="form-check-label fw-bold">@module.Key</span>
+                                </label>
+                            </div>
+                            <div class="card-body py-2">
+                                @foreach (var perm in module)
+                                {
+                                    <label class="form-check">
+                                        <input type="checkbox" name="SelectedPermissionIds" value="@perm.Id"
+                                               class="form-check-input perm-check @mid" @(perm.Selected ? "checked" : "")>
+                                        <span class="form-check-label">@perm.Name</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    moduleIndex++;
+                }
+            </div>
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"] : L["Roles_CreateTitle"])
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.querySelectorAll('.module-toggle').forEach(function(toggle) {
+    toggle.addEventListener('change', function() {
+        var checks = document.querySelectorAll('.' + this.dataset.module);
+        checks.forEach(function(cb) { cb.checked = toggle.checked; });
+    });
+});
+document.querySelectorAll('.perm-check').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+        var cls = Array.from(this.classList).find(function(c) { return c.startsWith('module_'); });
+        if (!cls) return;
+        var all = document.querySelectorAll('.' + cls);
+        var toggle = document.querySelector('[data-module="' + cls + '"]');
+        if (toggle) toggle.checked = Array.from(all).every(function(c) { return c.checked; });
+    });
+});
+</script>
+}

@@ -1,0 +1,103 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = L["Home_PageTitle"];
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Home_AdminPretitle"]</div>
+        <h2 class="page-title">@L["Home_PageTitle"]</h2>
+    </div>
+</div>
+
+<div class="row row-deck row-cards mt-3">
+    @if (ViewBag.IsSuperAdmin == true)
+    {
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="nav-link-icon me-2 text-blue"><i class="ti ti-building"></i></span>
+                        <div class="subheader">@L["Home_Customers"]</div>
+                    </div>
+                    <div class="h1 mb-0 mt-2">@Model.TotalTenants</div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <span class="nav-link-icon me-2 text-green"><i class="ti ti-users"></i></span>
+                    <div class="subheader">@L["Home_Users"]</div>
+                    <span class="ms-auto badge bg-green">@Model.ActiveUsers @L["Home_ActiveUsers"]</span>
+                </div>
+                <div class="h1 mb-0 mt-2">@Model.TotalUsers</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <span class="nav-link-icon me-2 text-purple"><i class="ti ti-users-group"></i></span>
+                    <div class="subheader">@L["Home_Groups"]</div>
+                </div>
+                <div class="h1 mb-0 mt-2">@Model.TotalGroups</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <span class="nav-link-icon me-2 text-orange"><i class="ti ti-shield-check"></i></span>
+                    <div class="subheader">@L["Home_Roles"]</div>
+                </div>
+                <div class="h1 mb-0 mt-2">@Model.TotalRoles</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-activity me-2"></i> @L["Home_RecentActivities"]</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table">
+                    <thead>
+                        <tr>
+                            <th>@L["Home_User"]</th>
+                            <th>@L["Home_Action"]</th>
+                            <th>@L["Home_Entity"]</th>
+                            <th>@L["Home_IpAddress"]</th>
+                            <th>@L["Home_Timestamp"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var log in Model.RecentActivities)
+                        {
+                            <tr>
+                                <td>@log.UserName</td>
+                                <td><span class="badge bg-blue-lt">@log.Action</span></td>
+                                <td>@log.EntityType @log.EntityId</td>
+                                <td class="text-muted">@log.IpAddress</td>
+                                <td class="text-muted">@log.Timestamp.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+                        }
+                        @if (!Model.RecentActivities.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">@L["Home_NoActivities"]</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

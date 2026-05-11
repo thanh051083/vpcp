@@ -1,0 +1,197 @@
+@model List<AuditLogViewModel>
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["Audit_PageTitle"];
+    var actionList = (string[])ViewBag.ActionList;
+    var isSuperAdmin = (bool)ViewBag.IsSuperAdmin;
+    var filterAction = (string?)ViewBag.FilterAction;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Audit_Pretitle"]</div>
+        <h2 class="page-title">
+            @L["Audit_PageTitle"]
+            <span class="badge bg-blue-lt ms-2">@ViewBag.TotalCount @L["Shared_BanGhi"]</span>
+        </h2>
+    </div>
+</div>
+
+<!-- Bộ lọc -->
+<div class="card mt-3">
+    <div class="card-body">
+        @{
+            var tfAudit = (string?)ViewBag.TimeFilter ?? "this_month";
+            var fromAudit = (DateTime?)ViewBag.FilterFrom ?? DateTime.Today;
+            var toAudit = (DateTime?)ViewBag.FilterTo ?? DateTime.Today;
+        }
+        <form method="get" class="row g-3">
+            <div class="col-auto">
+                <label class="form-label">@L["Shared_ThoiGian"]</label>
+                <select name="timeFilter" class="form-select" onchange="handleTimeFilter(this.value)">
+                    <option value="today" selected="@(tfAudit == "today" ? "selected" : null)">@L["Dashboard_Today"]</option>
+                    <option value="yesterday" selected="@(tfAudit == "yesterday" ? "selected" : null)">@L["Dashboard_Yesterday"]</option>
+                    <option value="this_week" selected="@(tfAudit == "this_week" ? "selected" : null)">@L["Dashboard_ThisWeek"]</option>
+                    <option value="last_week" selected="@(tfAudit == "last_week" ? "selected" : null)">@L["Dashboard_LastWeek"]</option>
+                    <option value="this_month" selected="@(tfAudit == "this_month" ? "selected" : null)">@L["Dashboard_ThisMonth"]</option>
+                    <option value="last_month" selected="@(tfAudit == "last_month" ? "selected" : null)">@L["Dashboard_LastMonth"]</option>
+                    <option value="custom" selected="@(tfAudit == "custom" ? "selected" : null)">@L["Dashboard_Custom"]</option>
+                </select>
+            </div>
+            <div id="dateRangeFields" class="col-auto" style="display:@(tfAudit == "custom" ? "" : "none")">
+                <div class="d-flex gap-1 align-items-end">
+                    <div>
+                        <label class="form-label">@L["Shared_FromDate"]</label>
+                        <input name="from" type="date" class="form-control"
+                               value="@fromAudit.ToString("yyyy-MM-dd")" style="width:140px" />
+                    </div>
+                    <span class="text-muted mb-2">—</span>
+                    <div>
+                        <label class="form-label">@L["Shared_ToDate"]</label>
+                        <input name="to" type="date" class="form-control"
+                               value="@toAudit.ToString("yyyy-MM-dd")" style="width:140px" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">@L["Audit_HanhDong"]</label>
+                <select name="act" class="form-select">
+                    <option value="">-- @L["Shared_TatCa"] --</option>
+                    @foreach (var a in actionList)
+                    {
+                        if (filterAction == a)
+                        {
+                            <option value="@a" selected>@a</option>
+                        }
+                        else
+                        {
+                            <option value="@a">@a</option>
+                        }
+                    }
+                </select>
+            </div>
+            @if (isSuperAdmin)
+            {
+                <div class="col-md-2">
+                    <label class="form-label">@L["Shared_KhachHang"]</label>
+                    <select name="tenantId" class="form-select">
+                        <option value="">-- @L["Shared_TatCa"] --</option>
+                        @if (ViewBag.Tenants != null)
+                        {
+                            foreach (var t in (dynamic)ViewBag.Tenants)
+                            {
+                                var tid = (int)t.Id;
+                                var isSelected = ViewBag.FilterTenantId != null && (int?)ViewBag.FilterTenantId == tid;
+                                if (isSelected)
+                                {
+                                    <option value="@tid" selected>@t.Name</option>
+                                }
+                                else
+                                {
+                                    <option value="@tid">@t.Name</option>
+                                }
+                            }
+                        }
+                    </select>
+                </div>
+            }
+            <div class="@(isSuperAdmin ? "col-md-2" : "col-md-3")">
+                <label class="form-label">@L["Audit_NguoiDung"]</label>
+                <input name="user" value="@ViewBag.FilterUser" class="form-control" placeholder="@L["Audit_NguoiDungPlaceholder"]">
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">
+                    <i class="ti ti-search me-1"></i> @L["Shared_Loc"]
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-outline-secondary" title="@L["Shared_XoaBoLoc"]">
+                    <i class="ti ti-x"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table table-striped">
+            <thead>
+                <tr>
+                    <th>@L["Shared_ThoiGian"]</th>
+                    <th>@L["Audit_NguoiDung"]</th>
+                    <th>@L["Audit_HanhDong"]</th>
+                    <th>@L["Audit_DoiTuong"]</th>
+                    <th>@L["Audit_DiaChiIP"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@log.Timestamp.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td>@(log.UserName ?? "Hệ thống")</td>
+                        <td><span class="badge bg-blue-lt">@log.Action</span></td>
+                        <td class="text-muted">
+                            @if (log.EntityType != null)
+                            {
+                                <span>@log.EntityType</span>
+                                @if (log.EntityId != null)
+                                {
+                                    <code class="ms-1">@log.EntityId[..Math.Min(8, log.EntityId.Length)]...</code>
+                                }
+                            }
+                        </td>
+                        <td class="text-muted">@log.IpAddress</td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="ti ti-list-search" style="font-size: 2rem;"></i>
+                            <p class="mt-2">@L["Audit_NoData"]</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if ((int)ViewBag.TotalPages > 1)
+    {
+        <div class="card-footer d-flex align-items-center">
+            <p class="m-0 text-muted">@L["Shared_Trang"] @ViewBag.CurrentPage / @ViewBag.TotalPages</p>
+            <ul class="pagination m-0 ms-auto">
+                @{
+                    var qs = $"act={filterAction}&user={ViewBag.FilterUser}&tenantId={ViewBag.FilterTenantId}&timeFilter={ViewBag.TimeFilter}&from={((DateTime?)ViewBag.FilterFrom)?.ToString("yyyy-MM-dd")}&to={((DateTime?)ViewBag.FilterTo)?.ToString("yyyy-MM-dd")}";
+                }
+                @if ((int)ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="?page=@((int)ViewBag.CurrentPage - 1)&@qs">
+                            <i class="ti ti-chevron-left"></i> @L["Shared_Truoc"]
+                        </a>
+                    </li>
+                }
+                @if ((int)ViewBag.CurrentPage < (int)ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="?page=@((int)ViewBag.CurrentPage + 1)&@qs">
+                            @L["Shared_Sau"] <i class="ti ti-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function handleTimeFilter(val) {
+            var d = document.getElementById('dateRangeFields');
+            if (d) d.style.display = val === 'custom' ? '' : 'none';
+        }
+    </script>
+}

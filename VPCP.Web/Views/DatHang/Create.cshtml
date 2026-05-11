@@ -1,0 +1,116 @@
+@model DatHangFormViewModel
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    var isEdit = Model.IsEdit;
+    ViewData["Title"] = isEdit ? L["DatHang_EditTitle"].Value : L["DatHang_CreateTitle"].Value;
+    var khachHangs = ViewBag.KhachHangs as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+    var duAns = ViewBag.DuAns as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+    var macBeTongs = ViewBag.MacBeTongs as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["DatHang_PageTitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="MADATHANG" />
+            <input type="hidden" asp-for="MATRAM" />
+
+            @if (isEdit)
+            {
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">@L["Shared_TramTron"]</label>
+                        <input value="@Model.TenTram" readonly class="form-control-plaintext">
+                    </div>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Shared_KhachHang"]</label>
+                        <select asp-for="MAKH" class="form-select" asp-items="khachHangs">
+                            <option value="">— @L["DatHang_SelectKhachHang"] —</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">@L["Shared_DuAn"]</label>
+                        <select asp-for="MADUAN" class="form-select" asp-items="duAns">
+                            <option value="">— @L["DatHang_SelectDuAn"] —</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DatHang_CapPhoi"]</label>
+                        <select asp-for="MAMACBETONG" class="form-select" asp-items="macBeTongs">
+                            <option value="">— @L["DatHang_SelectCapPhoi"] —</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DatHang_MaDH"]</label>
+                        <input asp-for="MADH" type="number" class="form-control" placeholder="@L["DatHang_MaDH"].Value">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DatHang_M3DatHang"]</label>
+                        <input asp-for="METKHOIDATHANG" type="number" step="0.01" class="form-control" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DatHang_NgayDat"]</label>
+                        <input asp-for="NGAYDATHANG" type="date" class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DatHang_SoPhieu"]</label>
+                        <input asp-for="TONGSOPHIEU" type="number" class="form-control" placeholder="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DatHang_TichLuy"]</label>
+                        <input asp-for="METKHOITICHLUY" type="number" step="0.01" class="form-control" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3 pt-4">
+                        <label class="form-check form-switch">
+                            <input asp-for="HOATDONG" class="form-check-input" type="checkbox">
+                            <span class="form-check-label">@L["Shared_Active"]</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"].Value : L["DatHang_AddNew"].Value)
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

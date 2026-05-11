@@ -1,0 +1,60 @@
+@model PhuGiaViewModel
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    var isEdit = Model.MAPG != 0;
+    ViewData["Title"] = isEdit ? L["PhuGia_EditTitle"].Value : L["PhuGia_CreateTitle"].Value;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Shared_DanhMuc"] — @L["PhuGia_PageTitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="MAPG" />
+            <input type="hidden" asp-for="MATRAM" />
+
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["PhuGia_TenPhuGia"]</label>
+                        <input asp-for="TENPG" class="form-control" placeholder="@L["PhuGia_TenPhuGia"].Value">
+                        <span asp-validation-for="TENPG" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    @if (isEdit)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">@L["PhuGia_MaPhuGia"]</label>
+                            <input asp-for="MAPHUGIA" type="number" readonly class="form-control-plaintext">
+                        </div>
+                    }
+                </div>
+                <div class="col-md-4">
+                    @if (isEdit)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">@L["Shared_TramTron"]</label>
+                            <input value="@Model.TenTram" readonly class="form-control-plaintext">
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"].Value : L["PhuGia_AddNew"].Value)
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

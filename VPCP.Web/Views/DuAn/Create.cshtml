@@ -1,0 +1,75 @@
+@model DuAnViewModel
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@inject IStringLocalizer<SharedResources> L
+@{
+    var isEdit = Model.MADUAN != 0;
+    ViewData["Title"] = isEdit ? L["DuAn_EditTitle"].Value : L["DuAn_CreateTitle"].Value;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="page-pretitle">@L["Shared_DanhMuc"] — @L["DuAn_PageTitle"]</div>
+        <h2 class="page-title">@ViewData["Title"]</h2>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post" asp-action="@(isEdit ? "Edit" : "Create")">
+            <input type="hidden" asp-for="MADUAN" />
+            <input type="hidden" asp-for="MATRAM" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label required">@L["DuAn_TenDuAn"]</label>
+                        <input asp-for="TENDUAN" class="form-control" placeholder="@L["DuAn_TenDuAnPlaceholder"].Value">
+                        <span asp-validation-for="TENDUAN" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    @if (isEdit)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">@L["DuAn_MaDA"]</label>
+                            <input asp-for="MADA" type="number" readonly class="form-control-plaintext">
+                        </div>
+                    }
+                </div>
+                <div class="col-md-3">
+                    @if (isEdit)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">@L["Shared_TramTron"]</label>
+                            <input value="@Model.TenTram" readonly class="form-control-plaintext">
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DuAn_DiaDiemXD"]</label>
+                        <textarea asp-for="DIADIEMXD" class="form-control" rows="2" placeholder="@L["DuAn_DiaDiemXD"].Value"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">@L["DuAn_HangMuc"]</label>
+                        <input asp-for="TENHANGMUC" class="form-control" placeholder="@L["DuAn_HangMuc"].Value">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer text-end">
+                <a href="@Url.Action("Index")" class="btn btn-link">@L["Shared_Cancel"]</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-device-floppy me-2"></i>
+                    @(isEdit ? L["Shared_SaveChanges"].Value : L["DuAn_AddNew"].Value)
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

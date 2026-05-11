@@ -1,0 +1,368 @@
+@using VPCP.Core.Interfaces
+@using Microsoft.Extensions.Localization
+@using VPCP.Web.Resources
+@model VPCP.Web.Models.BusinessDashboardViewModel
+@inject ITenantContext TenantContext
+@inject IStringLocalizer<SharedResources> L
+@{
+    ViewData["Title"] = L["Dashboard_PageTitle"].Value;
+    var stationLabel = Model.HasStation ? Model.StationName : L["Station_AllStations"].Value;
+}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="page-pretitle">@Model.PeriodLabel</div>
+                <h2 class="page-title">
+                    @L["Dashboard_PageTitle"]
+                    <small class="text-muted ms-2">— @stationLabel</small>
+                </h2>
+            </div>
+            <div class="col-auto ms-auto d-print-none">
+                <form method="get" class="d-flex gap-2 align-items-center flex-wrap">
+                    <select name="chartTimeFilter" class="form-select form-select-sm" onchange="handleChartTimeFilter(this.value)" style="width:auto">
+                        <option value="today" selected="@(Model.ChartTimeFilter == "today" ? "selected" : null)">@L["Dashboard_Today"]</option>
+                        <option value="yesterday" selected="@(Model.ChartTimeFilter == "yesterday" ? "selected" : null)">@L["Dashboard_Yesterday"]</option>
+                        <option value="this_week" selected="@(Model.ChartTimeFilter == "this_week" ? "selected" : null)">@L["Dashboard_ThisWeek"]</option>
+                        <option value="last_week" selected="@(Model.ChartTimeFilter == "last_week" ? "selected" : null)">@L["Dashboard_LastWeek"]</option>
+                        <option value="this_month" selected="@(Model.ChartTimeFilter == "this_month" ? "selected" : null)">@L["Dashboard_ThisMonth"]</option>
+                        <option value="last_month" selected="@(Model.ChartTimeFilter == "last_month" ? "selected" : null)">@L["Dashboard_LastMonth"]</option>
+                        <option value="custom" selected="@(Model.ChartTimeFilter == "custom" ? "selected" : null)">@L["Dashboard_Custom"]</option>
+                    </select>
+                    <div id="chartFromDateCol" class="gap-1 align-items-center" style="display:@(Model.ChartTimeFilter == "custom" ? "flex" : "none")">
+                        <input type="date" name="chartFromDate" class="form-control form-control-sm"
+                               value="@Model.ChartFromDate.ToString("yyyy-MM-dd")" style="width:auto" />
+                        <span class="text-muted">—</span>
+                        <input type="date" name="chartToDate" class="form-control form-control-sm"
+                               value="@Model.ChartToDate.ToString("yyyy-MM-dd")" style="width:auto" />
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-primary">@L["Dashboard_View"]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!Model.HasStation && !TenantContext.IsSuperAdmin && !TenantContext.IsTenantAdmin)
+{
+    <div class="container-xl mt-3">
+        <div class="alert alert-warning" role="alert">
+            <div class="d-flex">
+                <div><i class="ti ti-alert-triangle icon alert-icon"></i></div>
+                <div>
+                    @L["Dashboard_SelectStationPrompt"]
+                    <a href="#" class="alert-link" data-bs-toggle="offcanvas" data-bs-target="#stationSelector">@L["Dashboard_SelectStation"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Stat cards -->
+<div class="container-xl">
+    <div class="row row-deck row-cards mt-3">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="nav-link-icon me-2 text-azure"><i class="ti ti-droplet"></i></span>
+                        <div class="subheader">@L["Dashboard_TotalM3"]</div>
+                    </div>
+                    <div class="h1 mb-0 mt-2">@Model.TotalM3.ToString("N1")</div>
+                    <div class="text-muted small mt-1">@Model.PeriodLabel</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="nav-link-icon me-2 text-green"><i class="ti ti-blender"></i></span>
+                        <div class="subheader">@L["Dashboard_Batches"]</div>
+                    </div>
+                    <div class="h1 mb-0 mt-2">@Model.TotalBatches</div>
+                    <div class="text-muted small mt-1">@Model.PeriodLabel</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="nav-link-icon me-2 text-orange"><i class="ti ti-file-text"></i></span>
+                        <div class="subheader">@L["Dashboard_Tickets"]</div>
+                    </div>
+                    <div class="h1 mb-0 mt-2">@Model.TotalTickets</div>
+                    <div class="text-muted small mt-1">@Model.PeriodLabel</div>
+                </div>
+            </div>
+        </div>
+        @if (Model.ShowStationOverview)
+        {
+            var connectedCount = Model.StationStatuses.Count(s => s.TONTAI && s.IsActive);
+            var totalActive = Model.StationStatuses.Count(s => s.TONTAI);
+            var disconnectedCount = totalActive - connectedCount;
+            <div class="col-sm-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <span class="nav-link-icon me-2 text-teal"><i class="ti ti-antenna-bars-5"></i></span>
+                            <div class="subheader">@L["Dashboard_StationConnections"]</div>
+                        </div>
+                        <div class="d-flex align-items-baseline mt-2">
+                            <div class="h1 mb-0">@connectedCount<span class="h3 text-muted">/@totalActive</span></div>
+                        </div>
+                        <div class="mt-1">
+                            @if (connectedCount == totalActive && totalActive > 0)
+                            {
+                                <span class="text-success small"><i class="ti ti-circle-check me-1"></i>@L["Dashboard_AllConnected"]</span>
+                            }
+                            else if (disconnectedCount > 0)
+                            {
+                                <span class="text-danger small"><i class="ti ti-alert-triangle me-1"></i>@disconnectedCount @L["Dashboard_Disconnected"]</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@* ── UX-04: Sản lượng hôm nay theo trạm ── *@
+@if (Model.ShowStationOverview)
+{
+    <div class="container-xl mt-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="ti ti-chart-bar me-2"></i>@L["Dashboard_ProductionByStation"] — @Model.PeriodLabel (m³)</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="station-chart" role="img" aria-label="Biểu đồ sản lượng theo trạm" style="min-height: 300px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@* ── Station overview table (mirrors WinForms frmMain DataGridView) ── *@
+@if (Model.ShowStationOverview)
+{
+    var selectedStationId = TenantContext.StationId;
+
+    <div class="container-xl mt-3">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="ti ti-building-factory me-2"></i> @L["Dashboard_StationOverview"]</h3>
+                        <div class="card-actions">
+                            <a href="@Url.Action("Index", "Dashboard")" class="btn btn-sm btn-outline-primary" title="@L["Dashboard_Refresh"]">
+                                <i class="ti ti-refresh"></i> @L["Dashboard_Refresh"]
+                            </a>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table table-striped" id="station-overview">
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>@L["Dashboard_CapacityLocation"]</th>
+                                    <th class="text-end">@L["Dashboard_TotalVolume"] @Model.PeriodLabel</th>
+                                    <th>@L["Dashboard_LastCustomer"]</th>
+                                    <th>@L["Dashboard_LastVehicle"]</th>
+                                    <th class="text-end">@L["Dashboard_LastVolume"]</th>
+                                    <th>@L["Dashboard_LastGrade"]</th>
+                                    <th class="text-center">@L["Dashboard_Status"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.StationStatuses.Any())
+                                {
+                                    @foreach (var station in Model.StationStatuses)
+                                    {
+                                        var isSelected = selectedStationId.HasValue && station.MATRAM == selectedStationId.Value;
+                                        var rowClass = !station.TONTAI ? "text-muted" : isSelected ? "table-active" : "";
+                                        <tr class="@rowClass">
+                                            <td>@(station.SOTRAM?.ToString() ?? "—")</td>
+                                            <td>
+                                                <strong>@(station.CONGSUAT ?? "—")</strong> — @(station.DIADIEM ?? "—")
+                                                <div class="text-muted small">
+                                                    @station.TENTRAM
+                                                    @if (isSelected)
+                                                    {
+                                                        <span class="badge bg-azure-lt ms-1">@L["Dashboard_Viewing"]</span>
+                                                    }
+                                                </div>
+                                            </td>
+                                            <td class="text-end">
+                                                @if (station.TotalM3Today > 0)
+                                                {
+                                                    <strong>@station.TotalM3Today.ToString("N1") m³</strong>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">0.0 m³</span>
+                                                }
+                                            </td>
+                                            <td>@(station.LastCustomer ?? "----")</td>
+                                            <td>@(station.LastVehicle ?? "----")</td>
+                                            <td class="text-end">
+                                                @if (station.LastBatchM3 > 0)
+                                                {
+                                                    @(station.LastBatchM3.ToString("N1") + " m³")
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">0.0 m³</span>
+                                                }
+                                            </td>
+                                            <td>@(station.LastGrade ?? "----")</td>
+                                            <td class="text-center">
+                                                @if (!station.TONTAI)
+                                                {
+                                                    <span class="badge bg-secondary-lt" title="@L["Dashboard_StationInactive"]">
+                                                        <i class="ti ti-ban me-1"></i> @L["Dashboard_Stopped"]
+                                                    </span>
+                                                }
+                                                else if (station.IsActive)
+                                                {
+                                                    <span class="badge bg-success-lt" title="@L["Dashboard_StationConnected"]">
+                                                        <span class="status-dot status-dot-animated bg-success me-1"></span>
+                                                        @L["Dashboard_Connected"]
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger-lt" title="@L["Dashboard_StationDisconnected"]">
+                                                        <span class="status-dot bg-danger me-1"></span>
+                                                        @L["Dashboard_LostConnection"]
+                                                    </span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted py-4">@L["Dashboard_NoStationData"]</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (Model.StationStatuses.Any())
+                    {
+                        <div class="card-footer text-muted small">
+                            <i class="ti ti-info-circle me-1"></i>
+                            @L["Dashboard_StatusHint"] <strong>@L["Dashboard_Refresh"]</strong> @L["Dashboard_StatusHint2"]
+                            <span class="status-dot status-dot-animated bg-success ms-2"></span> = @L["Dashboard_ActiveStation"]
+                            <span class="status-dot bg-danger ms-2"></span> = @L["Dashboard_InactiveStation"]
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Recent batches table -->
+<div class="container-xl mt-3">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-history me-2"></i> @L["Dashboard_RecentBatches"] — @Model.PeriodLabel</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table">
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>@L["Dashboard_Time"]</th>
+                                <th>@L["Dashboard_PlateNumber"]</th>
+                                <th>@L["Dashboard_Customer"]</th>
+                                <th>@L["Dashboard_Grade"]</th>
+                                <th class="text-end">m³</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentBatches.Any())
+                            {
+                                var rowNum = 0;
+                                @foreach (var batch in Model.RecentBatches)
+                                {
+                                    rowNum++;
+                                    <tr>
+                                        <td class="text-muted">@rowNum</td>
+                                        <td>@(batch.Time.HasValue ? batch.Time.Value.ToString("HH:mm") : "—")</td>
+                                        <td>@(batch.Vehicle ?? "—")</td>
+                                        <td>@(batch.Customer ?? "—")</td>
+                                        <td>@(batch.Grade ?? "—")</td>
+                                        <td class="text-end">@batch.M3.ToString("N1")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">@L["Dashboard_NoBatchData"] — @Model.PeriodLabel</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (Model.ShowStationOverview)
+    {
+        <script src="~/lib/apexcharts/apexcharts.min.js"></script>
+        <script>
+            (function () {
+                var chartLabels = @Html.Raw(Model.ChartLabelsJson);
+                var chartValues = @Html.Raw(Model.ChartValuesJson);
+                var options = {
+                    chart: { type: 'bar', height: 300, toolbar: { show: false } },
+                    series: [{ name: 'Sản lượng (m³)', data: chartValues }],
+                    xaxis: { categories: chartLabels },
+                    yaxis: { title: { text: 'm³' }, decimalsInFloat: 1 },
+                    plotOptions: { bar: { distributed: true, columnWidth: '70%' } },
+                    colors: ['#45aaf2', '#2fb344', '#f76707', '#e35d6a', '#9954bb'],
+                    tooltip: { y: { formatter: function (val) { return val == null ? '—' : val.toFixed(1) + ' m³'; } } },
+                    noData: { text: 'Không có dữ liệu trong khoảng thời gian này' }
+                };
+                var el = document.querySelector('#station-chart');
+                if (el && typeof ApexCharts !== 'undefined') {
+                    new ApexCharts(el, options).render();
+                }
+            })();
+
+            // Auto-refresh station status every 60 seconds (mirrors WinForms TimeCheck_Tick)
+            (function() {
+                var timer = setInterval(function() {
+                    if (!document.hidden) { window.location.reload(); }
+                }, 60000);
+                window.addEventListener('beforeunload', function() { clearInterval(timer); });
+            })();
+        </script>
+    }
+    <script>
+        function handleChartTimeFilter(val) {
+            var col = document.getElementById('chartFromDateCol');
+            if (col) col.style.display = val === 'custom' ? 'flex' : 'none';
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            var sel = document.querySelector('select[name="chartTimeFilter"]');
+            if (sel) handleChartTimeFilter(sel.value);
+        });
+    </script>
+}
